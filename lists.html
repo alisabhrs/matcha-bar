@@ -49,6 +49,19 @@ let picked = null, dragFrom = -1, dragTo = -1;
 let catalog = [], L = { watch: [], pantry: [], shelf: [], fav: [] }, tab = (location.hash || '#watchlist').slice(1);
 if (tab === 'shelf') tab = 'collection'; // old links to #shelf
 const byId = (id) => catalog.find((p) => p.id === id);
+// My collection drawn as a shop poster (DESIGN.md: Collection shop poster)
+function poster(shelf) {
+  const newest = shelf.reduce((m, e) => (!m || (e.date || '') > (m.date || '') ? e : m), null);
+  const tiles = shelf.map((e, i) => {
+    const p = byId(e.id); if (!p) return '';
+    const fav = L.fav.includes(p.id);
+    const stickers = [fav ? '<span class="stk fav">MY FAV ♥</span>' : '', p.alisa_fav ? '<span class="stk alisa">ALISA\'S PICK</span>' : '', e.again === true ? '<span class="stk yes">BUY AGAIN!</span>' : e.again === false ? '<span class="stk no">NOPE</span>' : '', e === newest ? '<span class="stk fresh">FRESH!</span>' : ''].join('');
+    return `<li class="tile"><div class="oval">${tinHTML(p)}<span class="num" aria-hidden="true">${i + 1}</span><span class="ptag">${esc(formatPrice(p))}</span>${e.rating ? `<span class="burst" aria-label="Rated ${e.rating} of 5">${e.rating}★</span>` : ''}<div class="stks">${stickers}</div></div>
+<h3>${esc(p.name)}</h3><p class="tdate">${esc(p.brand)} · TRIED ${esc(fmtDate(e.date))}</p>
+<div class="tpanel"><div class="stars" role="group" aria-label="Rating for ${esc(p.name)}">${[1, 2, 3, 4, 5].map((s) => `<button class="${s <= e.rating ? 'lit' : ''}" data-act="rate" data-id="${esc(p.id)}" data-s="${s}" aria-label="${s} star${s > 1 ? 's' : ''}">${s <= e.rating ? '★' : '☆'}</button>`).join('')}</div><div class="again" role="group" aria-label="Buy ${esc(p.name)} again?"><span class="label">Buy again? ${e.again === null ? '· not decided' : ''}</span><div style="display:flex;gap:6px"><button class="btn ${e.again === true ? 'go' : 'line'}" aria-pressed="${e.again === true}" data-act="again" data-id="${esc(p.id)}" data-v="${e.again === true ? '' : 'yes'}">${e.again === true ? '✓ Yes' : 'Yes'}</button><button class="btn ${e.again === false ? 'on' : 'line'}" aria-pressed="${e.again === false}" data-act="again" data-id="${esc(p.id)}" data-v="${e.again === false ? '' : 'no'}">${e.again === false ? '✗ No' : 'No'}</button></div></div><button class="btn ${fav ? 'on' : 'line'}" aria-pressed="${fav}" data-act="fav" data-id="${esc(p.id)}">${fav ? '♥ Favorite' : '♡ Favorite'}</button></div></li>`;
+  }).join('');
+  return `<section class="poster" aria-label="My collection"><h2 class="ptitle">my collection</h2><p class="pby">TRIED &amp; TASTED BY ME</p><span class="pword w1" aria-hidden="true">SO GOOD</span><span class="pword w2" aria-hidden="true">!!!!!</span><ol class="tiles">${tiles}</ol><div class="ticker" aria-hidden="true">SIP ★ ★ ★ STAMP ★ ★ ★ REPEAT ★ ★ ★ ${shelf.length} TRIED!</div></section>`;
+}
 // Watchlist drawn as a receipt in a wire basket (DESIGN.md: Watchlist receipt)
 function receipt(items) {
   const count = {}; items.forEach((p) => { count[p.brand] = (count[p.brand] || 0) + 1; });
@@ -78,7 +91,7 @@ function render() {
   if (tab === 'collection') {
     const n = Math.min(8, L.shelf.length);
     const card = `<div class="card stampcard"><div style="flex:1 1 380px"><p style="margin:0;font-weight:800;font-size:26px;color:var(--deep)">Sip. Stamp. Repeat. <span style="color:var(--pink)">Try 8 and earn your badge!</span></p><p style="margin:4px 0 14px">${n} of 8 stamps</p><div class="bowls" aria-hidden="true">${Array.from({ length: 8 }, (_, i) => `<div class="sb${i < n ? ' full' : ''}"></div>`).join('')}</div></div><div class="badge sweet" style="color:#fff">${n >= 8 ? 'matcha<br>master' : (8 - n) + '<br>to go'}</div></div>`;
-    v.innerHTML = card + (L.shelf.length ? L.shelf.map((e) => { const p = byId(e.id); if (!p) return ''; return `<div class="row">${head(p)}<span class="stamp">TRIED ${esc(fmtDate(e.date))}</span><div class="stars" role="group" aria-label="Rating for ${esc(p.name)}">${[1, 2, 3, 4, 5].map((s) => `<button class="${s <= e.rating ? 'lit' : ''}" data-act="rate" data-id="${esc(p.id)}" data-s="${s}" aria-label="${s} star${s > 1 ? 's' : ''}">${s <= e.rating ? '★' : '☆'}</button>`).join('')}</div><div class="again" role="group" aria-label="Buy ${esc(p.name)} again?"><span class="label">Buy again? ${e.again === null ? '· not decided' : ''}</span><div style="display:flex;gap:6px"><button class="btn ${e.again === true ? 'go' : 'line'}" aria-pressed="${e.again === true}" data-act="again" data-id="${esc(p.id)}" data-v="${e.again === true ? '' : 'yes'}">${e.again === true ? '✓ Yes' : 'Yes'}</button><button class="btn ${e.again === false ? 'on' : 'line'}" aria-pressed="${e.again === false}" data-act="again" data-id="${esc(p.id)}" data-v="${e.again === false ? '' : 'no'}">${e.again === false ? '✗ No' : 'No'}</button></div></div><button class="btn ${L.fav.includes(p.id) ? 'on' : 'line'}" aria-pressed="${L.fav.includes(p.id)}" data-act="fav" data-id="${esc(p.id)}">${L.fav.includes(p.id) ? '♥ Favorite' : '♡ Favorite'}</button></div>`; }).join('') : empty('no collection yet', 'Tap <b>Finished it</b> in your pantry.'));
+    v.innerHTML = card + (L.shelf.length ? poster(L.shelf) : empty('no collection yet', 'Tap <b>Finished it</b> in your pantry.'));
   }
 }
 // ---------- pantry shelves (drag with mouse or finger) ----------
