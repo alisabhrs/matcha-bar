@@ -13,11 +13,15 @@ A matcha site for beginners planning a trip to Japan. Browse powders from four K
 1. **Catalog** (home page): filter by tea house or by use. Tap **♡ Want to try** or **I own this** on any powder.
 2. **Ask cha-bot:** ask any matcha question, or tap a suggested one.
 3. **Make your matcha:** pick a style (usucha, koicha, latte, iced) and any add-ins, then tap **Get my picks**. You get a name for your drink, why it works, and one or two powders from the catalog.
-4. **Sign in** to save, then **My lists:** your watchlist (with where to buy each powder in Japan), your pantry, and My shelf, where you rate what you've tried and collect stamps.
+4. **Simulator:** make a drink step by step on a 3D counter: heat the kettle, bloom the whisk, scoop and sift onto the scale, whisk, then build the glass. Drag the whisk yourself, or use the buttons.
+5. **Sign in** to save, then **My lists:** your watchlist (with where to buy each powder in Japan), your pantry, and My shelf, where you rate what you've tried and collect stamps.
 
 ## How it's built
 
+- The simulator's 9 3D models (bowl, whisk, scoop, whisk holder, kettle, scale, sifter, glass, tin) were made with Higgsfield (image to 3D) and compressed with glTF-Transform. They're in `models/`.
+
 - Plain HTML, CSS and JavaScript.
+- **three.js 0.170.0** (pinned, from jsDelivr), only on `simulator.html`: draws the 3D counter, loads the models with its GLTFLoader, and moves the whisk, scoop and pours.
 - **@supabase/supabase-js 2.45.4** (pinned, from jsDelivr): sign-in with email and password, and reading and saving each person's lists in the `saved` table. Row Level Security keeps each person's rows private.
 - `matcha.json`: 20 powders, facts collected by hand from each tea house's public pages (prices checked Dec 3, 2026).
 - `api/recommend.js` (powder picks) and `api/chat.js` (Ask cha-bot): Vercel functions that call a model on OpenRouter with my instructions. The key is only in Vercel's environment variables.
