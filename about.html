@@ -71,9 +71,8 @@
     <div class="stage" id="stage">
       <p class="say" id="say" aria-live="polite"></p>
       <div class="body" style="position:absolute;inset:0">
-        <img id="chachi" src="img/chachi-dress.webp" alt="Chachi, the matcha mascot, waving" width="600" height="600">
-        <div class="layer" id="lb" aria-hidden="true"></div>
-        <div class="layer" id="lt" aria-hidden="true"></div>
+        <img id="chachi" src="img/outfit-none-none.webp" alt="Chachi, the matcha mascot, waving" width="800" height="800">
+        <img class="layer" id="keep" src="img/outfit-none-none-keep.webp" alt="" aria-hidden="true" hidden>
         <div class="layer" id="lx" aria-hidden="true"></div>
       </div>
     </div>
@@ -105,17 +104,17 @@ renderNav('about.html');
   const K = '#2B2A20', PK = '#B5466F', BU = '#FBF1A6', GR = '#557030', TI = '#EEF2DF', LP = '#E2C9D6', MI = '#D4E8E5', CD = '#FBF7FA';
   const st = `stroke="${K}" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"`;
   const flower = (x, y, r) => `<g fill="${PK}" ${st.replace('7', '3')}>${[0, 72, 144, 216, 288].map((a) => `<circle cx="${x + r * Math.cos(a * Math.PI / 180)}" cy="${y + r * Math.sin(a * Math.PI / 180)}" r="${r * .8}"/>`).join('')}</g><circle cx="${x}" cy="${y}" r="${r * .55}" fill="${BU}"/>`;
-  // each piece is a full-size layer cut from a Higgsfield picture of Chachi wearing it, so it fits her body exactly
+  // each top + bottom pair is one whole Higgsfield picture (img/outfit-<top>-<bottom>.webp); bow and whisk are small layers on top
   const ITEMS = [
     { id: 'apron', kind: 'top', name: 'sakura apron' },
     { id: 'haori', kind: 'top', name: 'pink haori' },
     { id: 'tee', kind: 'top', name: 'stripy tee' },
+    { id: 'scarf', kind: 'top', name: 'pink scarf' },
     { id: 'pleats', kind: 'bottom', name: 'yuzu pleats' },
     { id: 'ruffle', kind: 'bottom', name: 'sakura ruffles' },
     { id: 'skort', kind: 'bottom', name: 'mint skort' },
     { id: 'bow', kind: 'extra', name: 'pink bow' },
     { id: 'whisk', kind: 'extra', name: 'matcha whisk' },
-    { id: 'scarf', kind: 'extra', name: 'pink scarf' },
     { id: 'off', kind: 'clear', name: 'hanger: take it all off' }
   ];
   const HANGER = `<svg viewBox="0 0 200 120" aria-hidden="true"><path d="M100 40a14 14 0 1 0-14-14M100 40v10L18 92c-8 4-6 14 4 14h156c10 0 12-10 4-14L100 50" fill="none" stroke="${PK}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -132,16 +131,17 @@ renderNav('about.html');
   let S = { top: null, bottom: null, extras: [], color: 'matcha' };
   try { const saved = JSON.parse(localStorage.getItem('chachiOutfit') || 'null'); if (saved && typeof saved === 'object') S = { ...S, ...saved, extras: Array.isArray(saved.extras) ? saved.extras : [] }; } catch (e) {}
   const byId = Object.fromEntries(ITEMS.map((i) => [i.id, i]));
+  S.extras = S.extras.filter((x) => byId[x] && byId[x].kind === 'extra'); if (S.top && !byId[S.top]) S.top = null; if (S.bottom && !byId[S.bottom]) S.bottom = null;
   const wearing = (i) => (i.kind === 'top' ? S.top === i.id : i.kind === 'bottom' ? S.bottom === i.id : S.extras.includes(i.id));
   const $ = (id) => document.getElementById(id);
   let n = 0, t;
 
   function draw() {
-    $('lt').innerHTML = S.top && byId[S.top] ? piece(byId[S.top]) : '';
-    $('lb').innerHTML = S.bottom && byId[S.bottom] ? piece(byId[S.bottom]) : '';
+    const name = `img/outfit-${S.top && byId[S.top] ? S.top : 'none'}-${S.bottom && byId[S.bottom] ? S.bottom : 'none'}`;
+    $('chachi').src = name + '.webp'; $('keep').src = name + '-keep.webp';
     $('lx').innerHTML = S.extras.filter((x) => byId[x] && byId[x].kind === 'extra').map((x) => piece(byId[x])).join('');
     const c = COLORS.find((c) => c.id === S.color) || COLORS[0];
-    $('chachi').style.filter = c.f;
+    $('chachi').style.filter = c.f; $('keep').hidden = c.f === 'none';
     $('chachi').alt = `Chachi, the matcha mascot, in ${c.name}` + (S.top || S.bottom || S.extras.length ? ', wearing ' + [S.top, S.bottom, ...S.extras].filter((x) => byId[x]).map((x) => byId[x].name).join(', ') : ', waving');
     document.querySelectorAll('.pick[data-id]').forEach((b) => { const on = wearing(byId[b.dataset.id]); b.setAttribute('aria-pressed', on); b.textContent = on ? 'put back' : 'pick up'; });
     document.querySelectorAll('.sw').forEach((b) => b.setAttribute('aria-pressed', b.dataset.c === S.color));
