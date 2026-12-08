@@ -71,26 +71,26 @@ footer{margin-top:56px;padding-top:16px;border-top:1.5px solid var(--line);font:
 @media(max-width:700px){.rtag{position:relative;right:auto;top:auto;margin:-10px 0 34px auto;transform:rotate(4deg)}.basket{padding:24px 12px 28px;display:flex;flex-direction:column-reverse}.receipt{transform:rotate(-1deg);padding:20px 16px}.rline{font-size:15px}}
 
 /* Collection shop poster (DESIGN.md) */
-.poster{position:relative;background:#2F6FE4;border-radius:24px;padding:28px 20px 0;overflow:hidden;color:#fff;margin-top:18px;
-  background-image:radial-gradient(circle at 8% 12%,#D9F03C 0 5px,transparent 6px),radial-gradient(circle at 92% 18%,#D9F03C 0 7px,transparent 8px),radial-gradient(circle at 4% 55%,#D9F03C 0 6px,transparent 7px),radial-gradient(circle at 96% 62%,#D9F03C 0 5px,transparent 6px),radial-gradient(circle at 50% 96%,#D9F03C 0 6px,transparent 7px)}
-.ptitle{font:900 clamp(44px,11vw,88px)/1 'Nunito',sans-serif;font-style:italic;letter-spacing:-.03em;text-align:center;margin:0;color:#FBF1A6;-webkit-text-stroke:3px #2B2A20;text-shadow:6px 6px 0 #B9D94A,8px 8px 0 #2B2A20}
+.poster{position:relative;background:var(--deep);border-radius:24px;padding:28px 20px 0;overflow:hidden;color:#fff;margin-top:18px;
+  background-image:radial-gradient(circle at 8% 12%,var(--butter) 0 5px,transparent 6px),radial-gradient(circle at 92% 18%,var(--pink) 0 7px,transparent 8px),radial-gradient(circle at 4% 55%,var(--butter) 0 6px,transparent 7px),radial-gradient(circle at 96% 62%,var(--pink) 0 5px,transparent 6px),radial-gradient(circle at 50% 96%,var(--butter) 0 6px,transparent 7px)}
+.ptitle{font:900 clamp(44px,11vw,88px)/1 'Nunito',sans-serif;font-style:italic;letter-spacing:-.03em;text-align:center;margin:0;color:var(--butter);-webkit-text-stroke:3px var(--ink);text-shadow:6px 6px 0 var(--pink),8px 8px 0 var(--ink)}
 .pby{text-align:center;font:800 13px 'Nunito',sans-serif;letter-spacing:.08em;margin:10px 0 0}
-.pword{position:absolute;background:#fff;color:#2B2A20;border:2px solid #2B2A20;font:900 20px 'Nunito',sans-serif;padding:2px 10px;transform:rotate(-6deg)}
+.pword{position:absolute;background:var(--card);color:var(--ink);border:2px solid var(--ink);font:900 20px 'Nunito',sans-serif;padding:2px 10px;transform:rotate(-6deg)}
 .pword.w1{left:6%;top:clamp(100px,20vw,150px)}.pword.w2{right:6%;top:clamp(100px,20vw,150px);transform:rotate(5deg)}
 .tiles{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:34px 22px}
 @media(max-width:900px){.tiles{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.tiles{grid-template-columns:1fr}.pword{display:none}.tiles{margin-top:28px}}
 .tile{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
-.oval{position:relative;width:min(100%,230px);aspect-ratio:4/5;background:#FBF1A6;border:3px solid #2B2A20;border-radius:50%;display:grid;place-items:center}
+.oval{position:relative;width:min(100%,230px);aspect-ratio:4/5;background:var(--tint);border:3px solid var(--ink);border-radius:50%;display:grid;place-items:center}
 .oval .tin{background:transparent;height:auto}.oval .tin.photo img{height:150px;max-width:170px}
-.num{position:absolute;left:-4px;top:4px;width:44px;height:44px;border-radius:50%;background:#D9F03C;border:2px solid #2B2A20;color:#2B2A20;font:900 24px/40px 'Nunito',sans-serif}
-.ptag{position:absolute;right:-12px;bottom:22%;background:#fff;color:#2B2A20;padding:6px 12px;font:400 26px/1 'Munch Sweet',cursive;transform:rotate(-6deg);border-top:3px solid #E0453A;border-bottom:3px solid #E0453A;box-shadow:2px 3px 0 rgba(0,0,0,.25)}
-.burst{position:absolute;right:-6px;top:-4px;width:74px;height:74px;display:grid;place-items:center;background:#F45BB0;color:#FFF46B;font:900 20px 'Nunito',sans-serif;-webkit-text-stroke:1px #2B2A20;clip-path:polygon(50% 0,61% 18%,80% 8%,78% 29%,100% 32%,85% 48%,100% 65%,79% 69%,82% 91%,62% 82%,50% 100%,38% 82%,18% 91%,21% 69%,0 65%,15% 48%,0 32%,22% 29%,20% 8%,39% 18%)}
+.num{position:absolute;left:-4px;top:4px;width:44px;height:44px;border-radius:50%;background:var(--butter);border:2px solid var(--ink);color:var(--ink);font:900 24px/40px 'Nunito',sans-serif}
+.ptag{position:absolute;right:-12px;bottom:22%;background:var(--card);color:var(--deep);padding:6px 12px;font:400 26px/1 'Munch Sweet',cursive;transform:rotate(-6deg);border-top:3px solid var(--pink);border-bottom:3px solid var(--pink);box-shadow:2px 3px 0 rgba(0,0,0,.25)}
+.burst{position:absolute;right:-6px;top:-4px;width:74px;height:74px;display:grid;place-items:center;background:var(--pink);color:#fff;font:900 20px 'Nunito',sans-serif;clip-path:polygon(50% 0,61% 18%,80% 8%,78% 29%,100% 32%,85% 48%,100% 65%,79% 69%,82% 91%,62% 82%,50% 100%,38% 82%,18% 91%,21% 69%,0 65%,15% 48%,0 32%,22% 29%,20% 8%,39% 18%)}
 .stks{position:absolute;left:-14px;bottom:2%;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
-.stk{font:900 12px 'Nunito',sans-serif;padding:4px 10px;border-radius:999px;border:2px solid #2B2A20;transform:rotate(-5deg);color:#2B2A20}
-.stk.fav{background:#F7A8CF}.stk.alisa{background:#FBF1A6}.stk.yes{background:#D9F03C}.stk.no{background:#fff}.stk.fresh{background:#FFD23F}
+.stk{font:900 12px 'Nunito',sans-serif;padding:4px 10px;border-radius:999px;border:2px solid var(--ink);transform:rotate(-5deg);color:var(--ink)}
+.stk.fav{background:var(--pink);color:#fff}.stk.alisa{background:var(--butter)}.stk.yes{background:var(--tint)}.stk.no{background:var(--card)}.stk.fresh{background:var(--bg)}
 .tile h3{margin:14px 0 0;font:900 20px/1.1 'Nunito',sans-serif;text-transform:uppercase;overflow-wrap:anywhere}
 .tdate{margin:4px 0 10px;font:500 12px 'DM Mono',monospace;opacity:.9}
-.tpanel{background:#fff;color:var(--ink);border-radius:16px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;max-width:300px}
+.tpanel{background:var(--card);color:var(--ink);border-radius:16px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;max-width:300px}
 .tpanel .again{align-items:center}
-.ticker{margin:34px -20px 0;background:#FBF1A6;color:#2B2A20;border-top:2px solid #2B2A20;font:900 14px 'Nunito',sans-serif;letter-spacing:.06em;padding:10px;text-align:center;white-space:nowrap;overflow:hidden}
+.ticker{margin:34px -20px 0;background:var(--pink);color:#fff;border-top:2px solid var(--ink);font:900 14px 'Nunito',sans-serif;letter-spacing:.06em;padding:10px;text-align:center;white-space:nowrap;overflow:hidden}
