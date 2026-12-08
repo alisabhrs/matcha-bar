@@ -49,6 +49,12 @@ select{width:100%;padding:0 14px;border:2px solid var(--line);background:var(--c
 @keyframes jitter{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(-3px,1px) rotate(-3deg)}75%{transform:translate(3px,-1px) rotate(3deg)}}
 @media(prefers-reduced-motion:reduce){.tummy.shaky img{animation:none}}
 @media(max-width:420px){.tummy img{width:80px;height:80px}}
+.tlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px;list-style:none;margin:0;padding:0}
+@media(max-width:560px){.tlist{grid-template-columns:minmax(0,1fr)}}
+.tlist li{display:flex;gap:10px;align-items:flex-start}.tlist .ti{flex:none;width:44px;height:44px;border-radius:50%;background:var(--tint);border:1.5px solid var(--line);display:grid;place-items:center;font-size:22px}
+.tlist b{display:block;font-size:15px}.tlist .jp{font:12px 'DM Mono',ui-monospace,monospace;color:var(--muted)}.tlist p{margin:2px 0 4px;font-size:14px;line-height:1.35}
+.tlist .need{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:1px 9px;border:1.5px solid var(--green)}.tlist .need.must{background:var(--green);color:#fff}
+.tlist li.skip{opacity:.5}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
 .bar button{border:2px solid transparent}.bar .go{background:var(--green);color:#fff}.bar .alt{background:var(--pink);color:#fff}.bar .ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
 .status{margin:0;padding:12px 14px;border-radius:14px;background:var(--card);border:1.5px solid var(--line);font-size:15px;min-height:50px}
@@ -131,6 +137,7 @@ ol.steps li.now{border-color:var(--pink);color:var(--pink);background:var(--card
 <p class="status mono" id="status" aria-live="polite"></p>
 <div class="bar"><ol class="steps" id="steps"></ol></div>
 <div class="s-card" id="done" hidden><h2>That's your matcha</h2><p class="recipe mono" id="recipe"></p></div>
+<section class="s-card tools" aria-labelledby="toolh"><h2 id="toolh">What you'll need</h2><p class="tag" style="margin:0 0 12px">Every tool on the counter above, so you know what to get for home.</p><ul class="tlist" id="tlist"></ul></section>
 </section>
 </main>
 </div>
@@ -784,6 +791,36 @@ window.tummyFed = function (n) {
 drawFeedBadges();
 document.getElementById('tReset').addEventListener('click', () => { try { localStorage.setItem('chachiFed', '0'); } catch (e) { /* private mode */ } drawTummy(0); });
 drawTummy();
+</script>
+<script>
+// What you'll need (PRD 21): the tools on the 3D counter, just to see
+{
+  const TOOLS = [
+    ['🍵', 'Matcha bowl', 'chawan', 'A wide bowl with room for the whisk to move.', 1],
+    ['🎋', 'Bamboo whisk', 'chasen', 'Whisks the matcha into a smooth froth. Bloom it in warm water first.', 1],
+    ['🥄', 'Bamboo scoop', 'chashaku', 'One scoop is about 1 g of matcha.', 1],
+    ['🧂', 'Sifter', 'furui', 'Breaks up clumps so the matcha whisks smooth.', 1],
+    ['🫖', 'Electric kettle', '', 'One you can set to about 175°F (80°C), so the matcha isn\'t bitter.', 1],
+    ['🏺', 'Whisk holder', 'kusenaoshi', 'Keeps the whisk\'s shape while it dries.', 0],
+    ['⚖️', 'Kitchen scale', '', 'Weighs the powder and water so every cup tastes the same.', 0],
+    ['🥛', 'Glass', '', 'For lattes and iced matcha. Heat-proof for a hot latte.', 1, 'glass'],
+    ['🥫', 'Matcha tin', '', 'Keeps the powder away from air and light. Fridge it once opened.', 0]
+  ];
+  const list = document.getElementById('tlist'), drink = document.getElementById('drink');
+  function drawTools() {
+    const usu = drink.value.startsWith('Usucha');
+    list.replaceChildren(...TOOLS.map(([icon, name, jp, what, must, id]) => {
+      const li = document.createElement('li'), skip = id === 'glass' && usu; if (skip) li.className = 'skip';
+      const ti = document.createElement('span'); ti.className = 'ti'; ti.setAttribute('aria-hidden', 'true'); ti.textContent = icon;
+      const box = document.createElement('div'), b = document.createElement('b'); b.textContent = name;
+      if (jp) { const j = document.createElement('span'); j.className = 'jp'; j.textContent = ' ' + jp; b.append(j); }
+      const p = document.createElement('p'); p.textContent = what;
+      const t = document.createElement('span'); t.className = 'need' + (must && !skip ? ' must' : ''); t.textContent = skip ? 'Not needed for usucha' : must ? 'Must-have' : 'Nice to have';
+      box.append(b, p, t); li.append(ti, box); return li;
+    }));
+  }
+  drink.addEventListener('change', drawTools); drawTools();
+}
 </script>
 </body>
 </html>
