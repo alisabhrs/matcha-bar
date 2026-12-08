@@ -54,7 +54,7 @@ Text on every color passes 4.5:1 contrast.
 
 Laid out like a paper dress-up game, in the site palette only:
 - A top row with a small pink "matcha bar" stamp and a pink-outlined pill: "welcome to the matcha bar".
-- A butter banner with "dress up chachi" in Munch Sweet (pink) with drawn swirls and a sparkle.
+- A butter banner with "dress up chachi" on one line in Munch Sweet (pink), sized to fit the width, with drawn swirls and a sparkle.
 - Left: Chachi (the waving pose) standing on a butter oval, with the colour swatches under it. The clothes are flat SVG doodles (thick ink outline, like Chachi) layered over the image; the colour is a CSS filter on Chachi only, so the clothes keep their colours.
 - Right: a pink panel with two light cards (tops; bottoms and extras), each item drawn above a pink **pick up** pill (it says **put back** when Chachi is wearing it), and a mint text box with how to play.
 - Under it, three cards: what matcha bar is, who it's for, who Chachi is.

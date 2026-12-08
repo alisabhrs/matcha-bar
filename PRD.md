@@ -46,7 +46,7 @@ Zea (beginner, trip to Japan coming up). Anyone else can use it without signing 
 
 - `matcha.json`: 95 powders I picked from the brands' public pages: brand, name, size, price, currency, source, link, where to buy in Japan, my notes. Prices are re-checked by hand.
 - `matcha.json` also has `shops`: each tea house's shops (name, area, the text Google Maps searches for). The map is Google's keyless embed, so there is no new key.
-- Kanbayashi Shunsho's prices come from its own shop (shop.shunsho.co.jp, 40g tin, yen, tax included), read from my screenshots because that site is blocked for my agent; the photos are the ones I saved from the tea house. Horii Shichimeien's come from its official English shop, in USD.
+- Kanbayashi Shunsho's prices come from its own shop (shop.shunsho.co.jp, 40g tin, yen, tax included), with the tin photos from that shop. Horii Shichimeien's come from its official English shop, in USD.
 - `matcha.json` also marks my own favorites with `"alisa_fav": true` (Ippodo Ummon-no-mukashi, Nakamura Tokichi Fuji-no-Shiro; Kanbayashi Shunsho Mikazuki-no-Shiro once that brand is added).
 - Supabase table `saved`: `id`, `user_id` (default `auth.uid()`), `powder_id`, `list` (watch / pantry / shelf / fav), `rating`, `again` (true = yes, false = no, empty = not decided), `tried_on`, `position` (where a tin sits on the pantry shelves), `created_at`; unique per user, powder and list. Row Level Security: select, insert, update and delete only where `auth.uid() = user_id`.
 - Supabase Auth: email and password.
@@ -74,13 +74,13 @@ Empty, signed out, in use, invalid input, error, loading and long answer, as des
 - I wanted the tins to use the tea houses' own catalog photos. My agent said no at first, because the photos belong to the brands and my own AGENTS.md rule banned them, and suggested recoloured tins instead. I changed the rule: I saved the Ippodo photos myself, they are credited in the README, and every card still links to the brand's page. Powders without a photo keep the recoloured tin.
 - Yamamasa Koyamaen was priced from three different shops, and one card linked to the wrong tea. I found Koyamaen Matcha, a US shop that sells the Yamamasa tins, so all six Yamamasa powders (three new: Senjin no Mukashi, Shikibu no Mukashi, Matsukaze) now use its 30g tin price and product page. Yamamasa's own site has no product photos, so I added an exception to my photo rule and used that shop's photos too. The cards link to Yamamasa's own matcha page (yamamasa-koyamaen.co.jp/en/product/chano-yu.html), not the shop.
 
-- Kanbayashi Shunsho was priced from Sazen Tea in USD. I found its own shop, so its powders now show the shop's yen price for the 40g tin, link to that shop, and 11 more teas (Kyoku-mukashi, Hana-no-Shiro, Komatsu-no-Shiro, Mozu-mukashi, Ryū-no-Kage, Midorige-no-Mukashi, Shōhō, Sōmei-no-Mukashi, Tonouchi-mukashi, Yoshi-no-Mori, Zuihō) are in, with photos I saved myself. I left out teas I had photos of but no price for, and a tin from a different tea house.
+- Kanbayashi Shunsho was priced from Sazen Tea in USD. I found its own shop, so its powders now show the shop's yen price for the 40g tin, link to that shop, and 11 more teas (Kyoku-mukashi, Hana-no-Shiro, Komatsu-no-Shiro, Mozu-mukashi, Ryū-no-Kage, Midorige-no-Mukashi, Shōhō, Sōmei-no-Mukashi, Tonouchi-mukashi, Yoshi-no-Mori, Zuihō) are in. Every Kanbayashi card now shows the shop's own 40g tin photo and links to that tea's page on the shop. I left out teas I had photos of but no price for, and a tin from a different tea house.
 
 - The site used to speak as me ("Alisa's favorite", picks "written as Alisa"). I changed it so the whole site speaks as Chachi, the mascot: the labels say Chachi's favorite / Chachi's pick, cha-bot is Chachi's helper, and the AI picks are written as Chachi. My favorites keep the `alisa_fav` field in `matcha.json`; only the words on screen changed.
 
 ## Later list
 
-- Photos for the other tea houses' powders (Ippodo, Marukyu Koyamaen and Nakamura Tokichi have them now; Kanbayashi Shunsho has them for most teas now; Horii Shichimeien keeps the drawn tin)
+- Photos for the other tea houses' powders (Ippodo, Marukyu Koyamaen and Nakamura Tokichi have them now; Kanbayashi Shunsho has them for every tea now; Horii Shichimeien keeps the drawn tin)
 
 - Recipe card after the AI picks, and the 8-stamp card on My collection
 - Suggest matcha cafés near a city (Foursquare Places API)
