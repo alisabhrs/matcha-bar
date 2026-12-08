@@ -1,0 +1,82 @@
+// Shared helpers for every page: catalog, sign-in, saved lists (Supabase), nav and safe text.
+// SUPABASE_URL and SUPABASE_ANON_KEY come from config.js. They are public by design:
+// Row Level Security on the "saved" table is what keeps each person's lists private.
+
+const db = window.supabase && /^https:\/\//.test(window.SUPABASE_URL || '') ? window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY) : null;
+
+// ---------- catalog ----------
+async function loadCatalog() {
+  try {
+    const response = await fetch('matcha.json');
+    if (!response.ok) throw new Error('Catalog request failed: ' + response.status);
+    const data = await response.json();
+    return data.powders || [];
+  } catch (error) {
+    console.error(error);
+    throw new Error("Couldn't load the catalog. Check your connection and reload.");
+  }
+}
+
+// ---------- auth ----------
+async function currentUser() {
+  if (!db) return null;
+  try { const { data } = await db.auth.getSession(); return data.session ? data.session.user : null; } catch (e) { return null; }
+}
+async function signOut() { try { await db.auth.signOut(); } catch (e) { console.error(e); } location.href = 'index.html'; }
+
+// ---------- saved lists ----------
+// Rows in "saved": { powder_id, list: 'watch' | 'pantry' | 'shelf', rating, again, tried_on }
+async function getLists() {
+  const empty = { watch: [], pantry: [], shelf: [] };
+  if (!db) return empty;
+  try {
+    const { data, error } = await db.from('saved').select('powder_id,list,rating,again,tried_on').order('created_at');
+    if (error) throw error;
+    const lists = { watch: [], pantry: [], shelf: [] };
+    for (const r of data) {
+      if (r.list === 'shelf') lists.shelf.push({ id: r.powder_id, rating: r.rating || 0, again: !!r.again, date: r.tried_on });
+      else lists[r.list].push(r.powder_id);
+    }
+    return lists;
+  } catch (error) {
+    console.error(error);
+    throw new Error("Couldn't load your lists. Try again in a moment.");
+  }
+}
+async function addTo(list, powderId, extra) {
+  const { error } = await db.from('saved').upsert({ powder_id: powderId, list, ...(extra || {}) }, { onConflict: 'user_id,powder_id,list' });
+  if (error) throw error;
+}
+async function removeFrom(list, powderId) {
+  const { error } = await db.from('saved').delete().eq('list', list).eq('powder_id', powderId);
+  if (error) throw error;
+}
+async function updateShelf(powderId, patch) {
+  const { error } = await db.from('saved').update(patch).eq('list', 'shelf').eq('powder_id', powderId);
+  if (error) throw error;
+}
+
+// ---------- nav ----------
+async function renderNav(current) {
+  const nav = document.querySelector('nav');
+  const user = await currentUser();
+  const link = (href, text) => `<a href="${href}"${current === href ? ' aria-current="page"' : ''}>${text}</a>`;
+  nav.innerHTML = `<a class="logo sweet" href="index.html">matcha</a>
+<div class="links">${link('index.html', 'Catalog')}${link('make.html', 'Make your matcha')}${link('chat.html', 'Ask Alisa')}${link('lists.html', 'My lists')}</div>
+${user ? `<span class="who"><span class="mono">${esc(user.email)}</span><button class="btn cta" id="signout">Sign out</button></span>` : `<a class="btn cta" href="signin.html?next=${encodeURIComponent(location.pathname.split('/').pop() || 'index.html')}">Sign in</a>`}`;
+  const so = document.getElementById('signout'); if (so) so.onclick = signOut;
+  return user;
+}
+
+// ---------- small helpers ----------
+function esc(text) {
+  return String(text ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function formatPrice(p) {
+  return p.currency === 'JPY' ? '¥' + Number(p.price).toLocaleString('en-US') : '$' + Number(p.price).toFixed(2);
+}
+const BRAND_COLORS = { 'Ippodo': '#A9C27A', 'Marukyu Koyamaen': '#F2C4D3', 'Nakamura Tokichi': '#B9C9D8', 'Yamamasa Koyamaen': '#E7C98A' };
+function tinHTML(p) {
+  return `<div class="tin" aria-hidden="true"><i style="background:${BRAND_COLORS[p.brand] || '#A9C27A'}"><b></b><span>${esc(p.name)}</span></i></div>`;
+}
+function goSignIn() { location.href = 'signin.html?next=' + encodeURIComponent(location.pathname.split('/').pop() || 'index.html'); }
