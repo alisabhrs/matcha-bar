@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>matcha bar: ask Alisa</title>
+<title>matcha bar: ask cha-bot</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
@@ -23,8 +23,8 @@
 <body>
 <div class="wrap">
 <nav aria-label="Main"></nav>
-<div class="mobilelinks"><a href="index.html">Catalog</a><a href="make.html">Make</a><a href="chat.html">Ask Alisa</a><a href="lists.html">My lists</a></div>
-<h1 class="sweet" style="font-size:clamp(60px,8vw,100px);margin:0">ask alisa</h1>
+<div class="mobilelinks"><a href="index.html">Catalog</a><a href="make.html">Make</a><a href="chat.html">Ask cha-bot</a><a href="lists.html">My lists</a></div>
+<h1 class="sweet" style="font-size:clamp(60px,8vw,100px);margin:0">cha-bot</h1>
 <p style="font-size:18px;max-width:640px;margin:4px 0 22px">Ask me anything about matcha: grades, tools, how to whisk, recipes, or which powder from the catalog to bring home from Japan.</p>
 <section class="chat">
 <div class="log" id="log" aria-live="polite"></div>
@@ -32,7 +32,7 @@
 <form class="ask" id="ask" novalidate><label for="q" class="label" style="position:absolute;left:-9999px">Your question</label><textarea id="q" rows="2" placeholder="What's the difference between usucha and koicha?" maxlength="500"></textarea><button class="btn go" id="send" type="submit">Send</button></form>
 <p class="bad" id="bad" role="alert" hidden></p>
 </section>
-<footer><span>MATCHA BAR · MADE FOR ZEA'S TRIP TO JAPAN</span><span>ALISA ONLY RECOMMENDS POWDERS FROM THE CATALOG</span></footer>
+<footer><span>MATCHA BAR · MADE FOR ZEA'S TRIP TO JAPAN</span><span>CHA-BOT ONLY RECOMMENDS POWDERS FROM THE CATALOG</span></footer>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
@@ -44,7 +44,7 @@ const log = document.getElementById('log'), q = document.getElementById('q'), se
 const history = [];
 const SUGG = ["I'm a total beginner. Where do I start?", 'Which powder is best for an iced latte?', 'How do I bloom my whisk?', 'What should I buy in Uji?'];
 function bubble(role, text) { const d = document.createElement('div'); d.className = 'msg ' + (role === 'user' ? 'me' : 'her'); d.textContent = text; log.appendChild(d); log.scrollTop = log.scrollHeight; return d; }
-function emptyState() { log.innerHTML = ''; bubble('assistant', "Hi! I'm Alisa. Ask me anything about matcha, or tap a question below to start."); }
+function emptyState() { log.innerHTML = ''; bubble('assistant', "Hi! I'm cha-bot, Alisa's matcha helper. Ask me anything about matcha, or tap a question below to start."); }
 document.getElementById('sugg').innerHTML = SUGG.map((s) => `<button class="btn line" type="button">${esc(s)}</button>`).join('');
 document.getElementById('sugg').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { q.value = b.textContent; ask(); } });
 q.addEventListener('input', () => (bad.hidden = true));
@@ -57,7 +57,7 @@ async function ask() {
   if (text.length > 500) { bad.textContent = '✗ Keep it under 500 characters.'; bad.hidden = false; return; }
   history.push({ role: 'user', content: text }); bubble('user', text); q.value = '';
   send.disabled = true; send.textContent = 'Sending…';
-  const typing = document.createElement('div'); typing.className = 'typing'; typing.textContent = 'Alisa is typing…'; log.appendChild(typing); log.scrollTop = log.scrollHeight;
+  const typing = document.createElement('div'); typing.className = 'typing'; typing.textContent = 'cha-bot is typing…'; log.appendChild(typing); log.scrollTop = log.scrollHeight;
   try {
     const response = await fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: history }) });
     if (!response.ok) throw new Error('Chat request failed: ' + response.status);
@@ -66,7 +66,7 @@ async function ask() {
   } catch (error) {
     console.error(error); typing.remove(); history.pop();
     const d = document.createElement('div'); d.className = 'err'; d.setAttribute('role', 'alert');
-    d.innerHTML = '<b>Alisa isn\'t responding right now.</b><span>Your question is back in the box. Try again in a moment.</span>'; log.appendChild(d); q.value = text;
+    d.innerHTML = '<b>cha-bot isn\'t responding right now.</b><span>Your question is back in the box. Try again in a moment.</span>'; log.appendChild(d); q.value = text;
   } finally { send.disabled = false; send.textContent = 'Send'; }
 }
 emptyState();

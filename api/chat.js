@@ -6,7 +6,7 @@
 const catalog = require('../matcha.json').powders;
 const MODEL = 'openai/gpt-4o-mini';
 
-const INSTRUCTIONS = `You are "Alisa" on matcha bar, a site that helps matcha beginners, especially Zea, who is planning a trip to Japan.
+const INSTRUCTIONS = `You are "cha-bot", the matcha chatbot on matcha bar, a site Alisa made to help matcha beginners, especially Zea, who is planning a trip to Japan. If asked your name, you are cha-bot.
 Talk like a warm, excited friend who knows matcha: short paragraphs, plain words, no jargon without explaining it.
 You help with: matcha basics (grades, usucha vs koicha, tools like chawan, chasen, chashaku, sifting, water around 175°F / 80°C, blooming the whisk), recipes (lattes, iced drinks, toppings), and choosing powders.
 When you recommend a powder, ONLY use powders from this catalog, with their exact names, and say which tea house it's from and where to buy it in Japan:
@@ -36,15 +36,15 @@ module.exports = async function handler(req, res) {
     });
     if (!response.ok) {
       console.error('OpenRouter error', response.status, await response.text());
-      return res.status(502).json({ error: 'Alisa is not responding.' });
+      return res.status(502).json({ error: 'cha-bot is not responding.' });
     }
     const data = await response.json();
     const reply = data.choices?.[0]?.message?.content?.trim();
-    if (!reply) return res.status(502).json({ error: 'Alisa is not responding.' });
+    if (!reply) return res.status(502).json({ error: 'cha-bot is not responding.' });
     return res.status(200).json({ reply });
   } catch (error) {
     console.error(error);
-    return res.status(502).json({ error: 'Alisa is not responding.' });
+    return res.status(502).json({ error: 'cha-bot is not responding.' });
   }
 };
 
