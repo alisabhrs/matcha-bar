@@ -53,6 +53,13 @@ Text on every color passes 4.5:1 contrast.
 - Reduced motion: no bob, wiggle or hop; the bubble still shows.
 - **Feeding (Make your matcha):** after **Finish**, a pink **Feed Chachi 🍵** button. Chachi (about 18% of the counter's width, 70–130px) slides in at the counter's bottom-right corner: wave pose → teacup pose while the 3D drink drains over about 2 seconds → jump pose with three pink hearts floating up. The status line under the counter says how many matchas Chachi has had.
 
+## Peeking Chachi chat (`chabot.js`, every page but chat.html)
+
+- Chachi (the waving pose) is tucked behind the right edge of the screen, bottom corner, tilted as if peeking in, with a small pink "chat?" bubble. On hover or focus she slides out a little more; she bobs gently (no bobbing with reduced motion).
+- Tapping her opens a chat card above her: card background, 2px ink border, pink offset shadow, rounded 20px. Header: a small Chachi, "cha-bot" in Munch Sweet, and a 44px ✕. Then the message log (my messages deep green on the right, cha-bot's pink-tint on the left, like chat.html), starter questions as pills, a textarea and **Send**, and an **Open full chat →** link.
+- At 720px and below, the card is the full width minus 12px margins and at most 75% of the screen tall. Chachi is smaller (64px peeking).
+- While the card is open, Chachi hides; ✕ or Esc closes the card and focus goes back to her.
+
 ## About page (about.html): dress up Chachi
 
 Laid out like a paper dress-up game, in the site palette only:
