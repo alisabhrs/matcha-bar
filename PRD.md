@@ -39,7 +39,7 @@ Zea (beginner, trip to Japan coming up). Anyone else can use it without signing 
 
 ## Data
 
-- `matcha.json`: 28 powders I picked from the brands' public pages: brand, name, size, price, currency, source, link, where to buy in Japan, my notes. Prices are re-checked by hand.
+- `matcha.json`: 31 powders I picked from the brands' public pages: brand, name, size, price, currency, source, link, where to buy in Japan, my notes. Prices are re-checked by hand.
 - `matcha.json` also has `shops`: each tea house's shops (name, area, the text Google Maps searches for). The map is Google's keyless embed, so there is no new key.
 - Kanbayashi Shunsho's own site was blocked when I collected prices, so its prices come from Sazen Tea, an Uji retailer that sells it (shown in `price_source`). Horii Shichimeien's come from its official English shop, in USD.
 - `matcha.json` also marks my own favorites with `"alisa_fav": true` (Ippodo Ummon-no-mukashi, Nakamura Tokichi Fuji-no-Shiro; Kanbayashi Shunsho Mikazuki-no-Shiro once that brand is added).
