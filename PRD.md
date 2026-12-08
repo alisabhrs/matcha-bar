@@ -1,0 +1,67 @@
+# PRD: matcha bar
+
+> Draft written with my agent from my answers. Edit anything that isn't how you'd say it.
+
+## Problem
+
+Zea just got into matcha and is going to Japan soon. She doesn't know ceremonial from culinary grade, which tools she needs, how to make a good bowl, or which powders are worth bringing home. Brand sites are separate, mostly in yen, and often sold out, so it's hard to plan what to look for in Kyoto and Uji.
+
+## Who it is for
+
+Zea (beginner, trip to Japan coming up). Anyone else can use it without signing up.
+
+## Goals
+
+1. Zea can browse matcha powders from four Kyoto/Uji tea houses in one place and see where to buy each in Japan.
+2. Zea can tell the site how she likes to drink matcha and get 1–2 powder picks from my catalog, explained in my voice.
+3. Zea can ask a matcha chatbot ("Ask Alisa") her beginner questions.
+4. Zea can keep track of powders she wants (watchlist), owns (pantry) and has tried (my shelf), saved to her account so they follow her to her phone in Japan.
+
+## Non-goals (for 12/11)
+
+- Buying or reserving anything. The site links to the brand's page.
+- Live prices or stock. Prices are checked by hand, with the date shown.
+
+## Features and how I'll know they work
+
+| # | Feature | Done when |
+|---|---|---|
+| 1 | Catalog with brand and use filters | Filtering by a brand shows only that brand; a filter with no matches shows "No powders match" and a Clear filters button |
+| 2 | Make your matcha (AI picks) | Choosing a style and add-ins and pressing **Get my picks** shows a combo name, an explanation, and 1–2 powders that exist in `matcha.json` |
+| 3 | Ask Alisa chatbot | A question gets an answer in my voice; powders it names are all in `matcha.json`; off-topic questions get steered back to matcha |
+| 4 | Accounts + watchlist and pantry (Supabase) | Signed out, saving sends me to sign in; signed in, **Want to try** / **I own this** save to the `saved` table and show on my phone too |
+| 5 | My shelf | **Finished it** moves a powder to the shelf; 1–5 stars and "would buy again" are still there after a reload; the stamp card counts tried powders |
+
+## Data
+
+- `matcha.json`: 20 powders I picked from the brands' public pages: brand, name, size, price, currency, source, link, where to buy in Japan, my notes. Prices are re-checked by hand.
+- Supabase table `saved`: `id`, `user_id` (default `auth.uid()`), `powder_id`, `list` (watch / pantry / shelf), `rating`, `again`, `tried_on`, `created_at`; unique per user, powder and list. Row Level Security: select, insert, update and delete only where `auth.uid() = user_id`.
+- Supabase Auth: email and password.
+- `/api/chat`: my Vercel function for the chatbot, with my instructions and the catalog in its system prompt.
+- `/api/recommend`: my Vercel function. It gets `{ style, addins }`, sends them with the catalog and my instructions to a model on OpenRouter, and returns `{ combo, why, picks: [ids] }`. The key is only in Vercel's settings.
+
+## The AI feature
+
+- Instructions (in `api/recommend.js`): write as Alisa, warm and short; pick 1–2 powders **only** from the catalog ids given; never invent a powder, price or store; explain the pick in 2–3 sentences for a beginner.
+- The function removes any id that isn't in the catalog before answering, so the page never shows a made-up powder.
+- AI test inputs are in PROPOSAL.md and get re-run whenever I change the instructions.
+
+## States
+
+Empty, signed out, in use, invalid input, error, loading and long answer, as described with their tests in PROPOSAL.md. No bring-your-own-key, so no no-key state.
+
+## Decisions
+
+- Vanilla HTML, CSS and JavaScript, plus the Supabase client (`@supabase/supabase-js` 2.45.4, pinned) for sign-in and saved lists.
+- My professor asked for Supabase and a chatbot, so lists moved from `localStorage` to Supabase with a login, and I added Ask Alisa.
+- One catalog file in the repo instead of an API, because none of the four brands has a public API and their pages can't be scraped.
+- My agent recommended a separate 3D tools page. I changed that: 3D and the full simulator go on the Later list until the core features are live and tested.
+- [Add one more recommendation you changed, in your words.]
+
+## Later list
+
+- The matcha bar simulator: bloom the whisk, scale, sifter, kettle in °F/°C, glass with milk, ice and toppings (prototype exists)
+- 3D bowl, whisk, scoop, kettle and holder models (made with Higgsfield, compressed)
+- Recipe card after the AI picks, and the 8-stamp card on My shelf
+- Suggest matcha cafés near a city (Foursquare Places API)
+- The full "make your matcha" game: pick tools, scoop, pour, drag the whisk
