@@ -50,6 +50,16 @@ Text on every color passes 4.5:1 contrast.
 - Reduced motion: no bob, wiggle or hop; the bubble still shows.
 - **Feeding (Make your matcha):** after **Finish**, a pink **Feed Chachi 🍵** button. Chachi (about 18% of the counter's width, 70–130px) slides in at the counter's bottom-right corner: wave pose → teacup pose while the 3D drink drains over about 2 seconds → jump pose with three pink hearts floating up. The status line under the counter says how many matchas Chachi has had.
 
+## About page (about.html): dress up Chachi
+
+Laid out like a paper dress-up game, in the site palette only:
+- A top row with a small pink "matcha bar" stamp and a pink-outlined pill: "welcome to the matcha bar".
+- A butter banner with "dress up chachi" in Munch Sweet (pink) with drawn swirls and a sparkle.
+- Left: Chachi (the waving pose) standing on a butter oval, with the colour swatches under it. The clothes are flat SVG doodles (thick ink outline, like Chachi) layered over the image; the colour is a CSS filter on Chachi only, so the clothes keep their colours.
+- Right: a pink panel with two light cards (tops; bottoms and extras), each item drawn above a pink **pick up** pill (it says **put back** when Chachi is wearing it), and a mint text box with how to play.
+- Under it, three cards: what matcha bar is, who it's for, who Chachi is.
+- Phones: the panel goes under Chachi.
+
 ## States (how they look)
 
 - **Empty:** dashed-border card with a one-word Munch Sweet title ("nothing yet", "no collection yet") and a button to the catalog.
