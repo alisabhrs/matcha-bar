@@ -22,7 +22,7 @@ A matcha site for beginners planning a trip to Japan. Browse powders from four K
 - Plain HTML, CSS and JavaScript.
 - **three.js 0.170.0** (pinned, from jsDelivr), only on `make.html`: draws the 3D counter, loads the models with its GLTFLoader, and moves the whisk, scoop and pours.
 - **@supabase/supabase-js 2.45.4** (pinned, from jsDelivr): sign-in with email and password, and reading and saving each person's lists in the `saved` table. Row Level Security keeps each person's rows private.
-- `matcha.json`: 20 powders, facts collected by hand from each tea house's public pages (prices checked Dec 3, 2026).
+- `matcha.json`: 28 powders from six tea houses, facts collected by hand from public pages (prices checked Dec 3, 2026; Kanbayashi Shunsho and Horii Shichimeien added Dec 8, 2026).
 - `api/recommend.js` (powder picks) and `api/chat.js` (Ask cha-bot): Vercel functions that call a model on OpenRouter with my instructions. The key is only in Vercel's environment variables.
 - `config.js` holds the Supabase project URL and anon key, which are public by design.
 - Fonts: Nunito and DM Mono (Google Fonts), and **Munch Sweet**, my edit of Bonbon by Cyreal with the decorative dots removed, under the SIL Open Font License (`fonts/OFL.txt`).
