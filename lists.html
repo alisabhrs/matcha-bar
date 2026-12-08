@@ -59,7 +59,7 @@ function poster(shelf) {
     const stickers = [fav ? '<span class="stk fav">MY FAV ♥</span>' : '', p.alisa_fav ? '<span class="stk alisa">CHACHI\'S PICK</span>' : '', e.again === true ? '<span class="stk yes">BUY AGAIN!</span>' : e.again === false ? '<span class="stk no">NOPE</span>' : '', e === newest ? '<span class="stk fresh">FRESH!</span>' : ''].join('');
     return `<li class="tile"><div class="oval">${tinHTML(p)}<span class="num" aria-hidden="true">${i + 1}</span><span class="ptag">${esc(formatPrice(p))}</span>${e.rating ? `<span class="burst" aria-label="Rated ${e.rating} of 5">${e.rating}★</span>` : ''}<div class="stks">${stickers}</div></div>
 <h3>${esc(p.name)}</h3><p class="tdate">${esc(p.brand)} · TRIED ${esc(fmtDate(e.date))}</p>
-<div class="tpanel"><div class="stars" role="group" aria-label="Rating for ${esc(p.name)}">${[1, 2, 3, 4, 5].map((s) => `<button class="${s <= e.rating ? 'lit' : ''}" data-act="rate" data-id="${esc(p.id)}" data-s="${s}" aria-label="${s} star${s > 1 ? 's' : ''}">${s <= e.rating ? '★' : '☆'}</button>`).join('')}</div><div class="again" role="group" aria-label="Buy ${esc(p.name)} again?"><span class="label">Buy again? ${e.again === null ? '· not decided' : ''}</span><div style="display:flex;gap:6px"><button class="btn ${e.again === true ? 'go' : 'line'}" aria-pressed="${e.again === true}" data-act="again" data-id="${esc(p.id)}" data-v="${e.again === true ? '' : 'yes'}">${e.again === true ? '✓ Yes' : 'Yes'}</button><button class="btn ${e.again === false ? 'on' : 'line'}" aria-pressed="${e.again === false}" data-act="again" data-id="${esc(p.id)}" data-v="${e.again === false ? '' : 'no'}">${e.again === false ? '✗ No' : 'No'}</button></div></div><button class="btn ${fav ? 'on' : 'line'}" aria-pressed="${fav}" data-act="fav" data-id="${esc(p.id)}">${fav ? '♥ Favorite' : '♡ Favorite'}</button></div></li>`;
+<div class="tpanel"><div class="stars" role="group" aria-label="Rating for ${esc(p.name)}">${[1, 2, 3, 4, 5].map((s) => `<button class="${s <= e.rating ? 'lit' : ''}" data-act="rate" data-id="${esc(p.id)}" data-s="${s}" aria-label="${s} star${s > 1 ? 's' : ''}">${s <= e.rating ? '★' : '☆'}</button>`).join('')}</div><div class="again" role="group" aria-label="Buy ${esc(p.name)} again?"><span class="label">Buy again? ${e.again === null ? '· not decided' : ''}</span><div style="display:flex;gap:6px"><button class="btn ${e.again === true ? 'go' : 'line'}" aria-pressed="${e.again === true}" data-act="again" data-id="${esc(p.id)}" data-v="${e.again === true ? '' : 'yes'}">${e.again === true ? '✓ Yes' : 'Yes'}</button><button class="btn ${e.again === false ? 'on' : 'line'}" aria-pressed="${e.again === false}" data-act="again" data-id="${esc(p.id)}" data-v="${e.again === false ? '' : 'no'}">${e.again === false ? '✗ No' : 'No'}</button></div></div><button class="btn ${fav ? 'on' : 'line'}" aria-pressed="${fav}" data-act="fav" data-id="${esc(p.id)}">${fav ? '♥ Favorite' : '♡ Favorite'}</button><form class="note" data-id="${esc(p.id)}"><label for="n-${esc(p.id)}">My notes</label><textarea id="n-${esc(p.id)}" maxlength="500" rows="3" placeholder="How did it taste? How did you make it?">${esc(e.note)}</textarea><div class="nrow"><button class="btn go" type="submit">Save note</button><span class="nmsg" role="status"></span></div></form></div></li>`;
   }).join('');
   return `<section class="poster" aria-label="My collection"><h2 class="ptitle">my collection</h2><p class="pby">TRIED &amp; TASTED BY ME</p><span class="pword w1" aria-hidden="true">SO GOOD</span><span class="pword w2" aria-hidden="true">!!!!!</span><ol class="tiles">${tiles}</ol><div class="ticker" aria-hidden="true">SIP ★ ★ ★ STAMP ★ ★ ★ REPEAT ★ ★ ★ ${shelf.length} TRIED!</div></section>`;
 }
@@ -157,6 +157,19 @@ document.addEventListener('click', async (e) => {
     if (act === 'finish' || act === 'unown') picked = null;
     L = await getLists(); render();
   } catch (err) { console.error(err); b.disabled = false; document.getElementById('view').insertAdjacentHTML('afterbegin', `<div class="err" role="alert"><b>Couldn't save that. Try again.</b></div>`); }
+});
+document.addEventListener('submit', async (e) => {
+  const f = e.target.closest('form.note'); if (!f) return; e.preventDefault();
+  const id = f.dataset.id, box = f.querySelector('textarea'), msg = f.querySelector('.nmsg'), btn = f.querySelector('button');
+  const text = box.value.trim();
+  if (text.length > 500) { msg.textContent = '✗ Keep it under 500 characters.'; return; }
+  btn.disabled = true; msg.textContent = 'Saving…';
+  try {
+    await updateShelf(id, { note: text || null });
+    const entry = L.shelf.find((x) => x.id === id); if (entry) entry.note = text;
+    msg.textContent = 'Saved ✓';
+  } catch (err) { console.error(err); msg.textContent = "Couldn't save your note. Try again."; }
+  btn.disabled = false;
 });
 (async () => {
   const user = await renderNav('lists.html');

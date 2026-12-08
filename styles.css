@@ -103,6 +103,7 @@ footer{margin-top:56px;padding-top:16px;border-top:1.5px solid var(--line);font:
 .tdate{margin:4px 0 10px;font:500 12px 'DM Mono',monospace;opacity:.9}
 .tpanel{background:var(--card);color:var(--ink);border-radius:16px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;max-width:300px}
 .tpanel .again{align-items:center}
+.tpanel .note{width:100%;display:flex;flex-direction:column;gap:6px;background:var(--butter);border-radius:12px;padding:10px;background-image:repeating-linear-gradient(transparent 0 23px,rgba(181,70,111,.18) 23px 24px)}.tpanel .note label{font-weight:800;font-size:14px}.tpanel .note textarea{width:100%;box-sizing:border-box;font:14px/24px "DM Mono",ui-monospace,monospace;color:var(--ink);background:transparent;border:1.5px solid rgba(43,42,32,.3);border-radius:8px;padding:4px 8px;resize:vertical;min-height:76px}.tpanel .note textarea:focus{outline:3px solid var(--pink);outline-offset:1px}.tpanel .nrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.tpanel .nmsg{font-size:13px;font-weight:700}
 .ticker{margin:34px -20px 0;background:var(--pink);color:#fff;border-top:2px solid var(--ink);font:900 14px 'Nunito',sans-serif;letter-spacing:.06em;padding:10px;text-align:center;white-space:nowrap;overflow:hidden}
 
 /* Chachi, the mascot (DESIGN.md) */

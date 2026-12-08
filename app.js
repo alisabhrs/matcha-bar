@@ -25,16 +25,16 @@ async function currentUser() {
 async function signOut() { try { await db.auth.signOut(); } catch (e) { console.error(e); } location.href = 'index.html'; }
 
 // ---------- saved lists ----------
-// Rows in "saved": { powder_id, list: 'watch' | 'pantry' | 'shelf' (shown as "My collection") | 'fav', rating, again (true / false / null = not decided), tried_on }
+// Rows in "saved": { powder_id, list: 'watch' | 'pantry' | 'shelf' (shown as "My collection") | 'fav', rating, again (true / false / null = not decided), tried_on, note (up to 500 characters) }
 async function getLists() {
   const empty = { watch: [], pantry: [], shelf: [], fav: [] };
   if (!db) return empty;
   try {
-    const { data, error } = await db.from('saved').select('powder_id,list,rating,again,tried_on,position').order('position').order('created_at');
+    const { data, error } = await db.from('saved').select('powder_id,list,rating,again,tried_on,position,note').order('position').order('created_at');
     if (error) throw error;
     const lists = { watch: [], pantry: [], shelf: [], fav: [] };
     for (const r of data) {
-      if (r.list === 'shelf') lists.shelf.push({ id: r.powder_id, rating: r.rating || 0, again: r.again === true ? true : r.again === false ? false : null, date: r.tried_on });
+      if (r.list === 'shelf') lists.shelf.push({ id: r.powder_id, rating: r.rating || 0, again: r.again === true ? true : r.again === false ? false : null, date: r.tried_on, note: r.note || '' });
       else lists[r.list].push(r.powder_id);
     }
     return lists;
