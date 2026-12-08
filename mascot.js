@@ -18,7 +18,8 @@
     'chat.html': ['Ask cha-bot anything about matcha!'],
     'where.html': ['Tap Directions and Google Maps takes you there.'],
     'lists.html': ['Tried one? Give it stars!', 'Finished a tin? Move it to your collection.'],
-    'signin.html': ['Sign in so your lists follow you to your phone!']
+    'signin.html': ['Sign in so your lists follow you to your phone!'],
+    'about.html': ['Hi, I\'m Chachi! Dress me up!', 'Try me in sakura pink!']
   };
   // where Chachi sits on each page: [selector, pose, kind]  kind: 'title' (after the heading text) | 'corner' (sits on the element's corner)
   const SPOTS = {
@@ -27,7 +28,8 @@
     'chat.html': [['main h1, h1', 'wave', 'title']],
     'where.html': [['h1', 'cup', 'title']],
     'lists.html': [['h1', 'jump', 'title']],
-    'signin.html': [['h1', 'wave', 'title']]
+    'signin.html': [['h1', 'wave', 'title']],
+    'about.html': [['#who h2', 'jump', 'title']]
   };
   const page = location.pathname.split('/').pop() || 'index.html';
   const lines = [...(PAGE[page] || []), ...TIPS];
