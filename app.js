@@ -30,7 +30,7 @@ async function getLists() {
   const empty = { watch: [], pantry: [], shelf: [], fav: [] };
   if (!db) return empty;
   try {
-    const { data, error } = await db.from('saved').select('powder_id,list,rating,again,tried_on').order('created_at');
+    const { data, error } = await db.from('saved').select('powder_id,list,rating,again,tried_on,position').order('position').order('created_at');
     if (error) throw error;
     const lists = { watch: [], pantry: [], shelf: [], fav: [] };
     for (const r of data) {
@@ -44,12 +44,18 @@ async function getLists() {
   }
 }
 async function addTo(list, powderId, extra) {
-  const { error } = await db.from('saved').upsert({ powder_id: powderId, list, ...(extra || {}) }, { onConflict: 'user_id,powder_id,list' });
+  // A new pantry tin goes at the end of the shelves: seconds since 1970 sort after the 1, 2, 3… a drag saves.
+  const at = list === 'pantry' ? { position: Math.floor(Date.now() / 1000) } : {};
+  const { error } = await db.from('saved').upsert({ powder_id: powderId, list, ...at, ...(extra || {}) }, { onConflict: 'user_id,powder_id,list' });
   if (error) throw error;
 }
 async function removeFrom(list, powderId) {
   const { error } = await db.from('saved').delete().eq('list', list).eq('powder_id', powderId);
   if (error) throw error;
+}
+async function setPantryOrder(ids) {
+  const results = await Promise.all(ids.map((id, i) => db.from('saved').update({ position: i + 1 }).eq('list', 'pantry').eq('powder_id', id)));
+  const failed = results.find((r) => r.error); if (failed) throw failed.error;
 }
 async function updateShelf(powderId, patch) {
   const { error } = await db.from('saved').update(patch).eq('list', 'shelf').eq('powder_id', powderId);
