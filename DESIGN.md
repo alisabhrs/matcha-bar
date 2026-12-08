@@ -50,7 +50,7 @@ Text on every color passes 4.5:1 contrast.
 
 Max width 1180px. Grids use `repeat(auto-fit, minmax(min(100%, 260px), 1fr))` so they stack on a phone. Everything must work at 360px wide.
 
-## Simulator (simulator.html)
+## Make your matcha (make.html): order + 3D counter
 
 - Same page tokens: mint background, card panels with the pink line, green `go` buttons, pink buttons for the hands-on steps (sift, whisk, pour the matcha), outlined ghost buttons.
 - The 3D counter sits in a rounded card (26px radius, 900:560). Fixed camera: no zoom or orbit, so it reads like a café counter on a phone too.

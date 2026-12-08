@@ -3,7 +3,7 @@
 ## Always
 
 - Read PROPOSAL.md, PRD.md and DESIGN.md before changing code. Build one piece at a time.
-- Plain HTML, CSS and JavaScript, plus the pinned Supabase client, and three.js 0.170.0 (pinned) only on `simulator.html`. No frameworks, no build step, no new libraries unless I ask.
+- Plain HTML, CSS and JavaScript, plus the pinned Supabase client, and three.js 0.170.0 (pinned) only on `make.html`. No frameworks, no build step, no new libraries unless I ask.
 - Every `fetch` sits inside `try/catch` and checks `response.ok` before reading the body.
 - Use the colors, fonts and components in DESIGN.md. Munch Sweet only for one-word titles.
 - Design every state in PROPOSAL.md: empty, in use, invalid, error, loading, long answer.

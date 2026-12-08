@@ -27,11 +27,10 @@ Zea (beginner, trip to Japan coming up). Anyone else can use it without signing 
 | # | Feature | Done when |
 |---|---|---|
 | 1 | Catalog with brand and use filters | Filtering by a brand shows only that brand; a filter with no matches shows "No powders match" and a Clear filters button |
-| 2 | Make your matcha (AI picks) | Choosing a style and add-ins and pressing **Get my picks** shows a combo name, an explanation, and 1–2 powders that exist in `matcha.json` |
+| 2 | Make your matcha: order, AI picks, then make it in 3D | On `make.html` I order a drink (milk, sweetener, toppings). **Not sure which powder? Get my picks** sends my order to `/api/recommend` and shows a combo name, an explanation and 1–2 powders that exist in `matcha.json`; the first pick goes into my order and the tin turns that brand's colour. Then the buttons make the drink in order: heat to 175°F, bloom the whisk, scoop 3 times and sift, 10 ml paste, 40 ml whisked to froth, then the glass fills in order. Dragging the whisk into the bowl before it's bloomed shows a warning |
 | 3 | Ask cha-bot chatbot | A question gets an answer in my voice; powders it names are all in `matcha.json`; off-topic questions get steered back to matcha |
 | 4 | Accounts + watchlist and pantry (Supabase) | Signed out, saving sends me to sign in; signed in, **Want to try** / **I own this** save to the `saved` table and show on my phone too |
 | 5 | My shelf | **Finished it** moves a powder to the shelf; 1–5 stars and "would buy again" are still there after a reload; the stamp card counts tried powders |
-| 6 | Matcha bar simulator (3D) | On `simulator.html`, pressing the buttons in order makes a drink: heat to 175°F, bloom the whisk (the tines open), scoop 3 times and sift, 10 ml paste, 40 ml whisked to froth, then the glass fills in order; dragging the whisk into the bowl before it's bloomed shows a warning; picking a powder recolours the tin for its brand |
 | 7 | Favorites and "buy again: yes / no" on My shelf (added 12/07) | **♡ Favorite** on a shelf powder saves it as a favorite; **Buy again?** has **Yes** and **No**, and a powder with neither picked shows "not decided"; all three are still there after a reload |
 | 8 | Labels on catalog cards (added 12/07) | A powder on My shelf shows a **✓ Tried** stamp, a favorite shows **♥ My favorite**, and my own picks show **★ Alisa's favorite**, so Zea doesn't buy something she already tried by mistake |
 | 9 | Two more tea houses (added 12/08) | The catalog has Kanbayashi Shunsho and Horii Shichimeien (incl. Uji Mukashi) with their own filter chips; Kanbayashi Shunsho Mikazuki-no-Shiro shows **★ Alisa's favorite** |
@@ -65,7 +64,7 @@ Empty, signed out, in use, invalid input, error, loading and long answer, as des
 - My professor asked for Supabase and a chatbot, so lists moved from `localStorage` to Supabase with a login, and I added the Ask cha-bot chatbot.
 - One catalog file in the repo instead of an API, because none of the four brands has a public API and their pages can't be scraped.
 - My agent recommended a separate 3D tools page. I changed that: 3D and the full simulator go on the Later list until the core features are live and tested.
-- My agent suggested keeping the simulator for after the demo. I asked for it in 3D now, so it's feature 6. It uses the 9 Higgsfield models (bowl, whisk, scoop, whisk holder, kettle, scale, sifter, glass, tin) and three.js. The first bloomed whisk was too wide to fit in the bowl and cup, so I had it made smaller.
+- My agent suggested keeping the simulator for after the demo. I asked for it in 3D now. Then I merged it into Make your matcha, because ordering a drink and making it are the same idea: the AI picks now happen inside the order, and the old separate picks form is gone. It uses the 9 Higgsfield models (bowl, whisk, scoop, whisk holder, kettle, scale, sifter, glass, tin) and three.js. The first bloomed whisk was too wide to fit in the bowl and cup, so I had it made smaller.
 - I wanted the tins to use the tea houses' own catalog photos. Those belong to the brands, so instead one tin model is recoloured per brand and labelled with the powder's name, and each powder links to the real product page.
 
 ## Later list
