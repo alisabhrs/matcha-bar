@@ -13,7 +13,7 @@ A matcha site for beginners planning a trip to Japan. Browse powders from four K
 1. **Catalog** (home page): filter by tea house or by use. Tap **♡ Want to try** or **I own this** on any powder.
 2. **Ask cha-bot:** ask any matcha question, or tap a suggested one. Or, on any other page, tap **Chachi peeking in from the bottom right** and chat with cha-bot in a small card without leaving the page; the conversation follows you from page to page.
 3. **Make your matcha:** order your drink (iced or hot latte, iced matcha or usucha, with your milk, sweetener and toppings). Tap **Not sure which powder? Get my picks** and Chachi names your drink, explains it, and picks one or two powders from the catalog. Then make it on a 3D counter: heat the kettle, bloom the whisk, scoop and sift onto the scale, whisk, then build the glass. Drag the whisk yourself, or use the buttons.
-4. **Where to buy:** every tea house shop in Kyoto and Uji on a map, with **Show on map** and **Directions** (Google Maps). Signed in, each shop says how many of its powders are on your watchlist.
+4. **Where to buy:** every tea house shop in Kyoto and Uji, plus Tokyo shops that sell matcha powders (Atelier Matcha, Dobashien, Cha no Ikedaya and more), on a map, with **Show on map** and **Directions** (Google Maps). Signed in, each shop says how many of its powders are on your watchlist.
 5. **Sign in** to save, then **My lists:**
    - **Watchlist:** a receipt of what you want to try, with where to buy each powder in Japan, and **Bought it →**.
    - **Pantry:** your tins on shelves. Drag them to reorder, or tap one for **Finished it** and **Remove**.
