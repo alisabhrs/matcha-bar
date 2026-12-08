@@ -83,6 +83,7 @@ function formatPrice(p) {
 }
 const BRAND_COLORS = { 'Ippodo': '#A9C27A', 'Marukyu Koyamaen': '#F2C4D3', 'Nakamura Tokichi': '#B9C9D8', 'Yamamasa Koyamaen': '#E7C98A', 'Kanbayashi Shunsho': '#D9B8E0', 'Horii Shichimeien': '#9FCFC0' };
 function tinHTML(p) {
+  if (p.img) return `<div class="tin photo"><img src="${esc(p.img)}" alt="" loading="lazy" width="90" height="120" onerror="this.parentNode.classList.remove('photo');this.remove()"></div>`;
   return `<div class="tin" aria-hidden="true"><i style="background:${BRAND_COLORS[p.brand] || '#A9C27A'}"><b></b><span>${esc(p.name)}</span></i></div>`;
 }
 function goSignIn() { location.href = 'signin.html?next=' + encodeURIComponent(location.pathname.split('/').pop() || 'index.html'); }

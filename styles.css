@@ -25,6 +25,7 @@ nav .who .mono{position:absolute;left:-9999px}
 .box .wood{height:10px;background:repeating-linear-gradient(90deg,#E2C28E 0 10px,transparent 10px 14px)}
 .box .in{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
 .tin{background:var(--tint);border-radius:14px;height:140px;display:grid;place-items:center}
+.tin.photo img{height:120px;width:auto;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(0,0,0,.12))}
 .tin i{display:flex;flex-direction:column;width:88px;height:110px;border-radius:12px;overflow:hidden;font-style:normal}
 .tin i b{height:20px;background:rgba(0,0,0,.18)}.tin i span{margin:14px 9px;background:var(--card);border-radius:6px;padding:6px 2px;text-align:center;font:800 11px 'Nunito',sans-serif;color:var(--deep)}
 .label{font-size:12px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
