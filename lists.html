@@ -63,13 +63,16 @@ function poster(shelf) {
   return `<section class="poster" aria-label="My collection"><h2 class="ptitle">my collection</h2><p class="pby">TRIED &amp; TASTED BY ME</p><span class="pword w1" aria-hidden="true">SO GOOD</span><span class="pword w2" aria-hidden="true">!!!!!</span><ol class="tiles">${tiles}</ol><div class="ticker" aria-hidden="true">SIP ★ ★ ★ STAMP ★ ★ ★ REPEAT ★ ★ ★ ${shelf.length} TRIED!</div></section>`;
 }
 // Watchlist drawn as a receipt in a wire basket (DESIGN.md: Watchlist receipt)
+// small tin for the basket and receipt: the photo, or a plain tin in the brand colour
+const miniTin = (p) => p.img ? `<img src="${esc(p.img)}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'mt'}))">` : `<i class="mt" style="background:${BRAND_COLORS[p.brand] || '#A9C27A'}"></i>`;
 function receipt(items) {
   const count = {}; items.forEach((p) => { count[p.brand] = (count[p.brand] || 0) + 1; });
   const top = Object.keys(count).sort((a, b) => count[b] - count[a])[0];
   const newest = items[items.length - 1];
   const towns = [...new Set(items.map((p) => (/Uji/.test(p.buy_in_japan) ? 'Uji' : 'Kyoto')))].join(' · ');
-  const lines = items.map((p) => `<li><div class="rline"><span>${esc(p.name)}</span><i aria-hidden="true"></i><span>${esc(formatPrice(p))}</span></div><p class="rsub">${esc(p.brand)} · buy at ${esc(p.buy_in_japan)}</p><div class="racts"><button class="btn go" data-act="bought" data-id="${esc(p.id)}">Bought it →</button><button class="btn line" data-act="unwatch" data-id="${esc(p.id)}" aria-label="Remove ${esc(p.name)}" style="width:48px;padding:0">✕</button></div></li>`).join('');
-  return `<div class="basket"><div class="receipt"><p class="rtop">WATCHLIST SNEAK PEEK</p><hr><h2>What's on my list?</h2><hr><ol>${lines}</ol><hr><p class="rfoot">${items.length} powder${items.length > 1 ? 's' : ''} I'm eyeing for my trip</p><p class="rtown">${esc(towns)}, Japan</p><hr></div><div class="rtag" aria-hidden="true"><small>FEATURING</small><b>${esc(top)}</b><span>${esc(newest.name)}</span></div></div>`;
+  const inCart = items.slice(0, 6).map((p, i) => `<span style="--r:${[-8, 6, -3, 9, -6, 4][i]}deg">${miniTin(p)}</span>`).join('') + (items.length > 6 ? `<b class="more">+${items.length - 6} more</b>` : '');
+  const lines = items.map((p) => `<li><span class="rthumb" aria-hidden="true">${miniTin(p)}</span><div><div class="rline"><span>${esc(p.name)}</span><i aria-hidden="true"></i><span>${esc(formatPrice(p))}</span></div><p class="rsub">${esc(p.brand)} · buy at ${esc(p.buy_in_japan)}</p><div class="racts"><button class="btn go" data-act="bought" data-id="${esc(p.id)}">Bought it →</button><button class="btn line" data-act="unwatch" data-id="${esc(p.id)}" aria-label="Remove ${esc(p.name)}" style="width:48px;padding:0">✕</button></div></div></li>`).join('');
+  return `<div class="basket"><div class="cart" aria-hidden="true"><div class="cin">${inCart}</div></div><div class="receipt"><p class="rtop">WATCHLIST SNEAK PEEK</p><hr><h2>What's on my list?</h2><hr><ol>${lines}</ol><hr><p class="rfoot">${items.length} powder${items.length > 1 ? 's' : ''} I'm eyeing for my trip</p><p class="rtown">${esc(towns)}, Japan</p><hr></div><div class="rtag" aria-hidden="true"><small>FEATURING</small><b>${esc(top)}</b><span>${esc(newest.name)}</span></div></div>`;
 }
 const empty = (title, text) => `<div class="empty"><p class="sweet">${title}</p><p>${text}</p><a class="btn go" href="index.html#catalog">Browse the catalog</a></div>`;
 const head = (p) => `${tinHTML(p)}<div style="flex:1 1 200px"><span class="label">${esc(p.brand)}</span><h2 style="margin:0;font-size:22px">${esc(p.name)}</h2><span style="font-size:14px">${esc(formatPrice(p))} · ${esc(p.size)}</span></div>`;
