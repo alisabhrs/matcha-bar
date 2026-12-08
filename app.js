@@ -57,6 +57,17 @@ async function setPantryOrder(ids) {
   const results = await Promise.all(ids.map((id, i) => db.from('saved').update({ position: i + 1 }).eq('list', 'pantry').eq('powder_id', id)));
   const failed = results.find((r) => r.error); if (failed) throw failed.error;
 }
+// tasting goal (PRD 17): one row per user in `goals`
+async function getGoal() {
+  if (!db) return null;
+  const { data, error } = await db.from('goals').select('target').maybeSingle();
+  if (error) throw error;
+  return data ? data.target : null;
+}
+async function setGoal(userId, target) {
+  const { error } = await db.from('goals').upsert({ user_id: userId, target, updated_at: new Date().toISOString() }, { onConflict: 'user_id' });
+  if (error) throw error;
+}
 async function updateShelf(powderId, patch) {
   const { error } = await db.from('saved').update(patch).eq('list', 'shelf').eq('powder_id', powderId);
   if (error) throw error;

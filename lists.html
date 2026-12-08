@@ -27,14 +27,22 @@
 .ptin.ghost{position:fixed;z-index:50;pointer-events:none;cursor:grabbing;filter:drop-shadow(0 12px 10px rgba(0,0,0,.25));transform:rotate(-4deg)}
 @media(max-width:560px){.ptin .tin{height:110px}.ptin .tin i{width:70px;height:90px}.ptin .tin i span{font-size:9px;margin:10px 5px}}
 .badge{width:120px;height:120px;border-radius:50%;background:#E48AAB;display:grid;place-items:center;text-align:center;color:#fff;font-size:28px;transform:rotate(-8deg)}
+.lhead{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.goal{background:var(--butter);border:2px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--pink);padding:14px 18px;width:min(100%,360px);box-sizing:border-box;transform:rotate(1.5deg);margin:8px 6px 0 0}
+.goal h2{margin:0;font-size:26px;color:var(--deep);line-height:1}.goal .gnum{font-size:44px;font-weight:800;line-height:1.1;margin:4px 0}.goal .gnum b{color:var(--pink)}.goal .gnum small{font-size:16px;font-weight:700;color:var(--deep)}
+.goal .gdots{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 8px}.goal .gdots i{width:13px;height:13px;border-radius:0 0 8px 8px;border:2px solid var(--green);border-top-width:3px;box-sizing:border-box}.goal .gdots i.f{background:var(--pink);border-color:var(--pink)}
+.goal .gbar{height:14px;border:2px solid var(--ink);border-radius:8px;background:#fff;overflow:hidden;margin:6px 0 8px}.goal .gbar span{display:block;height:100%;background:var(--pink)}
+.goal .gline{font-family:"DM Mono",ui-monospace,monospace;font-size:14px;margin:0 0 10px}.goal .grow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.goal input{width:90px;min-height:44px;box-sizing:border-box;font:700 18px Nunito,sans-serif;border:2px solid var(--ink);border-radius:10px;padding:0 10px;background:#fff}.goal input:focus{outline:3px solid var(--pink);outline-offset:1px}.goal .gmsg{font-size:13px;font-weight:700;margin:8px 0 0;min-height:1em}
+@media(max-width:720px){.goal{width:100%;transform:none;margin:4px 0 8px}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <nav aria-label="Main"></nav>
 <div class="mobilelinks"><a href="index.html">Catalog</a><a href="make.html">Make</a><a href="chat.html">Ask cha-bot</a><a href="where.html">Where to buy</a><a href="lists.html">My lists</a><a href="about.html">About</a></div>
-<h1 class="sweet" style="font-size:clamp(60px,8vw,100px);margin:0">my lists</h1>
-<p class="mono label">Saved to your account</p>
+<div class="lhead"><div><h1 class="sweet" style="font-size:clamp(60px,8vw,100px);margin:0">my lists</h1>
+<p class="mono label">Saved to your account</p></div><section class="goal" id="goal" aria-label="My tasting goal" hidden></section></div>
 <div class="tabs" role="tablist" id="tabs"></div>
 <div id="view"></div>
 <dialog id="notebox" aria-labelledby="nb-title"><form class="note" method="dialog"><h2 id="nb-title" class="nbt"></h2><label for="nb-text">My notes</label><textarea id="nb-text" maxlength="500" rows="5" placeholder="How did it taste? How did you make it?"></textarea><div class="nrow"><button class="btn go" type="submit" value="save">Save note</button><button class="btn line" type="button" data-close>Close</button><span class="nmsg" role="status"></span></div></form></dialog>
@@ -81,6 +89,7 @@ const head = (p) => `${tinHTML(p)}<div style="flex:1 1 200px"><span class="label
 const fmtDate = (d) => d ? new Date(d + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }).toUpperCase() : '';
 
 function render() {
+  drawGoal();
   const T = [['watchlist', 'Watchlist', L.watch.length], ['pantry', 'Pantry', L.pantry.length], ['collection', 'My collection', L.shelf.length]];
   document.getElementById('tabs').innerHTML = T.map(([k, n, c]) => `<button role="tab" aria-selected="${tab === k}" class="btn ${tab === k ? 'go' : 'line'}" data-tab="${k}">${n} · ${c}</button>`).join('');
   const v = document.getElementById('view');
@@ -185,13 +194,49 @@ document.addEventListener('submit', async (e) => {
   } catch (err) { console.error(err); msg.textContent = "Couldn't save your note. Try again."; }
   btn.disabled = false;
 });
+// ---------- tasting goal (PRD 17) ----------
+let goal = null, goalEdit = false, me = null, goalReady = false;
+function goalLine(done, target) {
+  const left = target - done;
+  if (left <= 0) return done > target ? `goal smashed! ${done - target} extra 🍵` : 'goal reached! you\'re a matcha master 🍵';
+  if (done === 0) return `${left} to go. let's get whisking!`;
+  if (left === 1) return 'just 1 more! so close!';
+  if (done / target >= 0.5) return `halfway there! ${left} more to go`;
+  return `${left} more to go!`;
+}
+function drawGoal(msg) {
+  const g = document.getElementById('goal'); if (!me || !goalReady) { g.hidden = true; return; }
+  g.hidden = false; const done = L.shelf.length;
+  if (goalEdit || !goal) {
+    g.innerHTML = `<h2 class="sweet">my goal</h2><form class="gform" novalidate><p class="gline"><label for="gin">How many tins do you want to try?</label></p><div class="grow"><input id="gin" type="number" inputmode="numeric" min="1" max="200" step="1" value="${goal || ''}" placeholder="15" required><button class="btn go" type="submit">${goal ? 'Save' : 'Set my goal'}</button>${goal ? '<button class="btn line" type="button" data-gcancel>Cancel</button>' : ''}</div><p class="gmsg" role="status">${esc(msg || '')}</p></form>`;
+    return;
+  }
+  const n = Math.min(done, goal), dots = goal <= 20 ? `<div class="gdots" aria-hidden="true">${Array.from({ length: goal }, (_, i) => `<i class="${i < n ? 'f' : ''}"></i>`).join('')}</div>` : `<div class="gbar" aria-hidden="true"><span style="width:${Math.round(n / goal * 100)}%"></span></div>`;
+  g.innerHTML = `<h2 class="sweet">my goal</h2><p class="gnum" aria-label="${done} of ${goal} tins tried"><b>${done}</b>/${goal} <small>tins tried</small></p>${dots}<p class="gline">${esc(goalLine(done, goal))}</p><div class="grow"><button class="btn line" type="button" data-gedit>Change</button></div><p class="gmsg" role="status">${esc(msg || '')}</p>`;
+}
+document.addEventListener('click', (e) => {
+  if (e.target.closest('[data-gedit]')) { goalEdit = true; drawGoal(); document.getElementById('gin').focus(); }
+  if (e.target.closest('[data-gcancel]')) { goalEdit = false; drawGoal(); }
+});
+document.addEventListener('submit', async (e) => {
+  const f = e.target.closest('.gform'); if (!f) return; e.preventDefault();
+  const box = f.querySelector('input'), msg = f.querySelector('.gmsg'), btn = f.querySelector('button[type=submit]');
+  const v = Number(box.value);
+  if (!Number.isInteger(v) || v < 1 || v > 200) { msg.textContent = 'Pick a number from 1 to 200.'; return; }
+  btn.disabled = true; msg.textContent = 'Saving…';
+  try { await setGoal(me.id, v); goal = v; goalEdit = false; drawGoal('Saved ✓'); }
+  catch (err) { console.error(err); msg.textContent = "Couldn't save your goal. Try again."; btn.disabled = false; }
+});
 (async () => {
   const user = await renderNav('lists.html');
   const v = document.getElementById('view');
   if (!user) { document.getElementById('tabs').innerHTML = ''; v.innerHTML = `<div class="empty"><p class="sweet">sign in</p><p>Sign in to see your watchlist, pantry and collection. They'll follow you to any device.</p><a class="btn go" href="signin.html?next=lists.html">Sign in or create an account</a></div>`; return; }
   v.innerHTML = '<p class="mono label">Loading your lists…</p>';
+  me = user;
   try { catalog = await loadCatalog(); L = await getLists(); render(); }
   catch (e) { v.innerHTML = `<div class="err" role="alert"><b>${esc(e.message)}</b><button class="btn go" onclick="location.reload()">Try again</button></div>`; }
+  try { goal = await getGoal(); goalReady = true; drawGoal(); }
+  catch (e) { console.error(e); goalReady = true; drawGoal("Couldn't load your goal. Reload to try again."); }
 })();
 }
 </script>
