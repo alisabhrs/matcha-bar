@@ -67,7 +67,7 @@ async function renderNav(current) {
   const nav = document.querySelector('nav');
   const user = await currentUser();
   const link = (href, text) => `<a href="${href}"${current === href ? ' aria-current="page"' : ''}>${text}</a>`;
-  nav.innerHTML = `<a class="logo sweet" href="index.html">matcha</a>
+  nav.innerHTML = `<a class="logo" href="index.html" aria-label="matcha bar, home"><img src="img/chachi-wave.webp" alt="" width="52" height="51"><span class="sweet">matcha bar</span></a>
 <div class="links">${link('index.html', 'Catalog')}${link('make.html', 'Make your matcha')}${link('chat.html', 'Ask cha-bot')}${link('where.html', 'Where to buy')}${link('lists.html', 'My lists')}</div>
 ${user ? `<span class="who"><span class="mono">${esc(user.email)}</span><button class="btn cta" id="signout" title="Signed in as ${esc(user.email)}">Sign out</button></span>` : `<a class="btn cta" href="signin.html?next=${encodeURIComponent(location.pathname.split('/').pop() || 'index.html')}">Sign in</a>`}`;
   const so = document.getElementById('signout'); if (so) so.onclick = signOut;

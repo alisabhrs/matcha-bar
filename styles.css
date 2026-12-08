@@ -11,7 +11,7 @@ a{color:var(--deep)}
 .btn:focus-visible,.chip input:focus-visible+span,select:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
 .go{background:var(--green);color:#fff}.line{background:transparent;color:var(--ink);border-color:var(--ink)}.on{background:var(--pink);color:#fff}
 nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:16px 0 40px;padding:10px 14px 10px 20px;background:var(--pink);border-radius:16px}
-nav .logo{color:#fff;text-decoration:none;font-size:38px}
+nav .logo{display:inline-flex;flex-direction:column;align-items:center;gap:0;color:#fff;text-decoration:none;min-height:44px}nav .logo img{width:52px;height:auto;display:block;transition:transform .2s}nav .logo:hover img{transform:rotate(-8deg) scale(1.06)}nav .logo .sweet{color:#fff;font-size:26px;line-height:.9;white-space:nowrap}@media(prefers-reduced-motion:reduce){nav .logo img{transition:none}}
 nav .links{display:flex;gap:22px}nav .links a{color:#fff;font-weight:700;text-decoration:none}nav .links a[aria-current]{text-decoration:underline;text-underline-offset:6px}
 nav .cta{background:var(--butter);color:var(--ink);border-color:var(--ink)}
 nav .logo{color:#fff}nav .who{display:flex;align-items:center;gap:10px;color:#fff;font-size:13px}
