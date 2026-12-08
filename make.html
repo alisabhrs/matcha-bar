@@ -260,6 +260,8 @@ renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadow
 renderer.localClippingEnabled = true;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 host.prepend(renderer.domElement);
+// the label goes on the canvas, so buttons inside the counter (Chachi) stay reachable
+renderer.domElement.setAttribute('role', 'img'); renderer.domElement.setAttribute('aria-label', host.getAttribute('aria-label')); host.removeAttribute('role'); host.removeAttribute('aria-label');
 const scene = new THREE.Scene(); scene.background = new THREE.Color('#EEF4E6');
 const camera = new THREE.PerspectiveCamera(32, 900 / 560, 1, 500);
 camera.position.set(2, 52, 96); camera.lookAt(2, 7.5, 3);
@@ -596,7 +598,8 @@ function actions() {
     else if (o.tops.length && !g.top) A.push(['go', 'Add toppings', async () => { await anim(700, (k) => { g.top = k; }); go('done'); }]);
     else A.push(['go', 'Finish', () => go('done')]);
   }
-  if (s === 'done') A.push(['ghost', 'Make another', () => { fresh(); setBloom(0); M.chasen.position.copy(L.home); go('order'); }]);
+  if (s === 'done' && !S.fed && window.chachi) A.push(['alt', 'Feed Chachi 🍵', feedChachi]);
+  if (s === 'done') A.push(['ghost', 'Make another', () => { $('scene').querySelectorAll('.chachi.feed').forEach((c) => c.remove()); S.fed = false; fresh(); setBloom(0); M.chasen.position.copy(L.home); go('order'); }]);
   return A;
 }
 async function heat() { S.heating = true; const c0 = S.waterC; await anim(1400, (k) => { S.waterC = lerp(c0, S.setC, k); }); S.heating = false; go('bloom'); }
@@ -651,6 +654,23 @@ const end = () => { if (!S.drag) return; S.drag = false; S.lastX = null; M.chase
 renderer.domElement.addEventListener('pointerup', end); renderer.domElement.addEventListener('pointercancel', end);
 
 // ---------- UI ----------
+// Feed the finished drink to Chachi (PRD 14): Chachi slides in, sips while the 3D drink drains, then says thank you
+const pause = (ms) => new Promise((r) => setTimeout(r, ms));
+async function feedChachi() {
+  const o = order(), usu = o.drink.startsWith('Usucha');
+  const b = window.chachi.spawn($('scene'), 'wave', 'feed');
+  window.chachi.say(b, 'Is that for me?!', 'wave', true);
+  await pause(1100);
+  window.chachi.say(b, 'sip… sip… 🍵', 'cup', true); status('Chachi is sipping your matcha…');
+  if (usu) { const w0 = S.waterMl; await anim(2000, (k) => { S.waterMl = w0 * (1 - k); }); S.powderG = 0; }
+  else { const g = S.gl, g0 = { ...g }; await anim(2000, (k) => { for (const key in g0) g[key] = g0[key] * (1 - k); }); }
+  S.fed = true;
+  let n = 1; try { n = (parseInt(localStorage.getItem('chachiFed'), 10) || 0) + 1; localStorage.setItem('chachiFed', String(n)); } catch (e) { /* private mode: count just this one */ }
+  window.chachi.say(b, 'Mmm! Best matcha ever. Thank you! 💚', 'jump', true);
+  for (let i = 0; i < 3; i++) { const h = document.createElement('span'); h.className = 'heart'; h.textContent = '♥'; h.style.setProperty('--dx', (i - 1) * 26 + 'px'); h.style.animationDelay = i * 0.15 + 's'; b.appendChild(h); setTimeout(() => h.remove(), 2000); }
+  go('done');
+  status(`Chachi drank your ${o.drink.toLowerCase()}! That's ${n} matcha${n > 1 ? 's' : ''} for Chachi so far.`);
+}
 function status(msg, warn) { const el = $('status'); el.textContent = msg; el.classList.toggle('warn', !!warn); }
 const TIPS = {
   order: 'Choose your drink, powder, milk, sweetener and toppings, then start.',
@@ -675,7 +695,7 @@ function go(step) {
   status(TIPS[step]);
   const locked = step !== 'order', powderOk = ['order', 'heat', 'bloom', 'tidy', 'scale', 'powder'].includes(step) && S.scoops === 0;
   $('order').querySelectorAll('select,input').forEach((e) => { e.disabled = e.id === 'powder' ? !powderOk : locked; });
-  $('done').hidden = step !== 'done'; if (step === 'done') { recipe(); window.chachi?.cheer('You made it! Enjoy your matcha 🍵'); }
+  $('done').hidden = step !== 'done'; if (step === 'done') { recipe(); if (!S.fed) window.chachi?.cheer('You made it! Enjoy your matcha 🍵'); }
 }
 function recipe() {
   const o = order(), usu = o.drink.startsWith('Usucha');

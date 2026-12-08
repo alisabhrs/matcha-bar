@@ -42,6 +42,7 @@
     b.style.setProperty('--tilt', (Math.random() * 14 - 7).toFixed(1) + 'deg');
     b.style.setProperty('--delay', (-Math.random() * 3).toFixed(2) + 's');
     b.innerHTML = `<img src="${src(pose)}" alt="" draggable="false"><span class="cbub" role="status" aria-live="polite"></span>`;
+    b.addEventListener('pointerdown', (e) => e.stopPropagation()); // don't start a drag on the 3D counter
     b.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); talk(b, lines[n++ % lines.length]); });
     all.push(b);
     return b;
@@ -77,6 +78,10 @@
 
   // other scripts can make Chachi cheer: window.chachi.cheer('You made it!')
   window.chachi = {
+    // add a Chachi to any element: window.chachi.spawn(el, 'wave', 'feed')
+    spawn(el, pose, kind) { const b = make(pose, kind); el.appendChild(b); return b; },
+    // make one talk; keep = true changes its resting pose too
+    say(b, text, pose, keep) { if (keep) b.dataset.pose = pose; talk(b, text, pose || 'jump'); },
     cheer(text) {
       const vis = all.filter((b) => b.isConnected && b.getClientRects().length);
       const inView = vis.find((b) => { const r = b.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; });
