@@ -37,7 +37,7 @@
 <script src="app.js"></script>
 <script>
 {
-let catalog = [], L = { watch: [], pantry: [], shelf: [] }, tab = (location.hash || '#watchlist').slice(1);
+let catalog = [], L = { watch: [], pantry: [], shelf: [], fav: [] }, tab = (location.hash || '#watchlist').slice(1);
 const byId = (id) => catalog.find((p) => p.id === id);
 const empty = (title, text) => `<div class="empty"><p class="sweet">${title}</p><p>${text}</p><a class="btn go" href="index.html#catalog">Browse the catalog</a></div>`;
 const head = (p) => `${tinHTML(p)}<div style="flex:1 1 200px"><span class="label">${esc(p.brand)}</span><h2 style="margin:0;font-size:22px">${esc(p.name)}</h2><span style="font-size:14px">${esc(formatPrice(p))} · ${esc(p.size)}</span></div>`;
@@ -58,7 +58,7 @@ function render() {
   if (tab === 'shelf') {
     const n = Math.min(8, L.shelf.length);
     const card = `<div class="card stampcard"><div style="flex:1 1 380px"><p style="margin:0;font-weight:800;font-size:26px;color:var(--deep)">Sip. Stamp. Repeat. <span style="color:var(--pink)">Try 8 and earn your badge!</span></p><p style="margin:4px 0 14px">${n} of 8 stamps</p><div class="bowls" aria-hidden="true">${Array.from({ length: 8 }, (_, i) => `<div class="sb${i < n ? ' full' : ''}"></div>`).join('')}</div></div><div class="badge sweet" style="color:#fff">${n >= 8 ? 'matcha<br>master' : (8 - n) + '<br>to go'}</div></div>`;
-    v.innerHTML = card + (L.shelf.length ? L.shelf.map((e) => { const p = byId(e.id); if (!p) return ''; return `<div class="row">${head(p)}<span class="stamp">TRIED ${esc(fmtDate(e.date))}</span><div class="stars" role="group" aria-label="Rating for ${esc(p.name)}">${[1, 2, 3, 4, 5].map((s) => `<button class="${s <= e.rating ? 'lit' : ''}" data-act="rate" data-id="${esc(p.id)}" data-s="${s}" aria-label="${s} star${s > 1 ? 's' : ''}">${s <= e.rating ? '★' : '☆'}</button>`).join('')}</div><button class="btn ${e.again ? 'go' : 'line'}" data-act="again" data-id="${esc(p.id)}" data-v="${e.again ? 0 : 1}">${e.again ? '✓ Would buy again' : 'Would buy again?'}</button></div>`; }).join('') : empty('empty shelf', 'Tap <b>Finished it</b> in your pantry.'));
+    v.innerHTML = card + (L.shelf.length ? L.shelf.map((e) => { const p = byId(e.id); if (!p) return ''; return `<div class="row">${head(p)}<span class="stamp">TRIED ${esc(fmtDate(e.date))}</span><div class="stars" role="group" aria-label="Rating for ${esc(p.name)}">${[1, 2, 3, 4, 5].map((s) => `<button class="${s <= e.rating ? 'lit' : ''}" data-act="rate" data-id="${esc(p.id)}" data-s="${s}" aria-label="${s} star${s > 1 ? 's' : ''}">${s <= e.rating ? '★' : '☆'}</button>`).join('')}</div><div class="again" role="group" aria-label="Buy ${esc(p.name)} again?"><span class="label">Buy again? ${e.again === null ? '· not decided' : ''}</span><div style="display:flex;gap:6px"><button class="btn ${e.again === true ? 'go' : 'line'}" aria-pressed="${e.again === true}" data-act="again" data-id="${esc(p.id)}" data-v="${e.again === true ? '' : 'yes'}">${e.again === true ? '✓ Yes' : 'Yes'}</button><button class="btn ${e.again === false ? 'on' : 'line'}" aria-pressed="${e.again === false}" data-act="again" data-id="${esc(p.id)}" data-v="${e.again === false ? '' : 'no'}">${e.again === false ? '✗ No' : 'No'}</button></div></div><button class="btn ${L.fav.includes(p.id) ? 'on' : 'line'}" aria-pressed="${L.fav.includes(p.id)}" data-act="fav" data-id="${esc(p.id)}">${L.fav.includes(p.id) ? '♥ Favorite' : '♡ Favorite'}</button></div>`; }).join('') : empty('empty shelf', 'Tap <b>Finished it</b> in your pantry.'));
   }
 }
 document.addEventListener('click', async (e) => {
@@ -70,7 +70,8 @@ document.addEventListener('click', async (e) => {
     if (act === 'unown') await removeFrom('pantry', id);
     if (act === 'finish') { await addTo('shelf', id, { tried_on: new Date().toLocaleDateString('en-CA') }); await removeFrom('pantry', id); }
     if (act === 'rate') await updateShelf(id, { rating: +b.dataset.s });
-    if (act === 'again') await updateShelf(id, { again: b.dataset.v === '1' });
+    if (act === 'again') await updateShelf(id, { again: b.dataset.v === 'yes' ? true : b.dataset.v === 'no' ? false : null });
+    if (act === 'fav') { if (L.fav.includes(id)) await removeFrom('fav', id); else await addTo('fav', id); }
     L = await getLists(); render();
   } catch (err) { console.error(err); b.disabled = false; document.getElementById('view').insertAdjacentHTML('afterbegin', `<div class="err" role="alert"><b>Couldn't save that. Try again.</b></div>`); }
 });

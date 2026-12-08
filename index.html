@@ -72,7 +72,7 @@
 {
 const BRANDS = ['All', 'Ippodo', 'Marukyu Koyamaen', 'Nakamura Tokichi', 'Yamamasa Koyamaen'];
 const USES = ['All', 'Usucha (thin)', 'Koicha (thick)', 'Not listed'];
-let powders = [], brand = 'All', use = 'All', lists = { watch: [], pantry: [], shelf: [] }, user = null;
+let powders = [], brand = 'All', use = 'All', lists = { watch: [], pantry: [], shelf: [], fav: [] }, user = null;
 const chips = (id, list, name) => { document.getElementById(id).innerHTML = list.map((v, i) => `<label class="chip"><input type="radio" name="${name}" value="${esc(v)}"${i ? '' : ' checked'}><span>${esc(v)}</span></label>`).join(''); };
 chips('brands', BRANDS, 'brand'); chips('uses', USES, 'use');
 document.querySelector('.filters').addEventListener('change', (e) => { if (e.target.name === 'brand') brand = e.target.value; if (e.target.name === 'use') use = e.target.value; render(); });
@@ -86,10 +86,13 @@ function render() {
   const clear = document.getElementById('clear'); if (clear) clear.onclick = () => { brand = use = 'All'; document.querySelectorAll('.filters input').forEach((i) => (i.checked = i.value === 'All')); render(); };
   document.getElementById('grid').innerHTML = shown.map((p) => {
     const w = lists.watch.includes(p.id), o = lists.pantry.includes(p.id);
+    const tried = lists.shelf.some((e) => e.id === p.id), fav = lists.fav.includes(p.id);
+    const tags = (tried ? '<span class="stamp">✓ TRIED</span>' : '') + (fav ? '<span class="tag fav">♥ My favorite</span>' : '') + (p.alisa_fav ? '<span class="tag alisa">★ Alisa\'s favorite</span>' : '');
     return `<article class="box"><div class="heads" aria-hidden="true"></div><div class="wood" aria-hidden="true"></div><div class="in">
 ${tinHTML(p)}
 <span class="label">${esc(p.brand)}</span><h3 style="margin:-4px 0 0;font-size:22px">${esc(p.name)}</h3>
 <div><span class="pill">${esc(useOf(p))}</span> <span class="pill" style="background:#F4E9EF;color:var(--ink)">${esc(formatPrice(p))} · ${esc(p.size)}</span></div>
+<div class="tags">${tags}</div>
 <p class="mono" style="margin:0;font-size:12px;color:var(--muted)">BUY IN JAPAN: ${esc(p.buy_in_japan)}</p>
 <a href="${esc(p.link)}" target="_blank" rel="noopener" style="font-size:14px">See it on the tea house's page ↗</a>
 <div class="btns"><button class="btn ${w ? 'on' : 'line'}" data-want="${esc(p.id)}">${w ? '♥ On watchlist' : '♡ Want to try'}</button><button class="btn ${o ? 'go' : 'line'}" data-own="${esc(p.id)}">${o ? '✓ In pantry' : 'I own this'}</button></div>

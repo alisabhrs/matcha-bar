@@ -44,3 +44,8 @@ nav .logo{color:#fff}nav .who{display:flex;align-items:center;gap:10px;color:#ff
 .zig{height:12px;max-width:820px;background-image:linear-gradient(135deg,#fff 50%,transparent 50%),linear-gradient(225deg,#fff 50%,transparent 50%);background-size:24px 24px;background-repeat:repeat-x}
 footer{margin-top:56px;padding-top:16px;border-top:1.5px solid var(--line);font:12px 'DM Mono',monospace;letter-spacing:.1em;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* Card labels (DESIGN.md) */
+.tags{display:flex;flex-wrap:wrap;gap:6px;min-height:0}.tags:empty{display:none}
+.tag{display:inline-block;border-radius:999px;padding:3px 10px;font:700 13px 'Nunito',sans-serif}
+.tag.fav{background:var(--pink);color:#fff}.tag.alisa{background:var(--butter);color:var(--ink);border:1.5px solid var(--ink)}
