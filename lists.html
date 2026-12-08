@@ -107,6 +107,11 @@ function badgeList() {
 }
 const TILT = [-6, 4, -2, 6, -4, 2];
 const coin = (b, i, pop) => `<li class="coin${b.earned ? '' : ' locked'}${pop ? ' pop' : ''}" style="--r:${TILT[i % TILT.length]}deg"><i aria-hidden="true"><span>${b.icon}</span></i><b><span class="vh">${b.earned ? 'Earned' : 'Locked'}: </span>${esc(b.name)}</b><small>${b.earned ? 'earned' : esc(b.prog)}</small></li>`;
+// the 8-stamp card (PRD 5), on the My badges tab
+function stampCard() {
+  const n = Math.min(8, L.shelf.length);
+  return `<div class="card stampcard"><div style="flex:1 1 380px"><p style="margin:0;font-weight:800;font-size:26px;color:var(--deep)">Sip. Stamp. Repeat. <span style="color:var(--pink)">Try 8 and earn your badge!</span></p><p style="margin:4px 0 14px">${n} of 8 stamps</p><div class="bowls" aria-hidden="true">${Array.from({ length: 8 }, (_, i) => `<div class="sb${i < n ? ' full' : ''}"></div>`).join('')}</div></div><div class="badge sweet" style="color:#fff">${n >= 8 ? 'matcha<br>master' : (8 - n) + '<br>to go'}</div></div>`;
+}
 function badgeWall() {
   const all = badgeList(), got = all.filter((b) => b.earned).length;
   return `<section class="card" aria-labelledby="bwh" style="margin-bottom:22px"><h2 id="bwh" style="margin:0;font-size:24px;color:var(--deep)">My badges</h2><p class="mono" style="margin:2px 0 14px">${got} of ${all.length} earned</p><ul class="coins">${all.map((b, i) => coin(b, i)).join('')}</ul></section>`;
@@ -126,7 +131,7 @@ function checkBadges() {
 }
 function render() {
   drawGoal();
-  const T = [['watchlist', 'Watchlist', L.watch.length], ['pantry', 'Pantry', L.pantry.length], ['collection', 'My collection', L.shelf.length]];
+  const T = [['watchlist', 'Watchlist', L.watch.length], ['pantry', 'Pantry', L.pantry.length], ['collection', 'My collection', L.shelf.length], ['badges', 'My badges', badgeList().filter((b) => b.earned).length]];
   document.getElementById('tabs').innerHTML = T.map(([k, n, c]) => `<button role="tab" aria-selected="${tab === k}" class="btn ${tab === k ? 'go' : 'line'}" data-tab="${k}">${n} · ${c}</button>`).join('');
   const v = document.getElementById('view');
   if (tab === 'watchlist') {
@@ -139,9 +144,10 @@ function render() {
     if (items.length) drawShelves();
   }
   if (tab === 'collection') {
-    const n = Math.min(8, L.shelf.length);
-    const card = `<div class="card stampcard"><div style="flex:1 1 380px"><p style="margin:0;font-weight:800;font-size:26px;color:var(--deep)">Sip. Stamp. Repeat. <span style="color:var(--pink)">Try 8 and earn your badge!</span></p><p style="margin:4px 0 14px">${n} of 8 stamps</p><div class="bowls" aria-hidden="true">${Array.from({ length: 8 }, (_, i) => `<div class="sb${i < n ? ' full' : ''}"></div>`).join('')}</div></div><div class="badge sweet" style="color:#fff">${n >= 8 ? 'matcha<br>master' : (8 - n) + '<br>to go'}</div></div>`;
-    v.innerHTML = card + badgeWall() + (L.shelf.length ? poster(L.shelf) : empty('no collection yet', 'Tap <b>Finished it</b> in your pantry.'));
+    v.innerHTML = `<p>Every powder you've finished, with your stars and notes. Your stamps and badges are on <b>My badges</b>.</p>` + (L.shelf.length ? poster(L.shelf) : empty('no collection yet', 'Tap <b>Finished it</b> in your pantry.'));
+  }
+  if (tab === 'badges') {
+    v.innerHTML = `<p>Try new powders, take notes and pick favorites to earn badges.</p>` + stampCard() + badgeWall();
   }
   checkBadges();
 }
