@@ -62,7 +62,7 @@ async function renderNav(current) {
   const user = await currentUser();
   const link = (href, text) => `<a href="${href}"${current === href ? ' aria-current="page"' : ''}>${text}</a>`;
   nav.innerHTML = `<a class="logo sweet" href="index.html">matcha</a>
-<div class="links">${link('index.html', 'Catalog')}${link('make.html', 'Make your matcha')}${link('simulator.html', 'Simulator')}${link('chat.html', 'Ask cha-bot')}${link('lists.html', 'My lists')}</div>
+<div class="links">${link('index.html', 'Catalog')}${link('make.html', 'Make your matcha')}${link('chat.html', 'Ask cha-bot')}${link('lists.html', 'My lists')}</div>
 ${user ? `<span class="who"><span class="mono">${esc(user.email)}</span><button class="btn cta" id="signout">Sign out</button></span>` : `<a class="btn cta" href="signin.html?next=${encodeURIComponent(location.pathname.split('/').pop() || 'index.html')}">Sign in</a>`}`;
   const so = document.getElementById('signout'); if (so) so.onclick = signOut;
   return user;
