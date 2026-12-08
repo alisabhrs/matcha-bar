@@ -36,7 +36,9 @@ select{width:100%;padding:0 14px;border:2px solid var(--line);background:var(--c
 .hud{position:absolute;top:12px;left:12px;display:flex;gap:8px;flex-wrap:wrap;pointer-events:none}
 .hud span{background:#1D2B22;color:#8EF0A8;border-radius:10px;padding:4px 10px;font-size:13px}
 .loading{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;color:var(--muted);background:#EEF4E6}
-.tummy{display:flex;gap:14px;align-items:center;background:var(--tint)}
+.tummy{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;background:var(--tint);margin-top:16px}
+.tummy>div:not(.fbadges){flex:1 1 150px}.fbadges{flex:1 1 100%;border-top:1.5px dashed var(--line);margin-top:10px;padding-top:10px}
+.fbadges h3{margin:0 0 10px;font-size:13px;color:var(--muted);font-weight:500}.fbadges .coins{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}.fbadges .coin i{width:52px;height:52px;font-size:24px}.fbadges .coin b{font-size:13px}
 .tummy img{width:110px;height:110px;object-fit:contain;flex:none}
 .tummy .n{font-size:34px;line-height:1;margin:0;color:var(--deep)}
 .tummy .mood{margin:6px 0 8px;font-weight:700}
@@ -113,6 +115,12 @@ ol.steps li.now{border-color:var(--pink);color:var(--pink);background:var(--card
 <div class="hud mono"><span id="kTemp">Kettle 68°F</span><span id="scaleTxt">Scale off</span></div>
 <div class="loading" id="loading">Setting up the counter…</div>
 </div>
+<section class="s-card tummy" id="tummy" aria-labelledby="th"><img id="tImg" src="img/chachi-sleep.webp" alt="" width="110" height="110"><div>
+<h2 id="th">Chachi's tummy</h2>
+<p class="n sweet" id="tN">0 fed</p><p class="mood" id="tMood" aria-live="polite"></p>
+<ul class="cups" id="tCups" aria-hidden="true"></ul>
+<button type="button" class="ghost" id="tReset">New day</button></div>
+<div class="fbadges"><h3 class="mono">Feeding badges</h3><ul class="coins" id="tBadges"></ul></div></section>
 <section class="s-card kettle" aria-labelledby="kh">
 <h2 id="kh">Electric kettle</h2>
 <div class="kt"><button class="rd" id="tDown" aria-label="Lower temperature">−</button><span class="big mono" id="tSet">175°F</span><button class="rd" id="tUp" aria-label="Raise temperature">+</button>
@@ -123,11 +131,6 @@ ol.steps li.now{border-color:var(--pink);color:var(--pink);background:var(--card
 <p class="status mono" id="status" aria-live="polite"></p>
 <div class="bar"><ol class="steps" id="steps"></ol></div>
 <div class="s-card" id="done" hidden><h2>That's your matcha</h2><p class="recipe mono" id="recipe"></p></div>
-<section class="s-card tummy" id="tummy" aria-labelledby="th"><img id="tImg" src="img/chachi-sleep.webp" alt="" width="110" height="110"><div>
-<h2 id="th">Chachi's tummy</h2>
-<p class="n sweet" id="tN">0 fed</p><p class="mood" id="tMood" aria-live="polite"></p>
-<ul class="cups" id="tCups" aria-hidden="true"></ul>
-<button type="button" class="ghost" id="tReset">New day</button></div></section>
 </section>
 </main>
 </div>
@@ -685,7 +688,8 @@ async function feedChachi() {
   let n = 1; try { n = (parseInt(localStorage.getItem('chachiFed'), 10) || 0) + 1; localStorage.setItem('chachiFed', String(n)); } catch (e) { /* private mode: count just this one */ }
   window.chachi.say(b, 'Mmm! Best matcha ever. Thank you! 💚', 'jump', true);
   for (let i = 0; i < 3; i++) { const h = document.createElement('span'); h.className = 'heart'; h.textContent = '♥'; h.style.setProperty('--dx', (i - 1) * 26 + 'px'); h.style.animationDelay = i * 0.15 + 's'; b.appendChild(h); setTimeout(() => h.remove(), 2000); }
-  go('done'); window.drawTummy?.(n);
+  go('done'); const nb = window.tummyFed?.(n);
+  if (nb) setTimeout(() => window.chachi.say(b, `New badge: ${nb}! 🏅`, 'jump', true), 1800);
   status(`Chachi drank your ${o.drink.toLowerCase()}! That's ${n} matcha${n > 1 ? 's' : ''} for Chachi so far.`);
 }
 function status(msg, warn) { const el = $('status'); el.textContent = msg; el.classList.toggle('warn', !!warn); }
@@ -754,6 +758,30 @@ window.drawTummy = function drawTummy(n = fedCount()) {
     : 'Too… much… caffeine!! I can see sounds 😵‍💫';
   document.getElementById('tCups').replaceChildren(...Array.from({ length: 6 }, (_, i) => { const li = document.createElement('li'); if (i < n) li.className = 'on'; return li; }));
 }
+// feeding badges count every feed ever (New day doesn't take them away)
+const FEED_BADGES = [[1, '🍵', 'First sip'], [3, '🍡', 'Snack time'], [6, '⚡', 'Jitter bug'], [8, '💚', 'Best buddies'], [16, '🌸', 'Matcha soulmate'], [32, '👑', 'Caffeine royalty']];
+function fedAll() { try { return parseInt(localStorage.getItem('chachiFedAll'), 10) || 0; } catch (e) { return 0; } }
+// feeds from before badges existed count too
+try { if (localStorage.getItem('chachiFedAll') === null) localStorage.setItem('chachiFedAll', String(fedCount())); } catch (e) { /* private mode */ }
+function drawFeedBadges(all = fedAll(), pop) {
+  const TILT = [-6, 4, -2, 6, -4, 2];
+  document.getElementById('tBadges').replaceChildren(...FEED_BADGES.map(([need, icon, name], i) => {
+    const li = document.createElement('li'), got = all >= need;
+    li.className = 'coin' + (got ? '' : ' locked') + (pop === name ? ' pop' : ''); li.style.setProperty('--r', TILT[i] + 'deg');
+    const c = document.createElement('i'); c.setAttribute('aria-hidden', 'true'); const s = document.createElement('span'); s.textContent = icon; c.append(s);
+    const t = document.createElement('b'), v = document.createElement('span'); v.className = 'vh'; v.textContent = got ? 'Earned: ' : 'Locked: '; t.append(v, name);
+    const sm = document.createElement('small'); sm.textContent = got ? 'earned' : `Feed ${need}`;
+    li.append(c, t, sm); return li;
+  }));
+}
+// called by feedChachi with today's count; returns the name of a badge this feed earned, if any
+window.tummyFed = function (n) {
+  const before = fedAll(), all = before + 1;
+  try { localStorage.setItem('chachiFedAll', String(all)); } catch (e) { /* private mode */ }
+  const hit = FEED_BADGES.find(([need]) => before < need && all >= need), name = hit ? hit[2] : null;
+  drawTummy(n); drawFeedBadges(all, name); return name;
+};
+drawFeedBadges();
 document.getElementById('tReset').addEventListener('click', () => { try { localStorage.setItem('chachiFed', '0'); } catch (e) { /* private mode */ } drawTummy(0); });
 drawTummy();
 </script>

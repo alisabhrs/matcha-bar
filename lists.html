@@ -45,6 +45,7 @@
 <p class="mono label">Saved to your account</p></div><section class="goal" id="goal" aria-label="My tasting goal" hidden></section></div>
 <div class="tabs" role="tablist" id="tabs"></div>
 <div id="view"></div>
+<dialog id="badgebox" aria-labelledby="bb-title"><form method="dialog"><img src="img/chachi-jump.webp" alt="" width="110" height="110"><h2 id="bb-title" class="sweet">new badge!</h2><ul class="coins" id="bb-coins"></ul><p id="bb-line"></p><button class="btn go" value="ok">Yay!</button></form></dialog>
 <dialog id="notebox" aria-labelledby="nb-title"><form class="note" method="dialog"><h2 id="nb-title" class="nbt"></h2><label for="nb-text">My notes</label><textarea id="nb-text" maxlength="500" rows="5" placeholder="How did it taste? How did you make it?"></textarea><div class="nrow"><button class="btn go" type="submit" value="save">Save note</button><button class="btn line" type="button" data-close>Close</button><span class="nmsg" role="status"></span></div></form></dialog>
 <footer><span>MATCHA BAR · MADE FOR ZEA'S TRIP TO JAPAN</span><span>YOUR LISTS ARE PRIVATE TO YOUR ACCOUNT</span></footer>
 </div>
@@ -89,6 +90,40 @@ const empty = (title, text) => `<div class="empty"><p class="sweet">${title}</p>
 const head = (p) => `${tinHTML(p)}<div style="flex:1 1 200px"><span class="label">${esc(p.brand)}</span><h2 style="margin:0;font-size:22px">${esc(p.name)}</h2><span style="font-size:14px">${esc(formatPrice(p))} · ${esc(p.size)}</span></div>`;
 const fmtDate = (d) => d ? new Date(d + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }).toUpperCase() : '';
 
+// ---------- tasting badges (PRD 20) ----------
+function badgeList() {
+  const tried = L.shelf.map((e) => byId(e.id)).filter(Boolean), n = tried.length, by = {};
+  tried.forEach((p) => { by[p.brand] = (by[p.brand] || 0) + 1; });
+  const [topB, topN] = Object.entries(by).sort((a, b) => b[1] - a[1])[0] || ['', 0];
+  const houses = Object.keys(by).length, allHouses = new Set(catalog.map((p) => p.brand)).size || 1;
+  const notes = L.shelf.filter((e) => e.note).length, favs = L.fav.length;
+  const B = (id, icon, name, have, need, unit) => ({ id, icon, name, earned: have >= need, prog: `${Math.min(have, need)} of ${need} ${unit}` });
+  const fan = B('fan-8', '💗', 'Super fan', topN, 8, `from ${topB || 'one tea house'}`);
+  if (fan.earned) fan.name = `Super fan: ${topB}`;
+  return [B('tried-1', '🍵', 'First sip', n, 1, 'tried'), B('tried-8', '🏅', 'Matcha master', n, 8, 'tried'), B('tried-16', '🌟', 'Double stamp', n, 16, 'tried'),
+    B('tried-24', '🎎', 'Tea ceremony pro', n, 24, 'tried'), B('tried-40', '👑', 'Matcha legend', n, 40, 'tried'), fan,
+    B('hop-3', '🧳', 'Tea house hopper', houses, 3, 'tea houses'), B('tour', '🗾', 'Grand tour', houses, allHouses, 'tea houses'),
+    B('notes-5', '📝', 'Tasting notes', notes, 5, 'notes'), B('fav-3', '😍', 'Heart eyes', favs, 3, 'favorites')];
+}
+const TILT = [-6, 4, -2, 6, -4, 2];
+const coin = (b, i, pop) => `<li class="coin${b.earned ? '' : ' locked'}${pop ? ' pop' : ''}" style="--r:${TILT[i % TILT.length]}deg"><i aria-hidden="true"><span>${b.icon}</span></i><b><span class="vh">${b.earned ? 'Earned' : 'Locked'}: </span>${esc(b.name)}</b><small>${b.earned ? 'earned' : esc(b.prog)}</small></li>`;
+function badgeWall() {
+  const all = badgeList(), got = all.filter((b) => b.earned).length;
+  return `<section class="card" aria-labelledby="bwh" style="margin-bottom:22px"><h2 id="bwh" style="margin:0;font-size:24px;color:var(--deep)">My badges</h2><p class="mono" style="margin:2px 0 14px">${got} of ${all.length} earned</p><ul class="coins">${all.map((b, i) => coin(b, i)).join('')}</ul></section>`;
+}
+const BB = document.getElementById('badgebox');
+BB.addEventListener('click', (e) => { if (e.target === BB) BB.close(); });
+function checkBadges() {
+  if (!me || !catalog.length || BB.open || document.getElementById('notebox').open) return;
+  const key = 'badgesSeen:' + me.id; let seen = [];
+  try { seen = JSON.parse(localStorage.getItem(key) || '[]'); } catch (e) { seen = []; }
+  const all = badgeList(), fresh = all.filter((b) => b.earned && !seen.includes(b.id));
+  if (!fresh.length) return;
+  try { localStorage.setItem(key, JSON.stringify([...new Set([...seen, ...fresh.map((b) => b.id)])])); } catch (e) { /* private mode: it may show again next visit */ }
+  document.getElementById('bb-coins').innerHTML = fresh.map((b) => coin(b, all.indexOf(b), true)).join('');
+  document.getElementById('bb-line').textContent = fresh.length > 1 ? `You earned ${fresh.length} new badges. Keep sipping!` : 'Keep sipping, more badges are waiting!';
+  BB.showModal();
+}
 function render() {
   drawGoal();
   const T = [['watchlist', 'Watchlist', L.watch.length], ['pantry', 'Pantry', L.pantry.length], ['collection', 'My collection', L.shelf.length]];
@@ -106,8 +141,9 @@ function render() {
   if (tab === 'collection') {
     const n = Math.min(8, L.shelf.length);
     const card = `<div class="card stampcard"><div style="flex:1 1 380px"><p style="margin:0;font-weight:800;font-size:26px;color:var(--deep)">Sip. Stamp. Repeat. <span style="color:var(--pink)">Try 8 and earn your badge!</span></p><p style="margin:4px 0 14px">${n} of 8 stamps</p><div class="bowls" aria-hidden="true">${Array.from({ length: 8 }, (_, i) => `<div class="sb${i < n ? ' full' : ''}"></div>`).join('')}</div></div><div class="badge sweet" style="color:#fff">${n >= 8 ? 'matcha<br>master' : (8 - n) + '<br>to go'}</div></div>`;
-    v.innerHTML = card + (L.shelf.length ? poster(L.shelf) : empty('no collection yet', 'Tap <b>Finished it</b> in your pantry.'));
+    v.innerHTML = card + badgeWall() + (L.shelf.length ? poster(L.shelf) : empty('no collection yet', 'Tap <b>Finished it</b> in your pantry.'));
   }
+  checkBadges();
 }
 // ---------- pantry shelves (drag with mouse or finger) ----------
 const perShelf = () => (window.innerWidth <= 560 ? 3 : 4);
