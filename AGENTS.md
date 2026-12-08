@@ -21,4 +21,5 @@
 
 - Saved lists live only in the Supabase `saved` table. Every table has Row Level Security; never turn it off and never use the service_role key in the browser.
 - Supabase calls go through the helpers in `app.js` and check `error`, inside try/catch.
+- A new Supabase table also needs `grant select, insert, update, delete on <table> to authenticated;`. New projects no longer grant it, and RLS alone shows "Couldn't load your lists" (12/07). Never grant to `anon`.
 - Don't put flat shapes on top of 3D models to fake contents: they never line up. (From the design phase.)
