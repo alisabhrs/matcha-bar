@@ -46,12 +46,14 @@ const mapSrc = (q) => 'https://maps.google.com/maps?q=' + encodeURIComponent(q +
 const dirUrl = (q) => 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(q + ', Japan');
 function showOnMap(s) { picked = s; document.getElementById('map').src = mapSrc(s.query); document.getElementById('maplabel').textContent = 'ON THE MAP: ' + s.name.toUpperCase(); }
 function render() {
-  const shown = shops.filter((s) => brand === 'All' || s.brand === brand);
+  const shown = shops.filter((s) => brand === 'All' || s.brand === brand || (s.carries || []).includes(brand));
   if (!shown.includes(picked) && shown.length) showOnMap(shown[0]);
   document.getElementById('shops').innerHTML = shown.map((s) => {
     const i = shops.indexOf(s);
-    const mine = watch.filter((id) => (powders.find((p) => p.id === id) || {}).brand === s.brand).length;
-    const note = s.sells ? `<span style="font-size:14px;font-weight:700">${esc(s.sells)}</span>` : signedIn ? `<span style="font-size:14px;color:${mine ? 'var(--pink)' : 'var(--muted)'};font-weight:700">${mine ? '♥ ' + mine + ' on your watchlist' : 'Nothing on your watchlist from here yet'}</span>` : '';
+    const from = s.carries || (s.sells ? [] : [s.brand]); // shops that sell several tea houses only count the ones I know they carry
+    const mine = watch.filter((id) => from.includes((powders.find((p) => p.id === id) || {}).brand)).length;
+    const sells = s.sells ? `<span style="font-size:14px;font-weight:700">${esc(s.sells)}</span>` : '';
+    const note = sells + (!signedIn || !from.length ? '' : `<span style="font-size:14px;color:${mine ? 'var(--pink)' : 'var(--muted)'};font-weight:700">${mine ? '♥ ' + mine + ' on your watchlist' : 'Nothing on your watchlist from here yet'}</span>` );
     return `<article class="shop"${s === picked ? ' aria-current="true"' : ''}><span class="label"><span class="dot" style="background:${BRAND_COLORS[s.brand] || '#A9C27A'}"></span>${esc(s.brand)}</span><h2>${esc(s.name)}</h2><span class="mono" style="font-size:13px;color:var(--muted)">${esc(s.area.toUpperCase())}</span>${note}<div class="btns"><button class="btn go" data-show="${i}">Show on map</button><a class="btn line" href="${esc(dirUrl(s.query))}" target="_blank" rel="noopener">Directions ↗</a></div></article>`;
   }).join('');
 }

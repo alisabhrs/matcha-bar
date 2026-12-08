@@ -118,7 +118,7 @@
     { "brand": "Other matcha shops", "name": "Nakamura-en", "area": "near Ryogoku Station, Tokyo", "query": "中村園 両国 お茶", "sells": "Sells matcha powders from several tea houses" },
     { "brand": "Other matcha shops", "name": "Tsukasaen tea stall", "area": "Search on the map", "query": "Tsukasaen tea", "sells": "Sells matcha powders from several tea houses" },
     { "brand": "Other matcha shops", "name": "Kaitori Musubi Jiyugaoka Department Store", "area": "Jiyugaoka Department Store 1F, Tokyo", "query": "買取むすび 自由が丘デパート店", "sells": "Sells matcha powders from several tea houses" },
-    { "brand": "Other matcha shops", "name": "Dobashien", "area": "Akasaka, Tokyo", "query": "土橋園 赤坂", "sells": "Sells matcha powders from several tea houses" },
+    { "brand": "Other matcha shops", "name": "Dobashien", "area": "Akasaka, Tokyo", "query": "土橋園 赤坂", "sells": "Sells Kanbayashi Shunsho matcha", "carries": ["Kanbayashi Shunsho"] },
     { "brand": "Other matcha shops", "name": "Cha no Ikedaya", "area": "Odakyu Ace, Shinjuku West Exit, Tokyo", "query": "茶の池田屋 新宿", "sells": "Sells matcha powders from several tea houses" },
     { "brand": "Other matcha shops", "name": "Saikokuya", "area": "Search on the map", "query": "Saikokuya tea", "sells": "Sells matcha powders from several tea houses" },
     { "brand": "Other matcha shops", "name": "Seishoen Shinjuku", "area": "Shinjuku Nishiguchi HALC, Tokyo", "query": "Seishoen Shinjuku Nishiguchi HALC", "sells": "Sells matcha powders from several tea houses" }
