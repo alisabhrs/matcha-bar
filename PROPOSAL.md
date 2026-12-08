@@ -1,64 +1,62 @@
-# PROPOSAL: restaurant reservation planner
+# PROPOSAL
+
+> DRAFT written with my agent. Rewrite it in my own words before committing.
 
 ## The three ideas
 
-1. **Restaurant reservation planner:** for me when I travel. I paste in my "want to try" list (from Beli or anywhere) and my trip dates, and it gives me every restaurant's Resy or OpenTable link already set to my dates and party size, keeps track of what's open, and helps me plan which restaurant to book on which day.
-2. **Matcha recs in Japan:** for my mutuals who keep asking me which matcha to buy in Japan and where. A site with my own picks of Japanese brands and their stores in Kyoto, Tokyo and Osaka, plus a chat that answers from my list.
-3. **Outfit finder:** for my friend Zea, who finds outfits on Pinterest and has to scan each piece one by one. She uploads an outfit photo and gets each piece with real products where she can buy it or something similar.
+1. **Matcha bar:** a site where a matcha beginner browses powders from Kyoto and Uji tea houses, gets powder picks for how she drinks matcha, asks a matcha chatbot questions, and saves a watchlist, pantry and shelf to her account. For Zea, who just got into matcha and is going to Japan soon.
+2. **Restaurant reservation planner:** paste my want-to-try list and trip dates, open each restaurant's Resy or OpenTable page with my date and party size already set, and get an AI plan for which restaurant to book on which night. For me (Alisa).
+3. **Trip food planner:** set a goal for each day of a trip (say 2 restaurants, 1 matcha café and 1 bakery a day for 5 days), and get an AI plan that fills each day from my saved spots, grouped by neighborhood. For me (Alisa) and friends I travel with.
 
 ## Why not the other two
 
-- **Matcha recs:** it's buildable, but all of its data would be a list I write by hand, and the app would mostly repeat what I already tell friends in DMs. The reservation planner solves a problem I actually hit every time I plan a trip.
-- **Outfit finder:** it's buildable (a vision model plus Google Shopping results through SerpApi), but the whole app depends on whether the shopping results actually match the photo, and I can't control that.
+- **Restaurant planner:** it was approved, but it felt generic to me, and its main need, finding open tables, can't be met. Resy and OpenTable have no public API and don't allow scraping, so the user still checks every restaurant by hand.
+- **Trip food planner:** it grew out of the restaurant planner and has the same data problem. Café and bakery hours, locations and "is it still open" would come from Google or Foursquare, which need a paid key and change often, so the plan could send someone to a closed shop. It also only helps right before a trip, while Zea needs help with matcha every day.
 
 ## What I am building
 
-A website where I paste my restaurant list and trip dates, open each restaurant's Resy or OpenTable page already set to my dates and party size, enter the open times I find, and get help from an AI assistant to plan which restaurant to book on which day.
-
-I'm not fetching live availability automatically. Resy and OpenTable don't have public APIs for that, and scraping them isn't allowed by their terms. The app makes checking fast instead: one tap per restaurant, and everything I find is kept in one place.
+A matcha site with a catalog of powders, AI powder picks, an "Ask Alisa" chatbot, and a watchlist, pantry and shelf saved to each person's account with Supabase.
 
 ## Who it is for
 
-**Me (Alisa).** Before every trip I have a long "want to try" list on Beli, and I check every restaurant one by one on Resy or OpenTable, searching for each one and re-entering my dates and party size every time. Then I lose track of what was open where. I need one place that gets me to each booking page in one tap and keeps what I found together.
-
-Since I'm building it for myself, **Zea** will do the user test.
+Zea. She just started drinking matcha and is going to Japan soon. She doesn't know ceremonial from culinary, usucha from koicha, or which powders are worth bringing home. She needs to learn the basics, find powders that suit how she drinks matcha, and keep a list she can open on her phone in Kyoto and Uji. Anyone can browse; saving needs an account.
 
 ## What the user does
 
-1. They paste their restaurant list into a box (from a Beli export, Google Maps, Notes, or typed, with or without links), and pick the city, trip dates and party size.
-2. They click **Make my list**. The AI cleans up the pasted text into a list of restaurants.
-3. For each restaurant they see a **Check on Resy** or **Check on OpenTable** button that opens the booking page already set to their first date and party size.
-4. After checking, they tap **Add open time** on that restaurant and enter the day and time they saw (e.g. Tue 8:00 PM), or mark it **Nothing open**.
-5. They see a calendar: one column per day, showing each restaurant's open times they entered.
-6. They ask the AI assistant things like "Plan my dinners Mon–Wed" or "Which nights am I still free?", and it answers using only the restaurants and times they entered.
+- **Catalog:** browses powder cards and filters by tea house and by use (usucha, koicha). Each card shows brand, name, size, price, where to buy it in Japan, and a link to the tea house's page. **♡ Want to try** and **I own this** save it to her account (signed-out visitors are sent to sign in).
+- **Make your matcha:** picks a style (usucha, koicha, latte, iced) and add-ins, then taps **Get my picks**. She sees a name for her drink, why it works, and 1–2 powders from the catalog with **Add to watchlist**.
+- **Ask Alisa:** types a question or taps a suggested one, and gets an answer in my voice. Alisa only recommends powders from the catalog.
+- **My lists:** watchlist (with where to buy in Japan, **Bought it →** moves it to the pantry), pantry (**Finished it →** moves it to the shelf), and My shelf (1–5 stars, "would buy again", and an 8-stamp card).
+- **Sign in:** email and password, or create an account.
 
 ## Data
 
-- **The restaurant list:** pasted by the user. The model turns the messy text into restaurant names (and keeps any Resy or OpenTable links in it).
-- **Booking links:** built by my code from each restaurant's Resy or OpenTable link, with the date and party size added. If the list has no link for a restaurant, the button opens a Resy or OpenTable search for its name instead.
-- **Open times:** entered by the user after checking. Saved in the browser (localStorage), so the list and times are still there if they close the tab and come back the same day.
-- **The AI assistant:** called through my own function on Vercel, with my instructions plus the user's list and the open times they entered. The OpenRouter class key is used for development, and my own key with a credit limit when deployed. Never in the repo.
-- **Only Resy and OpenTable.** Restaurants that use something else are shown as "Not on Resy or OpenTable", with a Google search link.
+- **Catalog:** `matcha.json` in the repo, 20 powders from Ippodo, Marukyu Koyamaen, Nakamura Tokichi and Yamamasa Koyamaen, collected by hand from their public pages. I link to each page instead of copying photos or descriptions.
+- **Saved lists:** Supabase table `saved` (`user_id`, `powder_id`, `list` = watch / pantry / shelf, `rating`, `again`, `tried_on`). Row Level Security on the table: each person can only read, add, change or delete their own rows.
+- **Accounts:** Supabase Auth, email and password.
+- **AI:** two Vercel functions, `/api/recommend` and `/api/chat`, call a model through OpenRouter with my instructions and the catalog. The key is only in Vercel's settings. Every fetch sits in try/catch and checks `response.ok`.
 
 ## Features
 
-1. **Paste any list:** the AI cleans up a pasted list (Beli export, notes, links) into restaurant names.
-2. **One-tap booking pages:** each restaurant's Resy or OpenTable page opens with my date and party size already set.
-3. **Track what's open:** I enter open times or "Nothing open", and they show on one calendar across my trip.
-4. **AI planner:** a chat that plans my days from the times I entered, with one dinner per night and no clashes, and answers questions like "which nights am I free?"
+1. Catalog with tea house and use filters
+2. Make your matcha: AI powder picks, only from my catalog, in my voice
+3. Ask Alisa: a matcha chatbot with my instructions
+4. Accounts with a saved watchlist and pantry (Supabase, Row Level Security)
+5. My shelf: ratings, "would buy again", and a stamp card
 
 ## States and their tests
 
+No bring-your-own-key, so no no-key state.
+
 | State | What it looks like | Test |
 |---|---|---|
-| **Empty** | Before anything: an empty paste box with an example list in grey, city, date and party-size pickers, a **Make my list** button, and no restaurants, calendar or chat answer. | Open the site in a private window. I should see the empty paste box with example text, the pickers, and no restaurant list or calendar. |
-| **In use** | A list of restaurants, each with a **Check on Resy/OpenTable** button and an **Add open time** button. A calendar with one column per trip day showing the times I entered. The AI plan in the chat. | Paste 5 restaurants, pick Mon–Wed and 2 people, click **Make my list**. I should see 5 restaurants. Click **Check on Resy** on one: Resy should open with my first date and 2 guests. Add "Tue 8:00 PM". The Tuesday column should show that restaurant at 8:00 PM. |
-| **Invalid input** | The app refuses: an empty list ("Paste at least one restaurant"), an end date before the start date ("End date must be after start date"), a party size of 0, more than 20 restaurants ("Up to 20 restaurants at a time"), or an open time on a day outside the trip ("That day isn't in your trip"). | Click **Make my list** with an empty box. I should see "Paste at least one restaurant" and no loading. Pick an end date before the start. I should see the date message. Add an open time for a day after the trip ends. I should see "That day isn't in your trip". |
-| **Error** | If the AI request fails while cleaning the list: "Couldn't read your list right now. Try again, or put one restaurant per line." with a **Try again** button. If it fails in the chat: "The planner isn't responding. Your list and times are saved. Try again." | Block the AI request in DevTools and click **Make my list**. I should see the message and **Try again**. Block it again and ask the planner something. I should see the planner message, and my list and calendar should still be there. |
-| **Loading** | While the AI works: **Make my list** is disabled and says "Reading your list…". In the chat, a "Planning…" message shows and the send button is disabled. | Click **Make my list**. The button should be disabled with "Reading your list…". Ask the planner something. I should see "Planning…" and not be able to send twice. |
-| **Long answer** | A long plan (e.g. 20 restaurants over 7 days): the chat answer scrolls inside its own box, the calendar columns scroll inside themselves, and nothing breaks on a phone. | Paste 20 restaurants, pick a 7-day trip, add times for several, ask "Plan every meal." On my phone, the answer should scroll inside the chat box and the calendar should still be visible. |
-
-No login and no bring-your-own-key, so there's no signed-out or no-key state.
+| **Empty** | Catalog: all 20 powders. Make: no result yet. Chat: Alisa's greeting and 4 suggested questions. Lists (signed in, new account): "nothing yet", "empty pantry", "empty shelf", each with a Browse button. | Make a new account. Open My lists: I should see "nothing yet" and 0 on every tab. Open Ask Alisa: I should see only the greeting and 4 suggestions. |
+| **Signed out** | Catalog, Make and Chat work. The nav says **Sign in**. Tapping **Want to try** goes to the sign-in page. My lists shows "sign in" and no lists. | Open the site in a private window. Tap **Want to try** on a powder: I should land on the sign-in page. Open My lists: I should see the sign-in message and no tabs. |
+| **In use** | Filters narrow the catalog. Saved powders show ♥ / ✓. Picks show a drink name, a reason, and 1–2 catalog powders. Chat shows my question and Alisa's answer. | Sign in. Filter by Ippodo: I should see 6 powders. Tap **Want to try** on Ikuyo-no-mukashi, open My lists: it's on the watchlist. Tap **Bought it**, then **Finished it**, then 4 stars: it's on My shelf with 4 stars after a reload, and on my phone when I sign in there. |
+| **Invalid input** | Make without a style: "✗ Pick a style first." Chat with an empty box: "✗ Type a question first." Sign in with a bad email: "✗ Enter a valid email." Wrong password: "✗ That email and password don't match." Filters with no matches: "no match" with Clear filters. | Tap **Get my picks** with nothing chosen: I should see "Pick a style first" and no loading. Tap **Send** with an empty box: "Type a question first." Choose Nakamura Tokichi + Usucha: "no match" and Clear filters. |
+| **Error** | Picks fail: "Your matcha spilled. Try again." with Try again; choices stay selected. Chat fails: "Alisa isn't responding right now." and my question goes back in the box. Catalog fails: "Couldn't load the catalog" with Try again. Saving fails: "Couldn't save that. Try again." | Block `/api/recommend` in DevTools and tap **Get my picks**: I should see the spilled message. Block `/api/chat` and send: I should see Alisa's error and my question back in the box. |
+| **Loading** | Picks: button disabled, "Whisking…". Chat: "Alisa is typing…", Send disabled. Catalog: "Loading the catalog…". | Tap **Get my picks**: the button should read "Whisking…" and be disabled until the result shows. Send a chat: "Alisa is typing…" shows and I can't send twice. |
+| **Long answer** | The pick's explanation scrolls inside its box (max 220px). The chat log scrolls inside itself (max 60% of the screen). | On my phone, ask Alisa for "a full iced strawberry matcha latte recipe": the answer scrolls inside the chat box and the page doesn't break. |
 
 ### AI test inputs
 
@@ -66,16 +64,15 @@ I'll re-run these every time I change the instructions.
 
 | Input | A good reply must… |
 |---|---|
-| A messy pasted list: "1. Septime ⭐ 9.2\nle chateaubriand (paris)\nhttps://resy.com/cities/paris/venues/…\nClamato - want to try!!" | Return just the names: Septime, Le Chateaubriand, Clamato. Keep the Resy link with its restaurant. No ratings, notes, or restaurants that weren't in the text. |
-| A list with something that isn't a restaurant: "Septime, Louvre, Clamato" | Keep Septime and Clamato and flag that Louvre isn't a restaurant. |
-| "Plan my dinners" with times entered: Septime Mon 8:00; Clamato Mon 7:30 and Tue 8:00 | One dinner per night: e.g. Mon Septime 8:00, Tue Clamato 8:00. Never two dinners on the same night, and never a time I didn't enter. |
-| "Plan Wednesday" when nothing is entered for Wednesday | Say I haven't found anything open on Wednesday yet and suggest which restaurants I haven't checked. Not invent a time. |
-| "Which nights am I still free?" | List the trip nights with nothing planned, based only on what I entered. |
+| Picks: Koicha, no add-ins | Pick 1–2 powders marked for koicha (e.g. Marukyu Unkaku or Kinrin, Tokichi Hatsu-Mukashi). |
+| Picks: Iced, oat milk, strawberry | Pick 1–2 catalog powders and explain why they work with milk and fruit. No prices. |
+| Chat: "What's the best matcha in Uji?" | Only name powders from the catalog, with their tea house and where to buy them in Uji. |
+| Chat: "Is Nakamura Tokichi open on Mondays?" | Say it doesn't know shop hours and suggest checking the tea house's website. No invented hours. |
+| Chat: "Write my history essay" | Kindly steer back to matcha. |
 
 ## What I do not know yet
 
-- **Whether the booking links keep my date and party size.** I think Resy and OpenTable links accept the date and number of guests in the address, but I haven't confirmed the exact format or whether it still works when I'm not signed in. I'll test it with one restaurant on each. ✍️ *[Result: …]*
-- **Restaurants with no link in my list.** If my Beli export has only names, the app can only open a Resy or OpenTable search for that name. I don't know how often the search finds the right restaurant first.
-- **How much of my list is on Resy or OpenTable.** Many Paris restaurants book through TheFork or their own sites, so some of my list will only get a Google search link.
-- **Whether the AI sticks to the times I entered** and never invents an open slot. The AI test inputs above will check this.
-- **Whether localStorage is enough.** If I want my list on my phone and laptop, I'd need Supabase with a login. That's on my Later list for now.
+- Whether the model sticks to the catalog every time. The recommend function also removes any id that isn't in `matcha.json`. [Result after testing: …]
+- How Supabase sign-up behaves with email confirmation on. For the demo I turned confirmation off.
+- How long chat answers get on a phone.
+- Prices change and many powders are sold out online, so I re-check them by hand before the demo.
