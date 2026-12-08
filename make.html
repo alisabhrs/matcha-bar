@@ -56,6 +56,11 @@ select{width:100%;padding:0 14px;border:2px solid var(--line);background:var(--c
 .tlist b{display:block;font-size:15px}.tlist .jp{font:12px 'DM Mono',ui-monospace,monospace;color:var(--muted)}.tlist p{margin:2px 0 4px;font-size:14px;line-height:1.35}
 .tlist .need{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:1px 9px;border:1.5px solid var(--green)}.tlist .need.must{background:var(--green);color:#fff}
 .tlist li.skip{opacity:.5}
+#placeBtn{width:100%;margin-top:14px}#placeBtn.done{background:transparent;color:var(--green);border:2px solid var(--green)}
+.placed{margin:8px 0 0;font-weight:800;color:var(--green);min-height:1em}
+#orderbox{border:2px solid var(--ink);border-radius:18px;padding:0;width:min(92vw,420px);background:var(--butter);box-shadow:6px 6px 0 var(--pink);color:var(--ink)}#orderbox::backdrop{background:rgba(43,42,32,.45)}
+#orderbox form{display:flex;flex-direction:column;align-items:center;gap:10px;padding:22px;text-align:center}#orderbox h2{margin:0;font-size:clamp(34px,8vw,44px);color:var(--pink);line-height:1}#orderbox p{margin:0}
+.obrow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
 .bar button{border:2px solid transparent}.bar .go{background:var(--green);color:#fff}.bar .alt{background:var(--pink);color:#fff}.bar .ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
 .status{margin:0;padding:12px 14px;border-radius:14px;background:var(--card);border:1.5px solid var(--line);font-size:15px;min-height:50px}
@@ -114,7 +119,9 @@ ol.steps li.now{border-color:var(--pink);color:var(--pink);background:var(--card
 <div id="topBox"><p class="f" style="margin:10px 0 6px">Toppings</p><div class="s-chips" id="tops"></div></div>
 <div class="picker"><button type="button" class="btn line" id="pickBtn">Not sure which powder? Get my picks</button>
 <p class="bad" id="pickBad" hidden></p><div id="pickOut" aria-live="polite"></div></div>
+<button type="button" class="btn go" id="placeBtn">Place my order ✓</button><p class="placed" id="placedMsg" role="status"></p>
 </form>
+<dialog id="orderbox" aria-labelledby="ob-title"><form method="dialog"><img src="img/chachi-wave.webp" alt="" width="110" height="110"><h2 id="ob-title" class="sweet">order your matcha first</h2><p>Fill in Your order and tap <b>Place my order</b>, or let cha-bot dream one up.</p><div class="obrow"><button class="btn go" type="button" id="obGo">Go to my order</button><button class="btn line" value="close">Close</button></div></form></dialog>
 
 </aside>
 <section class="right">
@@ -148,6 +155,21 @@ ol.steps li.now{border-color:var(--pink);color:var(--pink);background:var(--card
 <script src="mascot.js"></script>
 <script src="chabot.js"></script>
 <script>
+// Order first (PRD 23): Start making waits until the order is placed (button or cha-bot)
+window.orderPlaced = false;
+window.setPlaced = function (on) {
+  window.orderPlaced = on;
+  const b = document.getElementById('placeBtn'); b.classList.toggle('done', on); b.textContent = on ? '✓ Order placed' : 'Place my order ✓';
+  document.getElementById('placedMsg').textContent = on ? 'Order placed! Tap Start making.' : '';
+};
+window.orderFirst = function () { document.getElementById('orderbox').showModal(); document.getElementById('obGo').focus(); };
+document.getElementById('placeBtn').addEventListener('click', () => { window.setPlaced(true); window.chachi?.cheer('Order up! Let\'s make it 🍵'); });
+document.getElementById('obGo').addEventListener('click', () => {
+  document.getElementById('orderbox').close();
+  const f = document.getElementById('order'); f.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  document.getElementById('drink').focus({ preventScroll: true });
+});
+document.getElementById('orderbox').addEventListener('click', (e) => { if (e.target.id === 'orderbox') e.target.close(); });
 // AI picks inside the order: same /api/recommend function, style and add-ins come from the order
 {
 const ADDINS = ['Oat milk', 'Whole milk', 'Almond milk', 'Honey', 'Vanilla', 'Strawberry', 'Hojicha'];
@@ -214,6 +236,7 @@ function applyOrder(o) {
   if (p) usePowder(p);
   const f = document.getElementById('order'); f.dispatchEvent(new Event('change', { bubbles: true }));
   f.classList.remove('flash'); void f.offsetWidth; f.classList.add('flash');
+  window.setPlaced(true);
   return p;
 }
 async function dream(text) {
@@ -586,7 +609,7 @@ const onHolder = () => M.chasen.position.distanceTo(L.home) < 0.5;
 function actions() {
   const o = order(), d = o.drink, iced = d.startsWith('Iced'), latte = d.includes('latte'), usucha = d.startsWith('Usucha');
   const s = S.step, A = [];
-  if (s === 'order') A.push(['go', 'Start making', () => go('heat')]);
+  if (s === 'order') A.push(['go', 'Start making', () => { if (!window.orderPlaced) { window.orderFirst(); return; } go('heat'); }]);
   if (s === 'heat') A.push(['go', `Heat to ${fmt(S.setC)}`, heat]);
   if (s === 'bloom') {
     if (!S.cup) A.push(['go', 'Bring the bloom cup', async () => { S.cup = 1; }]);
@@ -627,7 +650,7 @@ function actions() {
     else A.push(['go', 'Finish', () => go('done')]);
   }
   if (s === 'done' && !S.fed && window.chachi) A.push(['alt', 'Feed Chachi 🍵', feedChachi]);
-  if (s === 'done') A.push(['ghost', 'Make another', () => { $('scene').querySelectorAll('.chachi.feed').forEach((c) => c.remove()); S.fed = false; fresh(); setBloom(0); M.chasen.position.copy(L.home); go('order'); }]);
+  if (s === 'done') A.push(['ghost', 'Make another', () => { $('scene').querySelectorAll('.chachi.feed').forEach((c) => c.remove()); S.fed = false; window.setPlaced(false); fresh(); setBloom(0); M.chasen.position.copy(L.home); go('order'); }]);
   return A;
 }
 async function heat() { S.heating = true; const c0 = S.waterC; await anim(1400, (k) => { S.waterC = lerp(c0, S.setC, k); }); S.heating = false; go('bloom'); }
@@ -724,6 +747,7 @@ function go(step) {
   status(TIPS[step]);
   const locked = step !== 'order', powderOk = ['order', 'heat', 'bloom', 'tidy', 'scale', 'powder'].includes(step) && S.scoops === 0;
   $('order').querySelectorAll('select,input').forEach((e) => { e.disabled = e.id === 'powder' ? !powderOk : locked; });
+  $('placeBtn').disabled = locked;
   $('done').hidden = step !== 'done'; if (step === 'done') { recipe(); if (!S.fed) window.chachi?.cheer('You made it! Enjoy your matcha 🍵'); }
 }
 function recipe() {
