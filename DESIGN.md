@@ -48,6 +48,7 @@ Text on every color passes 4.5:1 contrast.
 - Small (56px) beside page titles and section headings, tilted a little so it feels scattered; bigger (96px) sitting on the hero shop's corner; the sleep pose in empty states.
 - Idle: a slow bob. Hover: a wiggle. Tap: a hop, a quick switch to the jump pose, and a speech bubble (card colour, 2px ink border, Nunito 800 14px, max 220px wide, kept inside the screen) that hides after 4 seconds.
 - Reduced motion: no bob, wiggle or hop; the bubble still shows.
+- **Feeding (Make your matcha):** after **Finish**, a pink **Feed Chachi 🍵** button. Chachi (about 18% of the counter's width, 70–130px) slides in at the counter's bottom-right corner: wave pose → teacup pose while the 3D drink drains over about 2 seconds → jump pose with three pink hearts floating up. The status line under the counter says how many matchas Chachi has had.
 
 ## States (how they look)
 

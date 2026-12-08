@@ -14,7 +14,7 @@
 
 - Never put an API key in the repo. The OpenRouter key lives only in Vercel's environment variables as `OPENROUTER_API_KEY`. Only the Supabase URL and anon key go in `config.js`.
 - Never let the AI show a powder that isn't in `matcha.json`. The function filters the ids before answering.
-- Product photos only from the tea house's own site, for powders I picked (one exception I chose: Yamamasa Koyamaen's own site shows no product photos, so its photos come from Koyamaen Matcha, the shop its cards link to), kept small in `img/`, credited in README.md, and the card still links to the product page. A powder with no photo keeps the drawn tin. Never copy product descriptions: use my own notes.
+- Product photos only from the tea house's own site, for powders I picked (one exception I chose: Yamamasa Koyamaen's own site shows no product photos, so its photos come from Koyamaen Matcha, a shop that sells its tins; the cards link to Yamamasa's own site), kept small in `img/`, credited in README.md, and the card still links to the product page. A powder with no photo keeps the drawn tin. Never copy product descriptions: use my own notes.
 - Never add a feature that isn't in PRD.md. Put new ideas on the PRD Later list first.
 
 ## Project rules learned the hard way
