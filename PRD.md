@@ -14,7 +14,7 @@ Zea (beginner, trip to Japan coming up). Anyone else can use it without signing 
 
 1. Zea can browse matcha powders from four Kyoto/Uji tea houses in one place and see where to buy each in Japan.
 2. Zea can tell the site how she likes to drink matcha and get 1–2 powder picks from my catalog, explained in my voice.
-3. Zea can ask a matcha chatbot ("Ask Alisa") her beginner questions.
+3. Zea can ask a matcha chatbot ("Ask cha-bot") her beginner questions.
 4. Zea can keep track of powders she wants (watchlist), owns (pantry) and has tried (my shelf), saved to her account so they follow her to her phone in Japan.
 
 ## Non-goals (for 12/11)
@@ -28,7 +28,7 @@ Zea (beginner, trip to Japan coming up). Anyone else can use it without signing 
 |---|---|---|
 | 1 | Catalog with brand and use filters | Filtering by a brand shows only that brand; a filter with no matches shows "No powders match" and a Clear filters button |
 | 2 | Make your matcha (AI picks) | Choosing a style and add-ins and pressing **Get my picks** shows a combo name, an explanation, and 1–2 powders that exist in `matcha.json` |
-| 3 | Ask Alisa chatbot | A question gets an answer in my voice; powders it names are all in `matcha.json`; off-topic questions get steered back to matcha |
+| 3 | Ask cha-bot chatbot | A question gets an answer in my voice; powders it names are all in `matcha.json`; off-topic questions get steered back to matcha |
 | 4 | Accounts + watchlist and pantry (Supabase) | Signed out, saving sends me to sign in; signed in, **Want to try** / **I own this** save to the `saved` table and show on my phone too |
 | 5 | My shelf | **Finished it** moves a powder to the shelf; 1–5 stars and "would buy again" are still there after a reload; the stamp card counts tried powders |
 
@@ -53,7 +53,7 @@ Empty, signed out, in use, invalid input, error, loading and long answer, as des
 ## Decisions
 
 - Vanilla HTML, CSS and JavaScript, plus the Supabase client (`@supabase/supabase-js` 2.45.4, pinned) for sign-in and saved lists.
-- My professor asked for Supabase and a chatbot, so lists moved from `localStorage` to Supabase with a login, and I added Ask Alisa.
+- My professor asked for Supabase and a chatbot, so lists moved from `localStorage` to Supabase with a login, and I added the Ask cha-bot chatbot.
 - One catalog file in the repo instead of an API, because none of the four brands has a public API and their pages can't be scraped.
 - My agent recommended a separate 3D tools page. I changed that: 3D and the full simulator go on the Later list until the core features are live and tested.
 - [Add one more recommendation you changed, in your words.]

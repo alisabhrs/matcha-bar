@@ -15,7 +15,7 @@
 
 ## What I am building
 
-A matcha site with a catalog of powders, AI powder picks, an "Ask Alisa" chatbot, and a watchlist, pantry and shelf saved to each person's account with Supabase.
+A matcha site with a catalog of powders, AI powder picks, an "Ask cha-bot" chatbot, and a watchlist, pantry and shelf saved to each person's account with Supabase.
 
 ## Who it is for
 
@@ -25,7 +25,7 @@ Zea. She just started drinking matcha and is going to Japan soon. She doesn't kn
 
 - **Catalog:** browses powder cards and filters by tea house and by use (usucha, koicha). Each card shows brand, name, size, price, where to buy it in Japan, and a link to the tea house's page. **♡ Want to try** and **I own this** save it to her account (signed-out visitors are sent to sign in).
 - **Make your matcha:** picks a style (usucha, koicha, latte, iced) and add-ins, then taps **Get my picks**. She sees a name for her drink, why it works, and 1–2 powders from the catalog with **Add to watchlist**.
-- **Ask Alisa:** types a question or taps a suggested one, and gets an answer in my voice. Alisa only recommends powders from the catalog.
+- **Ask cha-bot:** types a question or taps a suggested one, and gets an answer in my voice. cha-bot only recommends powders from the catalog.
 - **My lists:** watchlist (with where to buy in Japan, **Bought it →** moves it to the pantry), pantry (**Finished it →** moves it to the shelf), and My shelf (1–5 stars, "would buy again", and an 8-stamp card).
 - **Sign in:** email and password, or create an account.
 
@@ -40,7 +40,7 @@ Zea. She just started drinking matcha and is going to Japan soon. She doesn't kn
 
 1. Catalog with tea house and use filters
 2. Make your matcha: AI powder picks, only from my catalog, in my voice
-3. Ask Alisa: a matcha chatbot with my instructions
+3. Ask cha-bot: a matcha chatbot with my instructions
 4. Accounts with a saved watchlist and pantry (Supabase, Row Level Security)
 5. My shelf: ratings, "would buy again", and a stamp card
 
@@ -50,13 +50,13 @@ No bring-your-own-key, so no no-key state.
 
 | State | What it looks like | Test |
 |---|---|---|
-| **Empty** | Catalog: all 20 powders. Make: no result yet. Chat: Alisa's greeting and 4 suggested questions. Lists (signed in, new account): "nothing yet", "empty pantry", "empty shelf", each with a Browse button. | Make a new account. Open My lists: I should see "nothing yet" and 0 on every tab. Open Ask Alisa: I should see only the greeting and 4 suggestions. |
+| **Empty** | Catalog: all 20 powders. Make: no result yet. Chat: cha-bot's greeting and 4 suggested questions. Lists (signed in, new account): "nothing yet", "empty pantry", "empty shelf", each with a Browse button. | Make a new account. Open My lists: I should see "nothing yet" and 0 on every tab. Open Ask cha-bot: I should see only the greeting and 4 suggestions. |
 | **Signed out** | Catalog, Make and Chat work. The nav says **Sign in**. Tapping **Want to try** goes to the sign-in page. My lists shows "sign in" and no lists. | Open the site in a private window. Tap **Want to try** on a powder: I should land on the sign-in page. Open My lists: I should see the sign-in message and no tabs. |
-| **In use** | Filters narrow the catalog. Saved powders show ♥ / ✓. Picks show a drink name, a reason, and 1–2 catalog powders. Chat shows my question and Alisa's answer. | Sign in. Filter by Ippodo: I should see 6 powders. Tap **Want to try** on Ikuyo-no-mukashi, open My lists: it's on the watchlist. Tap **Bought it**, then **Finished it**, then 4 stars: it's on My shelf with 4 stars after a reload, and on my phone when I sign in there. |
+| **In use** | Filters narrow the catalog. Saved powders show ♥ / ✓. Picks show a drink name, a reason, and 1–2 catalog powders. Chat shows my question and cha-bot's answer. | Sign in. Filter by Ippodo: I should see 6 powders. Tap **Want to try** on Ikuyo-no-mukashi, open My lists: it's on the watchlist. Tap **Bought it**, then **Finished it**, then 4 stars: it's on My shelf with 4 stars after a reload, and on my phone when I sign in there. |
 | **Invalid input** | Make without a style: "✗ Pick a style first." Chat with an empty box: "✗ Type a question first." Sign in with a bad email: "✗ Enter a valid email." Wrong password: "✗ That email and password don't match." Filters with no matches: "no match" with Clear filters. | Tap **Get my picks** with nothing chosen: I should see "Pick a style first" and no loading. Tap **Send** with an empty box: "Type a question first." Choose Nakamura Tokichi + Usucha: "no match" and Clear filters. |
-| **Error** | Picks fail: "Your matcha spilled. Try again." with Try again; choices stay selected. Chat fails: "Alisa isn't responding right now." and my question goes back in the box. Catalog fails: "Couldn't load the catalog" with Try again. Saving fails: "Couldn't save that. Try again." | Block `/api/recommend` in DevTools and tap **Get my picks**: I should see the spilled message. Block `/api/chat` and send: I should see Alisa's error and my question back in the box. |
-| **Loading** | Picks: button disabled, "Whisking…". Chat: "Alisa is typing…", Send disabled. Catalog: "Loading the catalog…". | Tap **Get my picks**: the button should read "Whisking…" and be disabled until the result shows. Send a chat: "Alisa is typing…" shows and I can't send twice. |
-| **Long answer** | The pick's explanation scrolls inside its box (max 220px). The chat log scrolls inside itself (max 60% of the screen). | On my phone, ask Alisa for "a full iced strawberry matcha latte recipe": the answer scrolls inside the chat box and the page doesn't break. |
+| **Error** | Picks fail: "Your matcha spilled. Try again." with Try again; choices stay selected. Chat fails: "cha-bot isn't responding right now." and my question goes back in the box. Catalog fails: "Couldn't load the catalog" with Try again. Saving fails: "Couldn't save that. Try again." | Block `/api/recommend` in DevTools and tap **Get my picks**: I should see the spilled message. Block `/api/chat` and send: I should see cha-bot's error and my question back in the box. |
+| **Loading** | Picks: button disabled, "Whisking…". Chat: "cha-bot is typing…", Send disabled. Catalog: "Loading the catalog…". | Tap **Get my picks**: the button should read "Whisking…" and be disabled until the result shows. Send a chat: "cha-bot is typing…" shows and I can't send twice. |
+| **Long answer** | The pick's explanation scrolls inside its box (max 220px). The chat log scrolls inside itself (max 60% of the screen). | On my phone, ask cha-bot for "a full iced strawberry matcha latte recipe": the answer scrolls inside the chat box and the page doesn't break. |
 
 ### AI test inputs
 
