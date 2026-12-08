@@ -31,6 +31,7 @@ Zea (beginner, trip to Japan coming up). Anyone else can use it without signing 
 | 3 | Ask cha-bot chatbot | A question gets an answer in my voice; powders it names are all in `matcha.json`; off-topic questions get steered back to matcha |
 | 4 | Accounts + watchlist and pantry (Supabase) | Signed out, saving sends me to sign in; signed in, **Want to try** / **I own this** save to the `saved` table and show on my phone too |
 | 5 | My shelf | **Finished it** moves a powder to the shelf; 1–5 stars and "would buy again" are still there after a reload; the stamp card counts tried powders |
+| 6 | Matcha bar simulator (3D) | On `simulator.html`, pressing the buttons in order makes a drink: heat to 175°F, bloom the whisk (the tines open), scoop 3 times and sift, 10 ml paste, 40 ml whisked to froth, then the glass fills in order; dragging the whisk into the bowl before it's bloomed shows a warning; picking a powder recolours the tin for its brand |
 
 ## Data
 
@@ -56,12 +57,11 @@ Empty, signed out, in use, invalid input, error, loading and long answer, as des
 - My professor asked for Supabase and a chatbot, so lists moved from `localStorage` to Supabase with a login, and I added the Ask cha-bot chatbot.
 - One catalog file in the repo instead of an API, because none of the four brands has a public API and their pages can't be scraped.
 - My agent recommended a separate 3D tools page. I changed that: 3D and the full simulator go on the Later list until the core features are live and tested.
-- [Add one more recommendation you changed, in your words.]
+- My agent suggested keeping the simulator for after the demo. I asked for it in 3D now, so it's feature 6. It uses the 9 Higgsfield models (bowl, whisk, scoop, whisk holder, kettle, scale, sifter, glass, tin) and three.js. The first bloomed whisk was too wide to fit in the bowl and cup, so I had it made smaller.
+- I wanted the tins to use the tea houses' own catalog photos. Those belong to the brands, so instead one tin model is recoloured per brand and labelled with the powder's name, and each powder links to the real product page.
 
 ## Later list
 
-- The matcha bar simulator: bloom the whisk, scale, sifter, kettle in °F/°C, glass with milk, ice and toppings (prototype exists)
-- 3D bowl, whisk, scoop, kettle and holder models (made with Higgsfield, compressed)
 - Recipe card after the AI picks, and the 8-stamp card on My shelf
 - Suggest matcha cafés near a city (Foursquare Places API)
-- The full "make your matcha" game: pick tools, scoop, pour, drag the whisk
+- Simulator extras: drag the scoop and kettle by hand, sound, save a finished drink to My shelf

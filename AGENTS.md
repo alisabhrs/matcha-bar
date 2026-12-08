@@ -3,7 +3,7 @@
 ## Always
 
 - Read PROPOSAL.md, PRD.md and DESIGN.md before changing code. Build one piece at a time.
-- Plain HTML, CSS and JavaScript, plus the pinned Supabase client. No frameworks, no build step, no new libraries unless I ask.
+- Plain HTML, CSS and JavaScript, plus the pinned Supabase client, and three.js 0.170.0 (pinned) only on `simulator.html`. No frameworks, no build step, no new libraries unless I ask.
 - Every `fetch` sits inside `try/catch` and checks `response.ok` before reading the body.
 - Use the colors, fonts and components in DESIGN.md. Munch Sweet only for one-word titles.
 - Design every state in PROPOSAL.md: empty, in use, invalid, error, loading, long answer.
@@ -23,3 +23,4 @@
 - Supabase calls go through the helpers in `app.js` and check `error`, inside try/catch.
 - A new Supabase table also needs `grant select, insert, update, delete on <table> to authenticated;`. New projects no longer grant it, and RLS alone shows "Couldn't load your lists" (12/07). Never grant to `anon`.
 - Don't put flat shapes on top of 3D models to fake contents: they never line up. (From the design phase.)
+- The simulator's 3D models live in `models/` and stay compressed (WebP textures, quantized). Don't add a model over 2 MB.
