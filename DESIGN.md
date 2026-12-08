@@ -30,7 +30,7 @@ Text on every color passes 4.5:1 contrast.
 - **Intro screen:** the first time the home page opens in a visit, the shop video fills the screen on a mint background (the video's own mint, `#CAE2DF`), square and as big as fits. The doors open, then the view zooms into the doorway while the intro fades out, so you "walk in" to the page. A butter **Skip intro** pill (48px) sits bottom-right; a tap anywhere or Escape also skips. Never with reduced motion. Once per visit (sessionStorage).
 - **Hero shop:** the home hero's right side is the same hand-drawn matcha shop (made with Higgsfield from Alisa's doodle reference, in the site palette: butter walls, deep-green shutters and doors, a pink and cream awning, a "matcha bar" sign, a sleeping cat), shown still with its doors open (`img/hero-shop-open.webp`, the intro video's last frame), so after the intro you are "inside". Square, up to 520px wide, a 2px ink border and a pink offset shadow; never wider than the screen at 360px. Decorative, so it is hidden from screen readers.
 - **Nav:** pink bar, white links, butter-yellow "Make your matcha" pill. The logo, top left, is Chachi waving with "matcha bar" under it in Munch Sweet (white); it links home and tilts a little on hover. On phones the links hide and only the logo and pill stay.
-- **Matchbox card** (catalog): white card, a strip of pink "match heads" and a tan strip on top, a tin drawn in the brand's color, two buttons (**♡ Want to try**, **I own this**).
+- **Matchbox card** (catalog): white card with a hand-drawn matchbox top (`img/matchbox.webp`, made with Higgsfield in Chachi's doodle style: a row of pink match heads in a butter tray over a striker strip, repeated across the card), a tin drawn in the brand's color, two buttons (**♡ Want to try**, **I own this**).
 - **Stamp:** perforated edge (radial-gradient), colored number band. Used for "how it works".
 - **Receipt:** white, DM Mono, dashed rules, torn zigzag bottom. Used for the AI result.
 - **Ticket stub:** dashed pink border. Used for "Buy in Japan".
@@ -55,7 +55,7 @@ Text on every color passes 4.5:1 contrast.
 Laid out like a paper dress-up game, in the site palette only:
 - A top row with a small pink "matcha bar" stamp and a pink-outlined pill: "welcome to the matcha bar".
 - A butter banner with "dress up chachi" on one line in Munch Sweet (pink), sized to fit the width, with drawn swirls and a sparkle.
-- Left: Chachi (the waving pose) standing on a butter oval, with the colour swatches under it. The clothes are flat SVG doodles (thick ink outline, like Chachi) layered over the image; the colour is a CSS filter on Chachi only, so the clothes keep their colours.
+- Left: Chachi (the waving pose) standing on a butter oval, with the colour swatches under it. The clothes (apron, haori, striped tee, pleats, ruffles, skort, bow, whisk, scarf) were drawn by Higgsfield in Chachi's own doodle style and are layered over the image, placed to fit Chachi's round body; the colour is a CSS filter on Chachi only, so the clothes keep their colours.
 - Right: a pink panel with two light cards (tops; bottoms and extras), each item drawn above a pink **pick up** pill (it says **put back** when Chachi is wearing it), and a mint text box with how to play.
 - Under it, three cards: what matcha bar is, who it's for, who Chachi is.
 - Phones: the panel goes under Chachi.
