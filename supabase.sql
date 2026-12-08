@@ -19,3 +19,19 @@ create policy "delete own" on public.saved for delete using (auth.uid() = user_i
 -- New Supabase projects don't give the API roles access to new tables.
 -- Without this, every request to `saved` returns 403. Signed-in users only; RLS above still limits them to their own rows.
 grant select, insert, update, delete on table public.saved to authenticated;
+
+-- Feedback to the creator from the About page (PRD 22). People can send, nobody signed in can read it back;
+-- I read it in the Supabase Table Editor.
+create table public.feedback (
+  id bigint generated always as identity primary key,
+  user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  kind text not null check (kind in ('suggestion','feedback','complaint','bug')),
+  message text not null check (char_length(btrim(message)) between 1 and 1000),
+  reply_ok boolean not null default false,
+  page text not null default 'about.html' check (char_length(page) <= 40),
+  created_at timestamptz not null default now()
+);
+alter table public.feedback enable row level security;
+revoke all on public.feedback from anon, authenticated;
+grant insert on public.feedback to authenticated;
+create policy "send own feedback" on public.feedback for insert to authenticated with check (auth.uid() = user_id);

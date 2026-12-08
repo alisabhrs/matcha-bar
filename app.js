@@ -68,6 +68,12 @@ async function setGoal(userId, target) {
   const { error } = await db.from('goals').upsert({ user_id: userId, target, updated_at: new Date().toISOString() }, { onConflict: 'user_id' });
   if (error) throw error;
 }
+// feedback to the creator (PRD 22): insert only, nobody can read it back
+async function sendFeedback(kind, message, replyOk) {
+  if (!db) throw new Error('no database');
+  const { error } = await db.from('feedback').insert({ kind, message, reply_ok: replyOk, page: 'about.html' });
+  if (error) throw error;
+}
 async function updateShelf(powderId, patch) {
   const { error } = await db.from('saved').update(patch).eq('list', 'shelf').eq('powder_id', powderId);
   if (error) throw error;

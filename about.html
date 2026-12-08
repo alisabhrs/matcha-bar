@@ -48,6 +48,18 @@
 @media(max-width:560px){.pick{padding:0 6px;font-size:15px;white-space:nowrap}.item svg{height:80px}.panel{padding:12px}.dcard{padding:12px 8px 14px}}
 .pick:focus-visible,.sw:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .how{background:var(--bg);border-radius:18px;padding:12px 16px;margin:0;font-size:15px;line-height:1.45}
+.fb{position:relative;margin:34px 0 10px;padding:22px}.fb h2{color:var(--pink);font-size:clamp(38px,5vw,56px);margin:0 0 4px;line-height:1}
+.fb>img{position:absolute;right:14px;top:-34px;width:92px;height:92px;object-fit:contain;pointer-events:none}
+.fb p{margin:0 0 12px;line-height:1.5}.fb fieldset{border:0;padding:0;margin:0 0 12px}.fb legend{font-weight:800;margin-bottom:8px}
+.fkinds{display:flex;flex-wrap:wrap;gap:8px}.fkinds label{position:relative}.fkinds input{position:absolute;opacity:0}
+.fkinds span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);font-weight:800;cursor:pointer;background:var(--card)}
+.fkinds input:checked+span{background:var(--green);border-color:var(--green);color:#fff}.fkinds input:focus-visible+span{outline:3px solid var(--pink);outline-offset:2px}
+.fb label.fl{display:block;font-weight:800;margin:0 0 6px}
+.fb textarea{width:100%;box-sizing:border-box;min-height:130px;resize:vertical;font:16px/1.5 Nunito,sans-serif;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 12px}
+.fb textarea:focus{outline:3px solid var(--pink);outline-offset:1px}
+.fcount{display:block;text-align:right;font:13px 'DM Mono',ui-monospace,monospace;color:var(--muted);margin:4px 0 10px}
+.ftick{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:700;margin-bottom:12px;cursor:pointer}.ftick input{width:22px;height:22px;accent-color:var(--green)}
+.frow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.fmsg{font-weight:800;margin:0}.fmsg.ok{color:var(--green)}.fmsg.bad{color:var(--pink)}
 .about{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px;margin:18px 0 34px}
 .about .card h2{font-size:clamp(34px,4vw,46px);margin:0 0 6px}
 .about .card p{margin:0 0 8px;line-height:1.5}
@@ -93,6 +105,20 @@
     <p class="how">Pick the perfect outfit for Chachi's day out! Mix and match any top and bottom, add a scarf, a bow or a whisk, and change Chachi's colour. Chachi's off to an Uji tea house today, so make Chachi look extra cute. The hanger takes everything off.</p>
   </div>
 </div>
+
+<section class="card fb" id="feedback" aria-labelledby="fbh"><img src="img/chachi-jump.webp" alt="" width="92" height="92"><h2 id="fbh" class="sweet">send me feedback</h2>
+<p>Hi, I'm Alisa, I made matcha bar. Got a suggestion, some feedback, a complaint or a bug? Tell me here and it comes straight to me.</p>
+<div id="fbout" hidden><p>Feedback needs an account, so the box doesn't fill up with spam.</p><a class="btn" style="background:var(--butter);color:var(--ink);border:2px solid var(--ink)" href="signin.html?next=about.html%23feedback">Sign in to send feedback</a></div>
+<form id="fbform" novalidate hidden>
+<fieldset><legend>What is it?</legend><div class="fkinds">
+<label><input type="radio" name="kind" value="suggestion" checked><span>Suggestion</span></label><label><input type="radio" name="kind" value="feedback"><span>Feedback</span></label><label><input type="radio" name="kind" value="complaint"><span>Complaint</span></label><label><input type="radio" name="kind" value="bug"><span>Bug</span></label>
+</div></fieldset>
+<label class="fl" for="fbtext">Your message</label>
+<textarea id="fbtext" maxlength="1000" rows="5" placeholder="What would make matcha bar better?" aria-describedby="fbcount"></textarea>
+<span class="fcount" id="fbcount">0/1000</span>
+<label class="ftick"><input type="checkbox" id="fbreply"> You can email me back</label>
+<div class="frow"><button class="btn go" type="submit" id="fbsend">Send</button><p class="fmsg" id="fbmsg" role="status"></p></div>
+</form></section>
 
 
 </div>
@@ -185,6 +211,27 @@ renderNav('about.html');
   $('chachi').addEventListener('click', () => cheer());
   draw();
 })();
+
+// ---------- feedback to the creator (PRD 22) ----------
+{
+  const form = document.getElementById('fbform'), box = document.getElementById('fbtext'), msg = document.getElementById('fbmsg'), btn = document.getElementById('fbsend');
+  const say = (t, kind) => { msg.textContent = t; msg.className = 'fmsg ' + (kind || ''); };
+  box.addEventListener('input', () => { document.getElementById('fbcount').textContent = `${box.value.length}/1000`; });
+  currentUser().then((u) => { document.getElementById(u ? 'fbform' : 'fbout').hidden = false; });
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const text = box.value.trim(), kind = form.querySelector('input[name=kind]:checked').value;
+    if (!text) { say('Write something first.', 'bad'); box.focus(); return; }
+    if (text.length > 1000) { say('Keep it under 1000 characters.', 'bad'); return; }
+    btn.disabled = true; btn.textContent = 'Sending…'; say('');
+    try {
+      await sendFeedback(kind, text, document.getElementById('fbreply').checked);
+      box.value = ''; document.getElementById('fbcount').textContent = '0/1000'; document.getElementById('fbreply').checked = false;
+      say('Thank you! Alisa got your note 💚', 'ok');
+    } catch (err) { console.error(err); say("Couldn't send your feedback. Try again.", 'bad'); }
+    btn.disabled = false; btn.textContent = 'Send';
+  });
+}
 </script>
 </body>
 </html>
