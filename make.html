@@ -118,6 +118,7 @@ ol.steps li.now{border-color:var(--pink);color:var(--pink);background:var(--card
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
 <script src="app.js"></script>
+<script src="mascot.js"></script>
 <script>
 // AI picks inside the order: same /api/recommend function, style and add-ins come from the order
 {
@@ -203,7 +204,7 @@ async function dream(text) {
     const bubble = say('bot', data.reply); chat.push({ role: 'assistant', content: data.reply });
     if (data.order) {
       if (document.getElementById('drink').disabled) { const n = document.createElement('span'); n.className = 'filled'; n.textContent = 'Tap Make another to use this order.'; bubble.appendChild(n); }
-      else { const p = applyOrder(data.order); const n = document.createElement('span'); n.className = 'filled'; n.textContent = '✓ Filled in your order' + (p ? ` · ${p.brand} ${p.name}` : ''); bubble.appendChild(n); }
+      else { const p = applyOrder(data.order); const n = document.createElement('span'); n.className = 'filled'; n.textContent = '✓ Filled in your order' + (p ? ` · ${p.brand} ${p.name}` : ''); bubble.appendChild(n); window.chachi?.cheer('Ooh, good choice! Let\'s make it.'); }
     }
   } catch (error) {
     console.error(error);
@@ -674,7 +675,7 @@ function go(step) {
   status(TIPS[step]);
   const locked = step !== 'order', powderOk = ['order', 'heat', 'bloom', 'tidy', 'scale', 'powder'].includes(step) && S.scoops === 0;
   $('order').querySelectorAll('select,input').forEach((e) => { e.disabled = e.id === 'powder' ? !powderOk : locked; });
-  $('done').hidden = step !== 'done'; if (step === 'done') recipe();
+  $('done').hidden = step !== 'done'; if (step === 'done') { recipe(); window.chachi?.cheer('You made it! Enjoy your matcha 🍵'); }
 }
 function recipe() {
   const o = order(), usu = o.drink.startsWith('Usucha');

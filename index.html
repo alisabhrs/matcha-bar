@@ -14,8 +14,8 @@
 .hero h1{margin:0;font-size:clamp(80px,8.6vw,128px)}
 @media (max-width:480px){.hero h1{font-size:24vw}}
 .def{margin:6px 0 0 6px;font-size:16px;letter-spacing:.12em;line-height:1.6;color:var(--deep)}
-.shop{position:relative;width:min(100%,520px);aspect-ratio:1;margin:0 auto;border-radius:32px;overflow:hidden;border:2px solid var(--ink);box-shadow:8px 8px 0 var(--pink)}
-.shop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shop{position:relative;width:min(100%,520px);aspect-ratio:1;margin:0 auto;border-radius:32px;border:2px solid var(--ink);box-shadow:8px 8px 0 var(--pink)}
+.shop > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:30px}
 /* intro screen (DESIGN.md: Intro screen) */
 #intro{display:none}
 html.intro{overflow:hidden}
@@ -45,7 +45,7 @@ html.intro #intro{display:grid;place-items:center;position:fixed;inset:0;z-index
 <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn go" href="make.html">Get my picks →</a><a class="btn line" href="chat.html">Ask cha-bot</a><a class="btn line" href="#catalog">Browse the catalog</a></div>
 <p class="mono" style="font-size:13px;letter-spacing:.1em;color:var(--muted)">FREE · BROWSE WITHOUT AN ACCOUNT · SIGN IN TO SAVE YOUR LISTS</p>
 </div>
-<div class="shop" aria-hidden="true"><img src="img/hero-shop-open.webp" alt="" width="720" height="720"></div>
+<div class="shop"><img src="img/hero-shop-open.webp" alt="" width="720" height="720"></div>
 </section>
 
 <section class="steps" style="margin-bottom:72px">
@@ -74,6 +74,7 @@ html.intro #intro{display:grid;place-items:center;position:fixed;inset:0;z-index
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
 <script src="app.js"></script>
+<script src="mascot.js"></script>
 <script>
 {
 const BRANDS = ['All', 'Ippodo', 'Marukyu Koyamaen', 'Nakamura Tokichi', 'Yamamasa Koyamaen', 'Kanbayashi Shunsho', 'Horii Shichimeien'];

@@ -104,3 +104,20 @@ footer{margin-top:56px;padding-top:16px;border-top:1.5px solid var(--line);font:
 .tpanel{background:var(--card);color:var(--ink);border-radius:16px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;max-width:300px}
 .tpanel .again{align-items:center}
 .ticker{margin:34px -20px 0;background:var(--pink);color:#fff;border-top:2px solid var(--ink);font:900 14px 'Nunito',sans-serif;letter-spacing:.06em;padding:10px;text-align:center;white-space:nowrap;overflow:hidden}
+
+/* Chachi, the mascot (DESIGN.md) */
+.chachi{position:relative;display:inline-grid;place-items:center;min-width:44px;min-height:44px;padding:0;margin:0;border:0;background:none;cursor:pointer;vertical-align:middle;transform:rotate(var(--tilt,0deg));font:800 14px/1.3 'Nunito',sans-serif;color:var(--ink);-webkit-tap-highlight-color:transparent}
+.chachi img{display:block;height:56px;width:auto;pointer-events:none;animation:chBob 3.2s ease-in-out infinite;animation-delay:var(--delay,0s)}
+.chachi.title{margin-left:12px}
+.chachi.corner{position:absolute;left:-30px;bottom:-24px;z-index:2}.chachi.corner img{height:100px}
+.chachi.nap img{height:64px}
+.chachi:hover img{animation:chWiggle .55s ease-in-out}
+.chachi.hop img{animation:chHop .6s ease-out}
+.chachi:focus-visible{outline:3px solid var(--pink);outline-offset:2px;border-radius:14px}
+.cbub{position:absolute;bottom:calc(100% + 6px);left:0;display:none;transform:rotate(calc(var(--tilt,0deg) * -1));width:max-content;max-width:min(220px,calc(100vw - 24px));background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:8px 12px;text-align:left;letter-spacing:0;text-transform:none;white-space:normal;box-shadow:3px 3px 0 var(--pink);z-index:5;pointer-events:none}
+.chachi.talk .cbub{display:block;animation:chPop .2s ease-out}
+@keyframes chPop{from{opacity:0;translate:0 4px}to{opacity:1;translate:0 0}}
+@keyframes chBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes chWiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}
+@keyframes chHop{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-16px) scale(1.06)}70%{transform:translateY(0) scale(.96,1.04)}100%{transform:none}}
+@media(max-width:560px){.chachi.corner{left:-6px;bottom:-18px}.chachi.corner img{height:76px}.chachi.title{margin-left:6px}.chachi img{height:48px}}
