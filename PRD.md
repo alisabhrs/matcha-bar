@@ -39,7 +39,7 @@ Zea (beginner, trip to Japan coming up). Anyone else can use it without signing 
 
 ## Data
 
-- `matcha.json`: 38 powders I picked from the brands' public pages: brand, name, size, price, currency, source, link, where to buy in Japan, my notes. Prices are re-checked by hand.
+- `matcha.json`: 70 powders I picked from the brands' public pages: brand, name, size, price, currency, source, link, where to buy in Japan, my notes. Prices are re-checked by hand.
 - `matcha.json` also has `shops`: each tea house's shops (name, area, the text Google Maps searches for). The map is Google's keyless embed, so there is no new key.
 - Kanbayashi Shunsho's own site was blocked when I collected prices, so its prices come from Sazen Tea, an Uji retailer that sells it (shown in `price_source`). Horii Shichimeien's come from its official English shop, in USD.
 - `matcha.json` also marks my own favorites with `"alisa_fav": true` (Ippodo Ummon-no-mukashi, Nakamura Tokichi Fuji-no-Shiro; Kanbayashi Shunsho Mikazuki-no-Shiro once that brand is added).
@@ -64,13 +64,13 @@ Empty, signed out, in use, invalid input, error, loading and long answer, as des
 - My professor asked for Supabase and a chatbot, so lists moved from `localStorage` to Supabase with a login, and I added the Ask cha-bot chatbot.
 - One catalog file in the repo instead of an API, because none of the four brands has a public API and their pages can't be scraped.
 - My agent recommended a separate 3D tools page. I changed that: 3D and the full simulator go on the Later list until the core features are live and tested.
+- My agent priced Marukyu Koyamaen from Sazen Tea in US dollars, and refused to add teas it couldn't price. I found the prices on Marukyu's own shop, so every Marukyu powder now shows the shop's yen price (the lowest size listed), which is what Zea will pay in Uji or Kyoto.
 - My agent suggested keeping the simulator for after the demo. I asked for it in 3D now. Then I merged it into Make your matcha, because ordering a drink and making it are the same idea: the AI picks now happen inside the order, and the old separate picks form is gone. It uses the 9 Higgsfield models (bowl, whisk, scoop, whisk holder, kettle, scale, sifter, glass, tin) and three.js. The first bloomed whisk was too wide to fit in the bowl and cup, so I had it made smaller.
 - I wanted the tins to use the tea houses' own catalog photos. My agent said no at first, because the photos belong to the brands and my own AGENTS.md rule banned them, and suggested recoloured tins instead. I changed the rule: I saved the Ippodo photos myself, they are credited in the README, and every card still links to the brand's page. Powders without a photo keep the recoloured tin.
 
 ## Later list
 
 - Photos for the other tea houses' powders (Ippodo and Marukyu Koyamaen have some now; the rest keep the drawn tin)
-- Marukyu Koyamaen's tea-school favourite matchas (Kiun, Shoun-no-mukashi, Yoyo-no-shiro and others): I have the photos, but no price I trust yet
 
 - Recipe card after the AI picks, and the 8-stamp card on My shelf
 - Suggest matcha cafés near a city (Foursquare Places API)
