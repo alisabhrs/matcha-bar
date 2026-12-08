@@ -27,7 +27,7 @@ select{width:100%;padding:0 14px;border:2px solid var(--line);background:var(--c
 .s-chips span{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:999px;border:2px solid var(--line);font-size:14px;font-weight:700;cursor:pointer}
 .s-chips input:checked+span{background:var(--green);border-color:var(--green);color:#fff}
 .seg{display:inline-flex;border:2px solid var(--line);border-radius:999px;overflow:hidden}
-.seg button{border-radius:0;min-height:40px;background:transparent;color:var(--ink)}.seg button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+.seg button{border-radius:0;min-height:44px;background:transparent;color:var(--ink)}.seg button[aria-pressed=true]{background:var(--ink);color:var(--card)}
 .kt{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .kt .big{font-size:34px;font-weight:800;min-width:110px;text-align:center}
 .rd{width:44px;padding:0;background:transparent;color:var(--ink);border-color:var(--ink);font-size:20px}
@@ -51,6 +51,19 @@ ol.steps li.now{border-color:var(--pink);color:var(--pink);background:var(--card
 .pickres .why{max-height:220px;overflow:auto;font-size:15px;line-height:1.55;margin:0 0 10px}
 .pickres .one{display:flex;flex-direction:column;gap:6px;border-top:1.5px solid var(--line);padding:10px 0 2px}
 .pickres .one .row{display:flex;gap:8px;flex-wrap:wrap}.pickres .one .btn{min-height:40px;font-size:14px;padding:0 14px}
+.kettle{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;margin:14px 0 0;padding:12px 16px}
+.kettle h2{margin:0;font-size:18px}.kettle .tag{margin:0;flex:1 1 220px}
+.dlog{display:flex;flex-direction:column;gap:8px;max-height:260px;overflow:auto;margin-bottom:10px}
+.msg{margin:0;padding:9px 13px;border-radius:16px;font-size:15px;line-height:1.45;max-width:92%;white-space:pre-line}
+.msg.bot{background:var(--tint);border-bottom-left-radius:4px;align-self:flex-start}
+.msg.me{background:var(--butter);border-bottom-right-radius:4px;align-self:flex-end}
+.msg .filled{display:block;margin-top:6px;color:var(--pink);font-weight:800}
+.ideas{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.ideas button{background:var(--card);color:var(--ink);border:2px solid var(--line);font-size:14px;padding:0 12px}
+.dform{display:flex;gap:8px}.dform input{flex:1;min-height:48px;border:2px solid var(--line);border-radius:999px;padding:0 16px;font:700 16px 'Nunito',sans-serif;background:var(--card);color:var(--ink)}
+.dform input:focus-visible{outline:3px solid var(--pink);outline-offset:2px}.dform .btn{flex:none;padding:0 16px}
+@media(max-width:400px){.dform{flex-direction:column}}
+#order.flash{animation:flash 1.2s}@keyframes flash{0%,60%{border-color:var(--pink);box-shadow:0 0 0 3px var(--pink)}100%{box-shadow:none}}
 </style>
 </head>
 <body>
@@ -61,6 +74,14 @@ ol.steps li.now{border-color:var(--pink);color:var(--pink);background:var(--card
 <aside>
 <h1 class="sweet" style="font-size:clamp(54px,6vw,84px);margin:0 0 6px">make</h1>
 <p class="lede">Order your drink, let me pick a powder if you're not sure, then make it yourself: bloom the whisk, weigh and sift, whisk, then pour.</p>
+<section class="s-card dream" aria-labelledby="dh">
+<h2 id="dh">Dream it up with cha-bot</h2>
+<p class="tag" style="margin:0 0 10px">Tell me a flavour, a mood or a drink you love. I'll turn it into an order you can make right here.</p>
+<div class="dlog" id="dlog" aria-live="polite"><p class="msg bot">Hi! What are you craving? I'll fill in your order for you.</p></div>
+<div class="ideas" id="dideas"><button type="button">Strawberry shortcake latte</button><button type="button">Cozy, not too sweet</button><button type="button">Something for a hot day</button></div>
+<form class="dform" id="dform" novalidate><input id="dq" type="text" maxlength="300" autocomplete="off" aria-label="Your drink idea" placeholder="e.g. a honey vanilla iced latte"><button class="btn go" id="dsend" type="submit">Make it real</button></form>
+<p class="bad" id="dbad" hidden></p>
+</section>
 <form class="s-card" id="order" onsubmit="return false">
 <h2>Your order</h2>
 <label class="f" for="drink">What are you making?</label>
@@ -74,18 +95,19 @@ ol.steps li.now{border-color:var(--pink);color:var(--pink);background:var(--card
 <div class="picker"><button type="button" class="btn line" id="pickBtn">Not sure which powder? Get my picks</button>
 <p class="bad" id="pickBad" hidden></p><div id="pickOut" aria-live="polite"></div></div>
 </form>
-<section class="s-card" aria-labelledby="kh">
-<h2 id="kh">Electric kettle</h2>
-<div class="kt"><button class="rd" id="tDown" aria-label="Lower temperature">−</button><span class="big mono" id="tSet">175°F</span><button class="rd" id="tUp" aria-label="Raise temperature">+</button>
-<span class="seg" role="group" aria-label="Units"><button id="uF" aria-pressed="true">°F</button><button id="uC" aria-pressed="false">°C</button></span></div>
-<p class="tag">For matcha, about 175°F (80°C). Much hotter can taste bitter.</p>
-</section>
+
 </aside>
 <section class="right">
 <div class="scene" id="scene" role="img" aria-label="A 3D matcha counter with an electric kettle, a bloom cup, a scale with a matcha bowl, a whisk holder, a matcha tin, a sifter and a glass. You can drag the bamboo whisk.">
 <div class="hud mono"><span id="kTemp">Kettle 68°F</span><span id="scaleTxt">Scale off</span></div>
 <div class="loading" id="loading">Setting up the counter…</div>
 </div>
+<section class="s-card kettle" aria-labelledby="kh">
+<h2 id="kh">Electric kettle</h2>
+<div class="kt"><button class="rd" id="tDown" aria-label="Lower temperature">−</button><span class="big mono" id="tSet">175°F</span><button class="rd" id="tUp" aria-label="Raise temperature">+</button>
+<span class="seg" role="group" aria-label="Units"><button id="uF" aria-pressed="true">°F</button><button id="uC" aria-pressed="false">°C</button></span></div>
+<p class="tag">For matcha, about 175°F (80°C). Much hotter can taste bitter.</p>
+</section>
 <div class="bar" id="bar"></div>
 <p class="status mono" id="status" aria-live="polite"></p>
 <div class="bar"><ol class="steps" id="steps"></ol></div>
@@ -150,6 +172,49 @@ ${picks.length ? picks.map((p) => `<div class="one"><span class="label">${esc(p.
     const on = lists.watch.includes(id); b.disabled = false; b.className = 'btn ' + (on ? 'on' : 'line'); b.textContent = on ? '♥ On watchlist' : '♡ Watchlist';
   });
 }
+// Dream it up: cha-bot turns an idea into a real order (POST /api/chat with mode "order")
+const dlog = document.getElementById('dlog'), dform = document.getElementById('dform'), dq = document.getElementById('dq'), dsend = document.getElementById('dsend'), dbad = document.getElementById('dbad');
+const chat = [];
+const vals = (id, attr) => [...document.getElementById(id).options].map((o) => (attr ? o.value : o.textContent));
+const say = (who, text) => { const p = document.createElement('p'); p.className = 'msg ' + who; p.textContent = text; dlog.appendChild(p); dlog.scrollTop = dlog.scrollHeight; return p; };
+function setSel(id, v) { const s = document.getElementById(id), o = [...s.options].find((x) => x.value === v || x.textContent === v); if (o) s.value = o.value; return !!o; }
+function applyOrder(o) {
+  setSel('drink', o.drink); if (o.milk) setSel('milk', o.milk); if (o.sweet) setSel('sweet', o.sweet); if (o.amt) setSel('amt', o.amt);
+  if (Array.isArray(o.tops)) document.querySelectorAll('#tops input').forEach((i) => { i.checked = o.tops.includes(i.value); });
+  const p = o.powder_id && catalog.find((x) => x.id === o.powder_id);
+  if (p) usePowder(p);
+  const f = document.getElementById('order'); f.dispatchEvent(new Event('change', { bubbles: true }));
+  f.classList.remove('flash'); void f.offsetWidth; f.classList.add('flash');
+  return p;
+}
+async function dream(text) {
+  dbad.hidden = true;
+  if (!text.trim()) { dbad.textContent = '✗ Type your idea first.'; dbad.hidden = false; dq.focus(); return; }
+  if (document.getElementById('drink').disabled) { dbad.textContent = '✗ Your matcha is already being made. Tap Make another first, then I can fill in a new order.'; dbad.hidden = false; return; }
+  dlog.querySelector('.err')?.remove();
+  if (chat[chat.length - 1]?.content !== text || chat[chat.length - 1]?.role !== 'user') { say('me', text); chat.push({ role: 'user', content: text }); }
+  dq.value = ''; dsend.disabled = true; dsend.textContent = 'Whisking…';
+  const options = { drinks: vals('drink'), milks: vals('milk', 1), sweets: vals('sweet', 1), amts: vals('amt'), tops: [...document.querySelectorAll('#tops input')].map((i) => i.value) };
+  try {
+    const response = await fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mode: 'order', messages: chat, options }) });
+    if (!response.ok) throw new Error('Request failed: ' + response.status);
+    const data = await response.json();
+    if (typeof data.reply !== 'string') throw new Error('No reply');
+    const bubble = say('bot', data.reply); chat.push({ role: 'assistant', content: data.reply });
+    if (data.order) {
+      if (document.getElementById('drink').disabled) { const n = document.createElement('span'); n.className = 'filled'; n.textContent = 'Tap Make another to use this order.'; bubble.appendChild(n); }
+      else { const p = applyOrder(data.order); const n = document.createElement('span'); n.className = 'filled'; n.textContent = '✓ Filled in your order' + (p ? ` · ${p.brand} ${p.name}` : ''); bubble.appendChild(n); }
+    }
+  } catch (error) {
+    console.error(error);
+    const e = document.createElement('div'); e.className = 'err'; e.setAttribute('role', 'alert');
+    e.innerHTML = '<b>Your matcha spilled. Try again.</b><span>cha-bot didn\'t answer. Your order is still the same.</span><button class="btn on" type="button">Try again</button>';
+    e.querySelector('button').onclick = () => dream(text);
+    dlog.appendChild(e); dlog.scrollTop = dlog.scrollHeight;
+  } finally { dsend.disabled = false; dsend.textContent = 'Make it real'; }
+}
+dform.addEventListener('submit', (e) => { e.preventDefault(); dream(dq.value); });
+document.getElementById('dideas').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) dream(b.textContent); });
 }
 </script>
 <script>
@@ -588,7 +653,7 @@ renderer.domElement.addEventListener('pointerup', end); renderer.domElement.addE
 function status(msg, warn) { const el = $('status'); el.textContent = msg; el.classList.toggle('warn', !!warn); }
 const TIPS = {
   order: 'Choose your drink, powder, milk, sweetener and toppings, then start.',
-  heat: 'Set the kettle on the left. About 175°F (80°C) is right for matcha.',
+  heat: 'Set the kettle under the counter. About 175°F (80°C) is right for matcha.',
   bloom: 'Bloom the chasen: soak its tips in hot water so the bamboo softens and the tines open. Drag the whisk into the cup, or use the button.',
   tidy: 'Rest the whisk on its holder to keep its shape, and get rid of the bloom water.',
   scale: 'The bowl is on the scale. Turn it on so you can weigh as you go.',
