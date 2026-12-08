@@ -314,7 +314,7 @@ function brandTexture(srcTex, brand) {
   if (tinTex[brand]) return tinTex[brand];
   const img = srcTex.image, c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
   const x = c.getContext('2d'); x.drawImage(img, 0, 0); const d = x.getImageData(0, 0, c.width, c.height), p = d.data;
-  const col = new THREE.Color(BRANDS[brand]); const [br, bg, bb] = [col.r * 255, col.g * 255, col.b * 255];
+  const col = new THREE.Color(BRANDS[brand] || '#8FA36A'); const [br, bg, bb] = [col.r * 255, col.g * 255, col.b * 255];
   for (let i = 0; i < p.length; i += 4) {
     const r = p[i], g = p[i + 1], b = p[i + 2];
     if (g > r + 12 && g > b + 8) { const lum = (0.3 * r + 0.59 * g + 0.11 * b) / 120; p[i] = Math.min(255, br * lum); p[i + 1] = Math.min(255, bg * lum); p[i + 2] = Math.min(255, bb * lum); }
@@ -622,7 +622,19 @@ $('order').addEventListener('change', showBoxes);
 const stepT = (dir) => { if (S.unit === 'F') { const f = Math.round(S.setC * 9 / 5 + 32) + dir * 5; S.setC = (Math.max(140, Math.min(212, f)) - 32) * 5 / 9; } else S.setC = Math.max(60, Math.min(100, Math.round(S.setC) + dir)); if (S.step === 'heat') go('heat'); };
 $('tUp').addEventListener('click', () => stepT(1)); $('tDown').addEventListener('click', () => stepT(-1));
 $('uF').addEventListener('click', () => { S.unit = 'F'; go(S.step); }); $('uC').addEventListener('click', () => { S.unit = 'C'; go(S.step); });
-showBoxes(); go('order'); loop();
+// the powder list comes from the same catalog file as the home page, so new tea houses show up here too
+async function loadPowders() {
+  try {
+    const response = await fetch('matcha.json');
+    if (!response.ok) throw new Error('Catalog request failed: ' + response.status);
+    const data = await response.json();
+    if (!Array.isArray(data.powders) || !data.powders.length) return;
+    const keep = $('powder').selectedOptions[0]?.textContent;
+    POWDERS.length = 0; data.powders.forEach((p) => POWDERS.push([p.name, p.brand]));
+    $('powder').replaceChildren(); POWDERS.forEach(([n, b], i) => $('powder').appendChild(opt(i, `${b} · ${n}`, `${b} · ${n}` === keep)));
+  } catch (error) { console.error(error); } // keeps the built-in list if the catalog can't load
+}
+showBoxes(); go('order'); loop(); loadPowders();
 document.fonts && document.fonts.ready.then(() => { lastName = ''; });
 build().then(() => { go(S.step); window.DONE = 1; }).catch((e) => { console.error(e); $('loading').textContent = 'The 3D tools couldn\'t load. Reload the page to try again.'; window.ERR = String(e); });
 </script>
