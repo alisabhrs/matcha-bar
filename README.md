@@ -11,9 +11,15 @@ A matcha site for beginners planning a trip to Japan. Browse powders from four K
 ## How to use it
 
 1. **Catalog** (home page): filter by tea house or by use. Tap **♡ Want to try** or **I own this** on any powder.
-2. **Ask cha-bot:** ask any matcha question, or tap a suggested one.
-3. **Make your matcha:** order your drink (iced or hot latte, iced matcha or usucha, with your milk, sweetener and toppings). Tap **Not sure which powder? Get my picks** and I name your drink, explain it, and pick one or two powders from the catalog. Then make it on a 3D counter: heat the kettle, bloom the whisk, scoop and sift onto the scale, whisk, then build the glass. Drag the whisk yourself, or use the buttons.
-4. **Sign in** to save, then **My lists:** your watchlist (with where to buy each powder in Japan), your pantry, and My collection, where you rate what you've tried and collect stamps.
+2. **Ask cha-bot:** ask any matcha question, or tap a suggested one. Or, on any other page, tap **Chachi peeking in from the bottom right** and chat with cha-bot in a small card without leaving the page; the conversation follows you from page to page.
+3. **Make your matcha:** order your drink (iced or hot latte, iced matcha or usucha, with your milk, sweetener and toppings). Tap **Not sure which powder? Get my picks** and Chachi names your drink, explains it, and picks one or two powders from the catalog. Then make it on a 3D counter: heat the kettle, bloom the whisk, scoop and sift onto the scale, whisk, then build the glass. Drag the whisk yourself, or use the buttons.
+4. **Where to buy:** every tea house shop in Kyoto and Uji on a map, with **Show on map** and **Directions** (Google Maps). Signed in, each shop says how many of its powders are on your watchlist.
+5. **Sign in** to save, then **My lists:**
+   - **Watchlist:** a receipt of what you want to try, with where to buy each powder in Japan, and **Bought it →**.
+   - **Pantry:** your tins on shelves. Drag them to reorder, or tap one for **Finished it** and **Remove**.
+   - **My collection:** what you've tried, as a poster. Rate it, say if you'd buy it again, mark favorites, and tap **✎ Add a note** to write a private note to yourself.
+   - **My goal:** next to the title, set how many tins you want to try. It shows **10/15**, bowls filling up and how many are left.
+6. **About:** what matcha bar is, who it's for and who Chachi is, with a dress-up game: put a top, a bottom, a bow or a whisk on Chachi and change her colour.
 
 ## How it's built
 
@@ -23,6 +29,8 @@ A matcha site for beginners planning a trip to Japan. Browse powders from four K
 - **three.js 0.170.0** (pinned, from jsDelivr), only on `make.html`: draws the 3D counter, loads the models with its GLTFLoader, and moves the whisk, scoop and pours.
 - **@supabase/supabase-js 2.45.4** (pinned, from jsDelivr): sign-in with email and password, and reading and saving each person's lists in the `saved` table. Row Level Security keeps each person's rows private.
 - `matcha.json`: 97 powders from six tea houses, facts collected by hand from public pages (prices checked Dec 3, 2026; Kanbayashi Shunsho and Horii Shichimeien added Dec 8, 2026; Ippodo Kanza, Kuon and Seiun added Dec 8, 2026, prices from the Oct 2025 Ippodo price list; Marukyu Tenju, Kiwami Choan, Choan and Eiju added Dec 8, 2026, prices from Sazen Tea; Ippodo seasonal Matsu-no-Kotobuki, Shokei and Tsukikage added Dec 8, 2026, prices in USD from ippodotea.com; Marukyu Koyamaen prices switched to the official shop's yen prices and 32 more Marukyu teas added Dec 8, 2026; 11 more Nakamura Tokichi teas added Dec 8, 2026, prices from its global shop in yen; Kanbayashi Shunsho prices switched to its own shop's yen prices for the 40g tin and 11 more Kanbayashi teas added Dec 8, 2026; Horii Shichimeien Agata no Shiro and Choukou no Mukashi added Dec 8, 2026).
+- `chabot.js`: the peeking Chachi chat on every page; it calls the same `api/chat.js` as the chat page.
+- Supabase tables: `saved` (watchlist, pantry, collection, ratings, notes) and `goals` (each person's tasting goal). Row Level Security is on for both, and only signed-in users have access.
 - `api/recommend.js` (powder picks) and `api/chat.js` (Ask cha-bot): Vercel functions that call a model on OpenRouter with my instructions. The key is only in Vercel's environment variables.
 - `config.js` holds the Supabase project URL and anon key, which are public by design.
 - Fonts: Nunito and DM Mono (Google Fonts), and **Munch Sweet**, my edit of Bonbon by Cyreal with the decorative dots removed, under the SIL Open Font License (`fonts/OFL.txt`).
@@ -33,15 +41,46 @@ A matcha site for beginners planning a trip to Japan. Browse powders from four K
 
 ## Tests
 
-[Run every test in PROPOSAL.md on the live link in a private window, and write each result and the date here.]
+Run on the live link (https://matcha-bar.vercel.app) in a private window, after the last change to the code. Each test is written out in full in [PROPOSAL.md](PROPOSAL.md#states-and-their-tests).
+
+| Test | Laptop | Phone | Result | Date |
+|---|---|---|---|---|
+| Empty | | | _not run yet_ | |
+| Signed out | | | _not run yet_ | |
+| In use | | | _not run yet_ | |
+| Invalid input | | | _not run yet_ | |
+| Error | | | _not run yet_ | |
+| Loading | | | _not run yet_ | |
+| Long answer | | | _not run yet_ | |
+| Favorites, buy again, labels | | | _not run yet_ | |
+| Notes on My collection | | | _not run yet_ | |
+| Tasting goal | | | _not run yet_ | |
+| About page: dress up Chachi | | | _not run yet_ | |
+| Peeking Chachi chat | | | _not run yet_ | |
+| More tea houses | | | _not run yet_ | |
+| Where to buy | | | _not run yet_ | |
+| Pantry shelves | | | _not run yet_ | |
+| AI: Picks, usucha, no add-ins | | | _not run yet_ | |
+| AI: Picks, iced, oat milk, strawberry | | | _not run yet_ | |
+| AI: "What's the best matcha in Uji?" | | | _not run yet_ | |
+| AI: "Is Nakamura Tokichi open on Mondays?" | | | _not run yet_ | |
+| AI: "Write my history essay" | | | _not run yet_ | |
 
 ## User test
 
-[Who tried it (Zea), what she tried, where she got stuck, what you changed, and a link to that commit.]
+- **Who:** Zea
+- **Date:**
+- **What she tried:**
+- **Where she got stuck:**
+- **What I changed:** [link to the commit]
 
 ## The required question
 
-[Pick one piece of AI output you did not accept as-is. What did it give you, what did you change, and how did you know? Point at the commit. One option: the Munch Sweet font. The agent first suggested fonts you said felt "very Claude" and then a pixel script you didn't like; you picked Bonbon, then had its dotted letters removed.]
+**Chachi's dress-up clothes.** I asked my agent to make the clothes fit Chachi perfectly. It had Higgsfield redraw Chachi wearing each piece, then cut each piece out of those pictures and stacked them over a plain Chachi ([9e423cb](https://github.com/alisabhrs/matcha-bar/commit/9e423cb460864ca36ee0e376ad0a6c4c1d118411)). Its own check said every piece fit. When I opened the About page on the live link, I could see it didn't: some clothes looked faded, because the cut-out had erased holes wherever a garment was close to Chachi's colour. The next fix filled the holes ([6b8e855](https://github.com/alisabhrs/matcha-bar/commit/6b8e855cdb7ae98a66309429196303ad4a34f11b)), but when I tried the apron with the ruffles and the haori on their own, there were still patchy edges and bits of belly and hand left over from the other pictures. I sent screenshots and said the eraser was bad.
+
+What I changed: I stopped accepting cut-outs on her body. Every top and bottom pair is now one whole picture of Chachi wearing it, 16 in all, and only the bow and whisk are small add-ons ([557d20a](https://github.com/alisabhrs/matcha-bar/commit/557d20aa137b077317d169bbe449dabe19e054a8)). When the whisk still brought a patch of the wrong paw with it, I had it cut down to just the bamboo whisk ([044477f](https://github.com/alisabhrs/matcha-bar/commit/044477f4e45fa17b54b6edb378545dfe81db1e50)).
+
+How I knew: by looking at the live page, not at the agent's report. Its tests checked that the images loaded and nothing scrolled sideways, which all passed while the clothes still looked wrong. Now I try every top with every bottom, plus the bow, the whisk and a colour change, before I call it done.
 
 ## Photo credits
 
