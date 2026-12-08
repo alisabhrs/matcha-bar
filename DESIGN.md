@@ -42,7 +42,7 @@ Text on every color passes 4.5:1 contrast.
 - **Shop card (Where to buy):** ticket stub style with the shop name, area, **Show on map** (green) and **Directions** (outlined); the map sits in a card with rounded corners, 320px tall on a phone.
 - **Buttons:** pill shape, at least 44px tall, green for the main action, outlined for the rest.
 
-- **Collection notes:** under each tile's stars and buy-again buttons, a small lined "My notes" card (butter paper, DM Mono, like a note slipped into the poster) with a textarea and a **Save note** button; "Saved ✓" or the error shows under it.
+- **Collection notes:** under each tile's stars and buy-again buttons, a **✎ Add a note** button (**✎ My note** when a note is saved). It opens a pop-up (a `<dialog>` over a dimmed page): a lined butter "note card" (DM Mono, like a note slipped into the poster) with the powder's name, a textarea, **Save note** and **Close**; "Saved ✓" or the error shows under it. Esc or a tap outside the card closes it, and focus goes back to the button.
 
 ## Chachi, the mascot
 
