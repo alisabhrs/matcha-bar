@@ -30,7 +30,7 @@ A matcha site for beginners planning a trip to Japan. Browse powders from four K
 - **@supabase/supabase-js 2.45.4** (pinned, from jsDelivr): sign-in with email and password, and reading and saving each person's lists in the `saved` table. Row Level Security keeps each person's rows private.
 - `matcha.json`: 97 powders from six tea houses, facts collected by hand from public pages (prices checked Dec 3, 2026; Kanbayashi Shunsho and Horii Shichimeien added Dec 8, 2026; Ippodo Kanza, Kuon and Seiun added Dec 8, 2026, prices from the Oct 2025 Ippodo price list; Marukyu Tenju, Kiwami Choan, Choan and Eiju added Dec 8, 2026, prices from Sazen Tea; Ippodo seasonal Matsu-no-Kotobuki, Shokei and Tsukikage added Dec 8, 2026, prices in USD from ippodotea.com; Marukyu Koyamaen prices switched to the official shop's yen prices and 32 more Marukyu teas added Dec 8, 2026; 11 more Nakamura Tokichi teas added Dec 8, 2026, prices from its global shop in yen; Kanbayashi Shunsho prices switched to its own shop's yen prices for the 40g tin and 11 more Kanbayashi teas added Dec 8, 2026; Horii Shichimeien Agata no Shiro and Choukou no Mukashi added Dec 8, 2026).
 - `chabot.js`: the peeking Chachi chat on every page; it calls the same `api/chat.js` as the chat page.
-- Supabase tables: `saved` (watchlist, pantry, collection, ratings, notes) and `goals` (each person's tasting goal). Row Level Security is on for both, and only signed-in users have access.
+- Supabase tables: `saved` (watchlist, pantry, collection, ratings, notes), `goals` (each person's tasting goal) and `feedback` (notes to me from the About page; people can send but not read). Row Level Security is on for all three, and only signed-in users have access.
 - `api/recommend.js` (powder picks) and `api/chat.js` (Ask cha-bot): Vercel functions that call a model on OpenRouter with my instructions. The key is only in Vercel's environment variables.
 - `config.js` holds the Supabase project URL and anon key, which are public by design.
 - Fonts: Nunito and DM Mono (Google Fonts), and **Munch Sweet**, my edit of Bonbon by Cyreal with the decorative dots removed, under the SIL Open Font License (`fonts/OFL.txt`).
@@ -60,6 +60,7 @@ Run on the live link (https://matcha-bar.vercel.app) in a private window, after 
 | Chachi's tummy + feeding badges | | | _not run yet_ | |
 | Tasting badges | | | _not run yet_ | |
 | Tools you'll need | | | _not run yet_ | |
+| Feedback for the creator | | | _not run yet_ | |
 | More tea houses | | | _not run yet_ | |
 | Where to buy | | | _not run yet_ | |
 | Pantry shelves | | | _not run yet_ | |
