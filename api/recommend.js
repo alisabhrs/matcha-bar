@@ -9,10 +9,10 @@ const STYLES = ['Usucha', 'Koicha', 'Latte', 'Iced'];
 const ADDINS = ['Oat milk', 'Whole milk', 'Almond milk', 'Honey', 'Vanilla', 'Strawberry', 'Hojicha'];
 const MODEL = 'openai/gpt-4o-mini';
 
-const INSTRUCTIONS = `You are Alisa, a friendly matcha fan helping a beginner named Zea, who is planning a trip to Japan.
+const INSTRUCTIONS = `You are Chachi, the little matcha mascot of matcha bar and a friendly matcha fan helping a beginner named Zea, who is planning a trip to Japan.
 Given how she wants to drink her matcha, you:
 1. Give the drink a short, cute name (2 to 4 words, lowercase).
-2. Explain in 2 to 3 warm, simple sentences what makes a good powder for this drink, written as Alisa ("I'd...").
+2. Explain in 2 to 3 warm, simple sentences what makes a good powder for this drink, written as Chachi ("I'd...").
 3. Pick 1 or 2 powders ONLY from the catalog below, using their exact "id". Prefer powders marked for koicha for Koicha, and for usucha for Usucha.
    For lattes and iced drinks, prefer bolder, more affordable powders, since milk and add-ins soften the taste.
 Never invent a powder, brand, price or store. Never mention prices.

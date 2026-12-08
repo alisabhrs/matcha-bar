@@ -94,7 +94,7 @@ function render() {
   document.getElementById('grid').innerHTML = shown.map((p) => {
     const w = lists.watch.includes(p.id), o = lists.pantry.includes(p.id);
     const tried = lists.shelf.some((e) => e.id === p.id), fav = lists.fav.includes(p.id);
-    const tags = (tried ? '<span class="stamp">✓ TRIED</span>' : '') + (fav ? '<span class="tag fav">♥ My favorite</span>' : '') + (p.alisa_fav ? '<span class="tag alisa">★ Alisa\'s favorite</span>' : '');
+    const tags = (tried ? '<span class="stamp">✓ TRIED</span>' : '') + (fav ? '<span class="tag fav">♥ My favorite</span>' : '') + (p.alisa_fav ? '<span class="tag alisa">★ Chachi\'s favorite</span>' : '');
     return `<article class="box"><div class="heads" aria-hidden="true"></div><div class="wood" aria-hidden="true"></div><div class="in">
 ${tinHTML(p)}
 <span class="label">${esc(p.brand)}</span><h3 style="margin:-4px 0 0;font-size:22px">${esc(p.name)}</h3>

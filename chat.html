@@ -45,7 +45,7 @@ const log = document.getElementById('log'), q = document.getElementById('q'), se
 const history = [];
 const SUGG = ["I'm a total beginner. Where do I start?", 'Which powder is best for an iced latte?', 'How do I bloom my whisk?', 'What should I buy in Uji?'];
 function bubble(role, text) { const d = document.createElement('div'); d.className = 'msg ' + (role === 'user' ? 'me' : 'her'); d.textContent = text; log.appendChild(d); log.scrollTop = log.scrollHeight; return d; }
-function emptyState() { log.innerHTML = ''; bubble('assistant', "Hi! I'm cha-bot, Alisa's matcha helper. Ask me anything about matcha, or tap a question below to start."); }
+function emptyState() { log.innerHTML = ''; bubble('assistant', "Hi! I'm cha-bot, Chachi's matcha helper. Ask me anything about matcha, or tap a question below to start."); }
 document.getElementById('sugg').innerHTML = SUGG.map((s) => `<button class="btn line" type="button">${esc(s)}</button>`).join('');
 document.getElementById('sugg').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { q.value = b.textContent; ask(); } });
 q.addEventListener('input', () => (bad.hidden = true));
