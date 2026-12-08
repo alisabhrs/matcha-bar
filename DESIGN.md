@@ -27,6 +27,7 @@ Text on every color passes 4.5:1 contrast.
 
 ## Components
 
+- **Hero shop:** the home hero's right side is a flat, hand-drawn matcha shop (made with Higgsfield from Alisa's doodle reference, in the site palette: butter walls, deep-green shutters and doors, a pink and cream awning, a "matcha bar" sign, a sleeping cat). On load a short muted video plays once and the green doors swing open; it stops on the last frame with the doors open. The still (`img/hero-shop.webp`) is the poster and is all that shows with reduced motion or if the video fails. Square, up to 520px wide, never wider than the screen at 360px. Decorative, so it is hidden from screen readers.
 - **Nav:** pink bar, white links, butter-yellow "Make your matcha" pill. On phones the links hide and only the logo and pill stay.
 - **Matchbox card** (catalog): white card, a strip of pink "match heads" and a tan strip on top, a tin drawn in the brand's color, two buttons (**♡ Want to try**, **I own this**).
 - **Stamp:** perforated edge (radial-gradient), colored number band. Used for "how it works".
