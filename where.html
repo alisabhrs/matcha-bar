@@ -25,7 +25,7 @@
 <nav aria-label="Main"></nav>
 <div class="mobilelinks"><a href="index.html">Catalog</a><a href="make.html">Make</a><a href="chat.html">Ask cha-bot</a><a href="where.html">Where to buy</a><a href="lists.html">My lists</a><a href="about.html">About</a></div>
 <h1 class="sweet" style="font-size:clamp(60px,8vw,100px);margin:0">shops</h1>
-<p style="font-size:18px;max-width:680px;margin:4px 0 18px">Where to buy each tea house's matcha in Kyoto and Uji. Pick a shop to see it on the map, or tap <b>Directions</b> to get there from where you are.</p>
+<p style="font-size:18px;max-width:680px;margin:4px 0 18px">Where to buy each tea house's matcha in Kyoto and Uji, plus Tokyo shops that sell matcha powders. Pick a shop to see it on the map, or tap <b>Directions</b> to get there from where you are.</p>
 <div class="chips filters" id="brands" role="radiogroup" aria-label="Tea house" style="margin-bottom:18px"></div>
 <div id="state"></div>
 <section class="where" id="where" hidden>
@@ -51,7 +51,7 @@ function render() {
   document.getElementById('shops').innerHTML = shown.map((s) => {
     const i = shops.indexOf(s);
     const mine = watch.filter((id) => (powders.find((p) => p.id === id) || {}).brand === s.brand).length;
-    const note = signedIn ? `<span style="font-size:14px;color:${mine ? 'var(--pink)' : 'var(--muted)'};font-weight:700">${mine ? '♥ ' + mine + ' on your watchlist' : 'Nothing on your watchlist from here yet'}</span>` : '';
+    const note = s.sells ? `<span style="font-size:14px;font-weight:700">${esc(s.sells)}</span>` : signedIn ? `<span style="font-size:14px;color:${mine ? 'var(--pink)' : 'var(--muted)'};font-weight:700">${mine ? '♥ ' + mine + ' on your watchlist' : 'Nothing on your watchlist from here yet'}</span>` : '';
     return `<article class="shop"${s === picked ? ' aria-current="true"' : ''}><span class="label"><span class="dot" style="background:${BRAND_COLORS[s.brand] || '#A9C27A'}"></span>${esc(s.brand)}</span><h2>${esc(s.name)}</h2><span class="mono" style="font-size:13px;color:var(--muted)">${esc(s.area.toUpperCase())}</span>${note}<div class="btns"><button class="btn go" data-show="${i}">Show on map</button><a class="btn line" href="${esc(dirUrl(s.query))}" target="_blank" rel="noopener">Directions ↗</a></div></article>`;
   }).join('');
 }
