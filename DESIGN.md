@@ -35,6 +35,7 @@ Text on every color passes 4.5:1 contrast.
 - **Rubber stamp:** 2px pink border, rotated −4°. Used for "Tried" dates.
 - **Card labels:** small pills above the buttons on a catalog card. **✓ Tried** uses the rubber stamp style; **♥ My favorite** is pink with white text; **★ Alisa's favorite** is butter yellow with ink text.
 - **Pantry shelves:** warm wood planks (`#C9A27A` top, `#A57C54` edge) with tins standing on them; the tin being dragged lifts with a shadow and a dashed gap shows where it will land.
+- **Watchlist receipt:** the watchlist is a paper receipt tilted on a chartreuse (`#CFD66A`) card with a wire-basket grid behind it. DM Mono for the small lines ("WATCHLIST SNEAK PEEK", each powder's name and price, the town), heavy Nunito for the headline "What's on my list?", dashed rules between sections. A butter-orange tag sticks out on the right: "FEATURING" plus the tea house with the most powders on the list, and a pink tab under it with the newest powder's name. Buttons stay 48px; at 360px the tilt and the tag get smaller so nothing scrolls sideways.
 - **Shop card (Where to buy):** ticket stub style with the shop name, area, **Show on map** (green) and **Directions** (outlined); the map sits in a card with rounded corners, 320px tall on a phone.
 - **Buttons:** pill shape, at least 44px tall, green for the main action, outlined for the rest.
 
