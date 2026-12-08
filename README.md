@@ -61,6 +61,7 @@ Run on the live link (https://matcha-bar.vercel.app) in a private window, after 
 | Tasting badges | | | _not run yet_ | |
 | Tools you'll need | | | _not run yet_ | |
 | Feedback for the creator | | | _not run yet_ | |
+| Order first | | | _not run yet_ | |
 | More tea houses | | | _not run yet_ | |
 | Where to buy | | | _not run yet_ | |
 | Pantry shelves | | | _not run yet_ | |
