@@ -34,12 +34,17 @@ Zea (beginner, trip to Japan coming up). Anyone else can use it without signing 
 | 6 | Matcha bar simulator (3D) | On `simulator.html`, pressing the buttons in order makes a drink: heat to 175°F, bloom the whisk (the tines open), scoop 3 times and sift, 10 ml paste, 40 ml whisked to froth, then the glass fills in order; dragging the whisk into the bowl before it's bloomed shows a warning; picking a powder recolours the tin for its brand |
 | 7 | Favorites and "buy again: yes / no" on My shelf (added 12/07) | **♡ Favorite** on a shelf powder saves it as a favorite; **Buy again?** has **Yes** and **No**, and a powder with neither picked shows "not decided"; all three are still there after a reload |
 | 8 | Labels on catalog cards (added 12/07) | A powder on My shelf shows a **✓ Tried** stamp, a favorite shows **♥ My favorite**, and my own picks show **★ Alisa's favorite**, so Zea doesn't buy something she already tried by mistake |
+| 9 | Two more tea houses (added 12/08) | The catalog has Kanbayashi Shunsho and Horii Shichimeien (incl. Uji Mukashi) with their own filter chips; Kanbayashi Shunsho Mikazuki-no-Shiro shows **★ Alisa's favorite** |
+| 10 | Where to buy in Japan (added 12/08) | `where.html` lists each tea house's shops in Kyoto and Uji, shows the picked shop on a Google map, and has **Directions** that open Google Maps; signed in, each shop says how many powders from that brand are on my watchlist |
+| 11 | Pantry shelves (added 12/08) | The pantry is drawn as wooden shelves; dragging a tin (mouse or finger) puts it in a new spot, and the order is still there after a reload; tapping a tin shows its buttons |
 
 ## Data
 
 - `matcha.json`: 20 powders I picked from the brands' public pages: brand, name, size, price, currency, source, link, where to buy in Japan, my notes. Prices are re-checked by hand.
+- `matcha.json` also has `shops`: each tea house's shops (name, area, the text Google Maps searches for). The map is Google's keyless embed, so there is no new key.
+- Kanbayashi Shunsho's own site was blocked when I collected prices, so its prices come from Sazen Tea, an Uji retailer that sells it (shown in `price_source`). Horii Shichimeien's come from its official English shop, in USD.
 - `matcha.json` also marks my own favorites with `"alisa_fav": true` (Ippodo Ummon-no-mukashi, Nakamura Tokichi Fuji-no-Shiro; Kanbayashi Shunsho Mikazuki-no-Shiro once that brand is added).
-- Supabase table `saved`: `id`, `user_id` (default `auth.uid()`), `powder_id`, `list` (watch / pantry / shelf / fav), `rating`, `again` (true = yes, false = no, empty = not decided), `tried_on`, `created_at`; unique per user, powder and list. Row Level Security: select, insert, update and delete only where `auth.uid() = user_id`.
+- Supabase table `saved`: `id`, `user_id` (default `auth.uid()`), `powder_id`, `list` (watch / pantry / shelf / fav), `rating`, `again` (true = yes, false = no, empty = not decided), `tried_on`, `position` (where a tin sits on the pantry shelves), `created_at`; unique per user, powder and list. Row Level Security: select, insert, update and delete only where `auth.uid() = user_id`.
 - Supabase Auth: email and password.
 - `/api/chat`: my Vercel function for the chatbot, with my instructions and the catalog in its system prompt.
 - `/api/recommend`: my Vercel function. It gets `{ style, addins }`, sends them with the catalog and my instructions to a model on OpenRouter, and returns `{ combo, why, picks: [ids] }`. The key is only in Vercel's settings.
@@ -65,9 +70,6 @@ Empty, signed out, in use, invalid input, error, loading and long answer, as des
 
 ## Later list
 
-- Add Kanbayashi Shunsho and Horii Shichimeien (incl. its Uji Mukashi) to the catalog, facts checked by hand on their pages
-- A where-to-buy map of each brand's shops in Japan, with an "Open in Google Maps" button per shop (no new API key)
-- Pantry drawn as shelves you can drag powders around on, with the order saved
 - Tin pictures for each brand made with Higgsfield in the brand's color, no logos (I decided not to copy the brands' own photos: AGENTS.md rule, and they aren't mine)
 
 - Recipe card after the AI picks, and the 8-stamp card on My shelf

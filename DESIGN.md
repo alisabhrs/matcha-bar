@@ -34,6 +34,8 @@ Text on every color passes 4.5:1 contrast.
 - **Ticket stub:** dashed pink border. Used for "Buy in Japan".
 - **Rubber stamp:** 2px pink border, rotated −4°. Used for "Tried" dates.
 - **Card labels:** small pills above the buttons on a catalog card. **✓ Tried** uses the rubber stamp style; **♥ My favorite** is pink with white text; **★ Alisa's favorite** is butter yellow with ink text.
+- **Pantry shelves:** warm wood planks (`#C9A27A` top, `#A57C54` edge) with tins standing on them; the tin being dragged lifts with a shadow and a dashed gap shows where it will land.
+- **Shop card (Where to buy):** ticket stub style with the shop name, area, **Show on map** (green) and **Directions** (outlined); the map sits in a card with rounded corners, 320px tall on a phone.
 - **Buttons:** pill shape, at least 44px tall, green for the main action, outlined for the rest.
 
 ## States (how they look)
