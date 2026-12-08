@@ -36,6 +36,7 @@ Zea (beginner, trip to Japan coming up). Anyone else can use it without signing 
 | 8 | Two more tea houses (added 12/08) | The catalog has Kanbayashi Shunsho and Horii Shichimeien (incl. Uji Mukashi) with their own filter chips; Kanbayashi Shunsho Mikazuki-no-Shiro shows **★ Alisa's favorite** |
 | 9 | Where to buy in Japan (added 12/08) | `where.html` lists each tea house's shops in Kyoto and Uji, shows the picked shop on a Google map, and has **Directions** that open Google Maps; signed in, each shop says how many powders from that brand are on my watchlist |
 | 10 | Pantry shelves (added 12/08) | The pantry is drawn as wooden shelves; dragging a tin (mouse or finger) puts it in a new spot, and the order is still there after a reload; tapping a tin shows its buttons |
+| 11 | Intro screen (added 12/08) | Opening the home page for the first time in a visit plays the matcha shop full-screen: the green doors open and the view zooms through the door into the page. **Skip intro**, a tap, or Escape skips it; it does not play again until the next visit, nor when a link goes straight to `#catalog`; with reduced motion on, or if the video can't play within 3 seconds, the page shows right away |
 
 ## Data
 
