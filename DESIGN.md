@@ -98,5 +98,5 @@ Max width 1180px. Grids use `repeat(auto-fit, minmax(min(100%, 260px), 1fr))` so
 
 - A badge is a round sticker coin: 64px (52px in the tummy card), butter fill, 2px ink border, pink offset shadow, an emoji in the middle and the name in bold Nunito under it. Each coin has a small tilt (−6° to 6°).
 - Locked: grey fill, dashed border, no shadow, the emoji faded, and the requirement or progress in DM Mono ("Feed 8", "3 of 8 tried").
-- **My badges** on My collection is a card with a heading, "N of 10 earned", and a wrapping grid of coins (auto-fill, 110px min).
+- **My badges** is its own tab on My lists (Watchlist · Pantry · My collection · My badges, the count is badges earned). It shows the 8-stamp card, then a card with a heading, "N of 10 earned", and a wrapping grid of coins (auto-fill, 110px min).
 - **New badge!** pop-up: a `<dialog>` card on butter with a 2px ink border and pink shadow, the jumping Chachi, the new coin(s) popping in (scale 0.6 → 1.1 → 1), and a green **Yay!** button. Reduced motion: no pop.
