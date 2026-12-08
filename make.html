@@ -36,6 +36,17 @@ select{width:100%;padding:0 14px;border:2px solid var(--line);background:var(--c
 .hud{position:absolute;top:12px;left:12px;display:flex;gap:8px;flex-wrap:wrap;pointer-events:none}
 .hud span{background:#1D2B22;color:#8EF0A8;border-radius:10px;padding:4px 10px;font-size:13px}
 .loading{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;color:var(--muted);background:#EEF4E6}
+.tummy{display:flex;gap:14px;align-items:center;background:var(--tint)}
+.tummy img{width:110px;height:110px;object-fit:contain;flex:none}
+.tummy .n{font-size:34px;line-height:1;margin:0;color:var(--deep)}
+.tummy .mood{margin:6px 0 8px;font-weight:700}
+.cups{display:flex;gap:5px;margin:0 0 10px;padding:0;list-style:none}.cups li{width:18px;height:14px;border:2px solid var(--pink);border-radius:0 0 9px 9px}.cups li.on{background:var(--pink)}
+.tummy .ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.tummy.happy{background:var(--butter)}.tummy.shaky{border-color:var(--pink);border-width:2.5px}
+.tummy.shaky img{animation:jitter .18s linear infinite}
+@keyframes jitter{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(-3px,1px) rotate(-3deg)}75%{transform:translate(3px,-1px) rotate(3deg)}}
+@media(prefers-reduced-motion:reduce){.tummy.shaky img{animation:none}}
+@media(max-width:420px){.tummy img{width:80px;height:80px}}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
 .bar button{border:2px solid transparent}.bar .go{background:var(--green);color:#fff}.bar .alt{background:var(--pink);color:#fff}.bar .ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
 .status{margin:0;padding:12px 14px;border-radius:14px;background:var(--card);border:1.5px solid var(--line);font-size:15px;min-height:50px}
@@ -112,6 +123,11 @@ ol.steps li.now{border-color:var(--pink);color:var(--pink);background:var(--card
 <p class="status mono" id="status" aria-live="polite"></p>
 <div class="bar"><ol class="steps" id="steps"></ol></div>
 <div class="s-card" id="done" hidden><h2>That's your matcha</h2><p class="recipe mono" id="recipe"></p></div>
+<section class="s-card tummy" id="tummy" aria-labelledby="th"><img id="tImg" src="img/chachi-sleep.webp" alt="" width="110" height="110"><div>
+<h2 id="th">Chachi's tummy</h2>
+<p class="n sweet" id="tN">0 fed</p><p class="mood" id="tMood" aria-live="polite"></p>
+<ul class="cups" id="tCups" aria-hidden="true"></ul>
+<button type="button" class="ghost" id="tReset">New day</button></div></section>
 </section>
 </main>
 </div>
@@ -669,7 +685,7 @@ async function feedChachi() {
   let n = 1; try { n = (parseInt(localStorage.getItem('chachiFed'), 10) || 0) + 1; localStorage.setItem('chachiFed', String(n)); } catch (e) { /* private mode: count just this one */ }
   window.chachi.say(b, 'Mmm! Best matcha ever. Thank you! 💚', 'jump', true);
   for (let i = 0; i < 3; i++) { const h = document.createElement('span'); h.className = 'heart'; h.textContent = '♥'; h.style.setProperty('--dx', (i - 1) * 26 + 'px'); h.style.animationDelay = i * 0.15 + 's'; b.appendChild(h); setTimeout(() => h.remove(), 2000); }
-  go('done');
+  go('done'); window.drawTummy?.(n);
   status(`Chachi drank your ${o.drink.toLowerCase()}! That's ${n} matcha${n > 1 ? 's' : ''} for Chachi so far.`);
 }
 function status(msg, warn) { const el = $('status'); el.textContent = msg; el.classList.toggle('warn', !!warn); }
@@ -724,6 +740,22 @@ async function loadPowders() {
 showBoxes(); go('order'); loop(); loadPowders();
 document.fonts && document.fonts.ready.then(() => { lastName = ''; });
 build().then(() => { go(S.step); window.DONE = 1; }).catch((e) => { console.error(e); $('loading').textContent = 'The 3D tools couldn\'t load. Reload the page to try again.'; window.ERR = String(e); });
+</script>
+<script>
+// Chachi's tummy (PRD 19): under 3 hungry, 3 to 5 happy, more than 5 shaky from the caffeine (a joke)
+function fedCount() { try { return parseInt(localStorage.getItem('chachiFed'), 10) || 0; } catch (e) { return 0; } }
+window.drawTummy = function drawTummy(n = fedCount()) {
+  const mood = n < 3 ? 'hungry' : n <= 5 ? 'happy' : 'shaky';
+  document.getElementById('tummy').className = 's-card tummy ' + mood;
+  document.getElementById('tImg').src = 'img/chachi-' + { hungry: 'sleep', happy: 'jump', shaky: 'cup' }[mood] + '.webp';
+  document.getElementById('tN').textContent = `${n} fed`;
+  document.getElementById('tMood').textContent = mood === 'hungry' ? `I'm hungry… ${3 - n} more matcha${3 - n > 1 ? 's' : ''} to fill me up? 🥺`
+    : mood === 'happy' ? (n === 5 ? 'Full and happy! Maybe that\'s enough for today 💚' : 'Full and happy! 💚')
+    : 'Too… much… caffeine!! I can see sounds 😵‍💫';
+  document.getElementById('tCups').replaceChildren(...Array.from({ length: 6 }, (_, i) => { const li = document.createElement('li'); if (i < n) li.className = 'on'; return li; }));
+}
+document.getElementById('tReset').addEventListener('click', () => { try { localStorage.setItem('chachiFed', '0'); } catch (e) { /* private mode */ } drawTummy(0); });
+drawTummy();
 </script>
 </body>
 </html>
