@@ -47,13 +47,14 @@
 {
 let picked = null, dragFrom = -1, dragTo = -1;
 let catalog = [], L = { watch: [], pantry: [], shelf: [], fav: [] }, tab = (location.hash || '#watchlist').slice(1);
+if (tab === 'shelf') tab = 'collection'; // old links to #shelf
 const byId = (id) => catalog.find((p) => p.id === id);
 const empty = (title, text) => `<div class="empty"><p class="sweet">${title}</p><p>${text}</p><a class="btn go" href="index.html#catalog">Browse the catalog</a></div>`;
 const head = (p) => `${tinHTML(p)}<div style="flex:1 1 200px"><span class="label">${esc(p.brand)}</span><h2 style="margin:0;font-size:22px">${esc(p.name)}</h2><span style="font-size:14px">${esc(formatPrice(p))} · ${esc(p.size)}</span></div>`;
 const fmtDate = (d) => d ? new Date(d + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }).toUpperCase() : '';
 
 function render() {
-  const T = [['watchlist', 'Watchlist', L.watch.length], ['pantry', 'Pantry', L.pantry.length], ['shelf', 'My shelf', L.shelf.length]];
+  const T = [['watchlist', 'Watchlist', L.watch.length], ['pantry', 'Pantry', L.pantry.length], ['collection', 'My collection', L.shelf.length]];
   document.getElementById('tabs').innerHTML = T.map(([k, n, c]) => `<button role="tab" aria-selected="${tab === k}" class="btn ${tab === k ? 'go' : 'line'}" data-tab="${k}">${n} · ${c}</button>`).join('');
   const v = document.getElementById('view');
   if (tab === 'watchlist') {
@@ -65,10 +66,10 @@ function render() {
     v.innerHTML = `<p>Powders you own, standing on your shelves. <b>Drag a tin</b> to move it, or tap it for its buttons. Matcha tastes best within a few weeks of opening.</p>` + (items.length ? `<div class="pantry" id="pantry"></div><div id="picked" aria-live="polite"></div>` : `<div class="pantry"><div class="plank"></div></div>` + empty('empty pantry', 'Tap <b>I own this</b> on a powder, or <b>Bought it</b> on your watchlist.'));
     if (items.length) drawShelves();
   }
-  if (tab === 'shelf') {
+  if (tab === 'collection') {
     const n = Math.min(8, L.shelf.length);
     const card = `<div class="card stampcard"><div style="flex:1 1 380px"><p style="margin:0;font-weight:800;font-size:26px;color:var(--deep)">Sip. Stamp. Repeat. <span style="color:var(--pink)">Try 8 and earn your badge!</span></p><p style="margin:4px 0 14px">${n} of 8 stamps</p><div class="bowls" aria-hidden="true">${Array.from({ length: 8 }, (_, i) => `<div class="sb${i < n ? ' full' : ''}"></div>`).join('')}</div></div><div class="badge sweet" style="color:#fff">${n >= 8 ? 'matcha<br>master' : (8 - n) + '<br>to go'}</div></div>`;
-    v.innerHTML = card + (L.shelf.length ? L.shelf.map((e) => { const p = byId(e.id); if (!p) return ''; return `<div class="row">${head(p)}<span class="stamp">TRIED ${esc(fmtDate(e.date))}</span><div class="stars" role="group" aria-label="Rating for ${esc(p.name)}">${[1, 2, 3, 4, 5].map((s) => `<button class="${s <= e.rating ? 'lit' : ''}" data-act="rate" data-id="${esc(p.id)}" data-s="${s}" aria-label="${s} star${s > 1 ? 's' : ''}">${s <= e.rating ? '★' : '☆'}</button>`).join('')}</div><div class="again" role="group" aria-label="Buy ${esc(p.name)} again?"><span class="label">Buy again? ${e.again === null ? '· not decided' : ''}</span><div style="display:flex;gap:6px"><button class="btn ${e.again === true ? 'go' : 'line'}" aria-pressed="${e.again === true}" data-act="again" data-id="${esc(p.id)}" data-v="${e.again === true ? '' : 'yes'}">${e.again === true ? '✓ Yes' : 'Yes'}</button><button class="btn ${e.again === false ? 'on' : 'line'}" aria-pressed="${e.again === false}" data-act="again" data-id="${esc(p.id)}" data-v="${e.again === false ? '' : 'no'}">${e.again === false ? '✗ No' : 'No'}</button></div></div><button class="btn ${L.fav.includes(p.id) ? 'on' : 'line'}" aria-pressed="${L.fav.includes(p.id)}" data-act="fav" data-id="${esc(p.id)}">${L.fav.includes(p.id) ? '♥ Favorite' : '♡ Favorite'}</button></div>`; }).join('') : empty('empty shelf', 'Tap <b>Finished it</b> in your pantry.'));
+    v.innerHTML = card + (L.shelf.length ? L.shelf.map((e) => { const p = byId(e.id); if (!p) return ''; return `<div class="row">${head(p)}<span class="stamp">TRIED ${esc(fmtDate(e.date))}</span><div class="stars" role="group" aria-label="Rating for ${esc(p.name)}">${[1, 2, 3, 4, 5].map((s) => `<button class="${s <= e.rating ? 'lit' : ''}" data-act="rate" data-id="${esc(p.id)}" data-s="${s}" aria-label="${s} star${s > 1 ? 's' : ''}">${s <= e.rating ? '★' : '☆'}</button>`).join('')}</div><div class="again" role="group" aria-label="Buy ${esc(p.name)} again?"><span class="label">Buy again? ${e.again === null ? '· not decided' : ''}</span><div style="display:flex;gap:6px"><button class="btn ${e.again === true ? 'go' : 'line'}" aria-pressed="${e.again === true}" data-act="again" data-id="${esc(p.id)}" data-v="${e.again === true ? '' : 'yes'}">${e.again === true ? '✓ Yes' : 'Yes'}</button><button class="btn ${e.again === false ? 'on' : 'line'}" aria-pressed="${e.again === false}" data-act="again" data-id="${esc(p.id)}" data-v="${e.again === false ? '' : 'no'}">${e.again === false ? '✗ No' : 'No'}</button></div></div><button class="btn ${L.fav.includes(p.id) ? 'on' : 'line'}" aria-pressed="${L.fav.includes(p.id)}" data-act="fav" data-id="${esc(p.id)}">${L.fav.includes(p.id) ? '♥ Favorite' : '♡ Favorite'}</button></div>`; }).join('') : empty('no collection yet', 'Tap <b>Finished it</b> in your pantry.'));
   }
 }
 // ---------- pantry shelves (drag with mouse or finger) ----------
@@ -81,7 +82,7 @@ function drawShelves() {
   box.innerHTML = rows.map((row, r) => `<div class="plank" style="--n:${n}">${row.map((id, c) => { const p = byId(id); if (!p) return ''; const i = r * n + c, moving = dragFrom >= 0 && L.pantry[dragFrom] === id;
     return `<button class="ptin${moving ? ' gap' : ''}${picked === id ? ' sel' : ''}" data-ptin="${esc(id)}" data-i="${i}" aria-label="${esc(p.brand)} ${esc(p.name)}, spot ${i + 1} of ${order.length}" aria-pressed="${picked === id}">${tinHTML(p)}</button>`; }).join('')}</div>`).join('');
   const p = picked && byId(picked), at = L.pantry.indexOf(picked);
-  document.getElementById('picked').innerHTML = p && at >= 0 ? `<div class="row">${head(p)}<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn line" data-move="-1" ${at === 0 ? 'disabled' : ''} aria-label="Move ${esc(p.name)} left">◀</button><button class="btn line" data-move="1" ${at === L.pantry.length - 1 ? 'disabled' : ''} aria-label="Move ${esc(p.name)} right">▶</button><button class="btn go" data-act="finish" data-id="${esc(p.id)}">Finished it → shelf</button><button class="btn line" data-act="unown" data-id="${esc(p.id)}">Remove</button></div></div>` : '';
+  document.getElementById('picked').innerHTML = p && at >= 0 ? `<div class="row">${head(p)}<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn line" data-move="-1" ${at === 0 ? 'disabled' : ''} aria-label="Move ${esc(p.name)} left">◀</button><button class="btn line" data-move="1" ${at === L.pantry.length - 1 ? 'disabled' : ''} aria-label="Move ${esc(p.name)} right">▶</button><button class="btn go" data-act="finish" data-id="${esc(p.id)}">Finished it → collection</button><button class="btn line" data-act="unown" data-id="${esc(p.id)}">Remove</button></div></div>` : '';
 }
 async function saveOrder(order) {
   const before = L.pantry; L.pantry = order; drawShelves();
@@ -134,7 +135,7 @@ document.addEventListener('click', async (e) => {
 (async () => {
   const user = await renderNav('lists.html');
   const v = document.getElementById('view');
-  if (!user) { document.getElementById('tabs').innerHTML = ''; v.innerHTML = `<div class="empty"><p class="sweet">sign in</p><p>Sign in to see your watchlist, pantry and shelf. They'll follow you to any device.</p><a class="btn go" href="signin.html?next=lists.html">Sign in or create an account</a></div>`; return; }
+  if (!user) { document.getElementById('tabs').innerHTML = ''; v.innerHTML = `<div class="empty"><p class="sweet">sign in</p><p>Sign in to see your watchlist, pantry and collection. They'll follow you to any device.</p><a class="btn go" href="signin.html?next=lists.html">Sign in or create an account</a></div>`; return; }
   v.innerHTML = '<p class="mono label">Loading your lists…</p>';
   try { catalog = await loadCatalog(); L = await getLists(); render(); }
   catch (e) { v.innerHTML = `<div class="err" role="alert"><b>${esc(e.message)}</b><button class="btn go" onclick="location.reload()">Try again</button></div>`; }

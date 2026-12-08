@@ -25,7 +25,7 @@ async function currentUser() {
 async function signOut() { try { await db.auth.signOut(); } catch (e) { console.error(e); } location.href = 'index.html'; }
 
 // ---------- saved lists ----------
-// Rows in "saved": { powder_id, list: 'watch' | 'pantry' | 'shelf' | 'fav', rating, again (true / false / null = not decided), tried_on }
+// Rows in "saved": { powder_id, list: 'watch' | 'pantry' | 'shelf' (shown as "My collection") | 'fav', rating, again (true / false / null = not decided), tried_on }
 async function getLists() {
   const empty = { watch: [], pantry: [], shelf: [], fav: [] };
   if (!db) return empty;
