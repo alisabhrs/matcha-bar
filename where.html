@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>matcha bar: where to buy in Japan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.where{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:22px;align-items:start}
+.mapcard{position:sticky;top:12px;padding:10px;overflow:hidden}
+.mapcard iframe{display:block;width:100%;height:420px;border:0;border-radius:14px;background:var(--tint)}
+@media(max-width:700px){.mapcard{position:static}.mapcard iframe{height:320px}}
+.shops{display:flex;flex-direction:column;gap:12px}
+.shop{border:2px dashed var(--pink);border-radius:16px;padding:14px 16px;background:var(--card);display:flex;flex-direction:column;gap:6px}
+.shop[aria-current="true"]{border-style:solid;box-shadow:0 0 0 3px var(--butter)}
+.shop h2{margin:0;font-size:20px}
+.shop .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:middle;border:1.5px solid var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Main"></nav>
+<div class="mobilelinks"><a href="index.html">Catalog</a><a href="make.html">Make</a><a href="chat.html">Ask cha-bot</a><a href="where.html">Where to buy</a><a href="lists.html">My lists</a></div>
+<h1 class="sweet" style="font-size:clamp(60px,8vw,100px);margin:0">shops</h1>
+<p style="font-size:18px;max-width:680px;margin:4px 0 18px">Where to buy each tea house's matcha in Kyoto and Uji. Pick a shop to see it on the map, or tap <b>Directions</b> to get there from where you are.</p>
+<div class="chips filters" id="brands" role="radiogroup" aria-label="Tea house" style="margin-bottom:18px"></div>
+<div id="state"></div>
+<section class="where" id="where" hidden>
+<div class="card mapcard"><iframe id="map" title="Map of the selected shop" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><p class="mono label" id="maplabel" style="margin:8px 4px 0"></p></div>
+<div class="shops" id="shops" aria-live="polite"></div>
+</section>
+<footer><span>MATCHA BAR · MADE FOR ZEA'S TRIP TO JAPAN</span><span>CHECK OPENING DAYS ON EACH TEA HOUSE'S SITE</span></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script>
+{
+let shops = [], powders = [], watch = [], brand = 'All', picked = null, signedIn = false;
+const mapSrc = (q) => 'https://maps.google.com/maps?q=' + encodeURIComponent(q + ', Japan') + '&z=16&output=embed';
+const dirUrl = (q) => 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(q + ', Japan');
+function showOnMap(s) { picked = s; document.getElementById('map').src = mapSrc(s.query); document.getElementById('maplabel').textContent = 'ON THE MAP: ' + s.name.toUpperCase(); }
+function render() {
+  const shown = shops.filter((s) => brand === 'All' || s.brand === brand);
+  if (!shown.includes(picked) && shown.length) showOnMap(shown[0]);
+  document.getElementById('shops').innerHTML = shown.map((s) => {
+    const i = shops.indexOf(s);
+    const mine = watch.filter((id) => (powders.find((p) => p.id === id) || {}).brand === s.brand).length;
+    const note = signedIn ? `<span style="font-size:14px;color:${mine ? 'var(--pink)' : 'var(--muted)'};font-weight:700">${mine ? '♥ ' + mine + ' on your watchlist' : 'Nothing on your watchlist from here yet'}</span>` : '';
+    return `<article class="shop"${s === picked ? ' aria-current="true"' : ''}><span class="label"><span class="dot" style="background:${BRAND_COLORS[s.brand] || '#A9C27A'}"></span>${esc(s.brand)}</span><h2>${esc(s.name)}</h2><span class="mono" style="font-size:13px;color:var(--muted)">${esc(s.area.toUpperCase())}</span>${note}<div class="btns"><button class="btn go" data-show="${i}">Show on map</button><a class="btn line" href="${esc(dirUrl(s.query))}" target="_blank" rel="noopener">Directions ↗</a></div></article>`;
+  }).join('');
+}
+document.getElementById('shops').addEventListener('click', (e) => { const b = e.target.closest('[data-show]'); if (!b) return; showOnMap(shops[+b.dataset.show]); render(); if (window.innerWidth <= 700) document.getElementById('map').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+document.getElementById('brands').addEventListener('change', (e) => { brand = e.target.value; render(); });
+
+async function load() {
+  const state = document.getElementById('state'), where = document.getElementById('where');
+  state.innerHTML = '<p class="mono label">Loading the shops…</p>'; where.hidden = true;
+  try {
+    const response = await fetch('matcha.json');
+    if (!response.ok) throw new Error('Shops request failed: ' + response.status);
+    const data = await response.json();
+    shops = data.shops || []; powders = data.powders || [];
+    if (!shops.length) throw new Error('No shops in the data');
+    const brands = ['All', ...new Set(shops.map((s) => s.brand))];
+    document.getElementById('brands').innerHTML = brands.map((v, i) => `<label class="chip"><input type="radio" name="brand" value="${esc(v)}"${i ? '' : ' checked'}><span>${esc(v)}</span></label>`).join('');
+    state.innerHTML = ''; where.hidden = false; render();
+  } catch (error) {
+    console.error(error);
+    state.innerHTML = `<div class="err" role="alert"><b>Couldn't load the shops.</b><span>Check your connection and try again.</span><button class="btn go" id="retry">Try again</button></div>`;
+    document.getElementById('retry').onclick = load;
+  }
+}
+(async () => {
+  const user = await renderNav('where.html');
+  await load();
+  if (user) { signedIn = true; try { watch = (await getLists()).watch; } catch (e) { console.error(e); } if (shops.length) render(); }
+})();
+}
+</script>
+</body>
+</html>
