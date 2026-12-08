@@ -13,7 +13,7 @@ Zea (beginner, trip to Japan coming up). Anyone else can use it without signing 
 ## Goals
 
 1. Zea can browse matcha powders from four Kyoto/Uji tea houses in one place and see where to buy each in Japan.
-2. Zea can tell the site how she likes to drink matcha and get 1–2 powder picks from my catalog, explained in my voice.
+2. Zea can tell the site how she likes to drink matcha and get 1–2 powder picks from my catalog, explained in Chachi's voice (the site's mascot).
 3. Zea can ask a matcha chatbot ("Ask cha-bot") her beginner questions.
 4. Zea can keep track of powders she wants (watchlist), owns (pantry) and has tried (my collection), saved to her account so they follow her to her phone in Japan.
 
@@ -28,12 +28,12 @@ Zea (beginner, trip to Japan coming up). Anyone else can use it without signing 
 |---|---|---|
 | 1 | Catalog with brand and use filters | Filtering by a brand shows only that brand; a filter with no matches shows "No powders match" and a Clear filters button |
 | 2 | Make your matcha: order, AI picks, then make it in 3D | On `make.html` I order a drink (milk, sweetener, toppings). **Not sure which powder? Get my picks** sends my order to `/api/recommend` and shows a combo name, an explanation and 1–2 powders that exist in `matcha.json`; the first pick goes into my order and the tin turns that brand's colour. Then the buttons make the drink in order: heat to 175°F, bloom the whisk, scoop 3 times and sift, 10 ml paste, 40 ml whisked to froth, then the glass fills in order. Dragging the whisk into the bowl before it's bloomed shows a warning |
-| 3 | Ask cha-bot chatbot | A question gets an answer in my voice; powders it names are all in `matcha.json`; off-topic questions get steered back to matcha |
+| 3 | Ask cha-bot chatbot | A question gets an answer in Chachi's voice; powders it names are all in `matcha.json`; off-topic questions get steered back to matcha |
 | 4 | Accounts + watchlist and pantry (Supabase) | Signed out, saving sends me to sign in; signed in, **Want to try** / **I own this** save to the `saved` table and show on my phone too |
 | 5 | My collection | **Finished it** moves a powder to My collection; 1–5 stars and "would buy again" are still there after a reload; the stamp card counts tried powders |
 | 6 | Favorites and "buy again: yes / no" on My collection (added 12/07) | **♡ Favorite** on a powder in My collection saves it as a favorite; **Buy again?** has **Yes** and **No**, and a powder with neither picked shows "not decided"; all three are still there after a reload |
-| 7 | Labels on catalog cards (added 12/07) | A powder on My collection shows a **✓ Tried** stamp, a favorite shows **♥ My favorite**, and my own picks show **★ Alisa's favorite**, so Zea doesn't buy something she already tried by mistake |
-| 8 | Two more tea houses (added 12/08) | The catalog has Kanbayashi Shunsho and Horii Shichimeien (incl. Uji Mukashi) with their own filter chips; Kanbayashi Shunsho Mikazuki-no-Shiro shows **★ Alisa's favorite** |
+| 7 | Labels on catalog cards (added 12/07) | A powder on My collection shows a **✓ Tried** stamp, a favorite shows **♥ My favorite**, and my own picks show **★ Chachi's favorite**, so Zea doesn't buy something she already tried by mistake |
+| 8 | Two more tea houses (added 12/08) | The catalog has Kanbayashi Shunsho and Horii Shichimeien (incl. Uji Mukashi) with their own filter chips; Kanbayashi Shunsho Mikazuki-no-Shiro shows **★ Chachi's favorite** |
 | 9 | Where to buy in Japan (added 12/08) | `where.html` lists each tea house's shops in Kyoto and Uji, shows the picked shop on a Google map, and has **Directions** that open Google Maps; signed in, each shop says how many powders from that brand are on my watchlist |
 | 10 | Pantry shelves (added 12/08) | The pantry is drawn as wooden shelves; dragging a tin (mouse or finger) puts it in a new spot, and the order is still there after a reload; tapping a tin shows its buttons |
 | 11 | Intro screen (added 12/08) | Opening the home page for the first time in a visit plays the matcha shop full-screen: the green doors open and the view zooms through the door into the page. **Skip intro**, a tap, or Escape skips it; it does not play again until the next visit, nor when a link goes straight to `#catalog`; with reduced motion on, or if the video can't play within 3 seconds, the page shows right away |
@@ -54,7 +54,7 @@ Zea (beginner, trip to Japan coming up). Anyone else can use it without signing 
 
 ## The AI feature
 
-- Instructions (in `api/recommend.js`): write as Alisa, warm and short; pick 1–2 powders **only** from the catalog ids given; never invent a powder, price or store; explain the pick in 2–3 sentences for a beginner.
+- Instructions (in `api/recommend.js`): write as Chachi, the site's matcha mascot, warm and short; pick 1–2 powders **only** from the catalog ids given; never invent a powder, price or store; explain the pick in 2–3 sentences for a beginner.
 - The function removes any id that isn't in the catalog before answering, so the page never shows a made-up powder.
 - AI test inputs are in PROPOSAL.md and get re-run whenever I change the instructions.
 
@@ -74,6 +74,8 @@ Empty, signed out, in use, invalid input, error, loading and long answer, as des
 - Yamamasa Koyamaen was priced from three different shops, and one card linked to the wrong tea. I found Koyamaen Matcha, a US shop that sells the Yamamasa tins, so all six Yamamasa powders (three new: Senjin no Mukashi, Shikibu no Mukashi, Matsukaze) now use its 30g tin price and product page. Yamamasa's own site has no product photos, so I added an exception to my photo rule and used that shop's photos too. The cards link to Yamamasa's own matcha page (yamamasa-koyamaen.co.jp/en/product/chano-yu.html), not the shop.
 
 - Kanbayashi Shunsho was priced from Sazen Tea in USD. I found its own shop, so its powders now show the shop's yen price for the 40g tin, link to that shop, and 11 more teas (Kyoku-mukashi, Hana-no-Shiro, Komatsu-no-Shiro, Mozu-mukashi, Ryū-no-Kage, Midorige-no-Mukashi, Shōhō, Sōmei-no-Mukashi, Tonouchi-mukashi, Yoshi-no-Mori, Zuihō) are in, with photos I saved myself. I left out teas I had photos of but no price for, and a tin from a different tea house.
+
+- The site used to speak as me ("Alisa's favorite", picks "written as Alisa"). I changed it so the whole site speaks as Chachi, the mascot: the labels say Chachi's favorite / Chachi's pick, cha-bot is Chachi's helper, and the AI picks are written as Chachi. My favorites keep the `alisa_fav` field in `matcha.json`; only the words on screen changed.
 
 ## Later list
 
