@@ -43,6 +43,7 @@ Text on every color passes 4.5:1 contrast.
 - **Buttons:** pill shape, at least 44px tall, green for the main action, outlined for the rest.
 
 - **Collection notes:** under each tile's stars and buy-again buttons, a **✎ Add a note** button (**✎ My note** when a note is saved). It opens a pop-up (a `<dialog>` over a dimmed page): a lined butter "note card" (DM Mono, like a note slipped into the poster) with the powder's name, a textarea, **Save note** and **Close**; "Saved ✓" or the error shows under it. Esc or a tap outside the card closes it, and focus goes back to the button.
+- **Tasting goal card:** in the empty space right of the **my lists** title (stacked under it below 720px), a butter card tilted slightly like a sticker, 2px ink border, pink offset shadow. "my goal" in Munch Sweet, a big **10/15** (tried in pink), a row of small matcha-bowl dots (filled pink up to the goal, at most 20 drawn, then a bar), and a fun line in DM Mono. **Change** opens an inline number box with **Save** and **Cancel**. With no goal yet: "How many tins do you want to try?" and **Set my goal**.
 
 ## Chachi, the mascot
 
