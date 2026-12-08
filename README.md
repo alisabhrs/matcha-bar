@@ -1,6 +1,6 @@
 # matcha bar
 
-A matcha site for beginners planning a trip to Japan. Browse powders from four Kyoto and Uji tea houses, get powder picks for how you drink matcha, ask the "Ask cha-bot" chatbot anything, and keep a watchlist, pantry and shelf saved to your account.
+A matcha site for beginners planning a trip to Japan. Browse powders from four Kyoto and Uji tea houses, get powder picks for how you drink matcha, ask the "Ask cha-bot" chatbot anything, and keep a watchlist, pantry and collection saved to your account.
 
 **Live link:** https://matcha-bar.vercel.app
 
@@ -13,7 +13,7 @@ A matcha site for beginners planning a trip to Japan. Browse powders from four K
 1. **Catalog** (home page): filter by tea house or by use. Tap **♡ Want to try** or **I own this** on any powder.
 2. **Ask cha-bot:** ask any matcha question, or tap a suggested one.
 3. **Make your matcha:** order your drink (iced or hot latte, iced matcha or usucha, with your milk, sweetener and toppings). Tap **Not sure which powder? Get my picks** and I name your drink, explain it, and pick one or two powders from the catalog. Then make it on a 3D counter: heat the kettle, bloom the whisk, scoop and sift onto the scale, whisk, then build the glass. Drag the whisk yourself, or use the buttons.
-4. **Sign in** to save, then **My lists:** your watchlist (with where to buy each powder in Japan), your pantry, and My shelf, where you rate what you've tried and collect stamps.
+4. **Sign in** to save, then **My lists:** your watchlist (with where to buy each powder in Japan), your pantry, and My collection, where you rate what you've tried and collect stamps.
 
 ## How it's built
 

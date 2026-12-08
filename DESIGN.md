@@ -40,7 +40,7 @@ Text on every color passes 4.5:1 contrast.
 
 ## States (how they look)
 
-- **Empty:** dashed-border card with a one-word Munch Sweet title ("nothing yet", "empty shelf") and a button to the catalog.
+- **Empty:** dashed-border card with a one-word Munch Sweet title ("nothing yet", "no collection yet") and a button to the catalog.
 - **Loading:** main button disabled, reads "Whisking…".
 - **Error:** pink-bordered box: "Your matcha spilled. Try again." with a Try again button; choices stay selected.
 - **Invalid:** bold pink line under the form, starting with ✗.
