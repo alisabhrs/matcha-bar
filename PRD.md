@@ -54,13 +54,14 @@ Zea (beginner, trip to Japan coming up). Anyone else can use it without signing 
 - Supabase table `saved`: `id`, `user_id` (default `auth.uid()`), `powder_id`, `list` (watch / pantry / shelf / fav), `rating`, `again` (true = yes, false = no, empty = not decided), `tried_on`, `position` (where a tin sits on the pantry shelves), `note` (my own note on a powder in My collection, up to 500 characters), `created_at`; unique per user, powder and list. Row Level Security: select, insert, update and delete only where `auth.uid() = user_id`.
 - Supabase table `goals`: `user_id` (primary key, default `auth.uid()`), `target` (how many tins I want to try, 1 to 200), `updated_at`. Row Level Security: select, insert and update only where `auth.uid() = user_id`; only signed-in users get access.
 - Supabase Auth: email and password.
-- `/api/chat`: my Vercel function for the chatbot, with my instructions and the catalog in its system prompt.
+- `/api/chat`: my Vercel function for the chatbot, with my instructions, the catalog and the shop list from `matcha.json` (each shop's area and which tea houses it sells) in its system prompt.
 - `/api/recommend`: my Vercel function. It gets `{ style, addins }`, sends them with the catalog and my instructions to a model on OpenRouter, and returns `{ combo, why, picks: [ids] }`. The key is only in Vercel's settings.
 
 ## The AI feature
 
 - Instructions (in `api/recommend.js`): write as Chachi, the site's matcha mascot, warm and short; pick 1–2 powders **only** from the catalog ids given; never invent a powder, price or store; explain the pick in 2–3 sentences for a beginner.
 - The function removes any id that isn't in the catalog before answering, so the page never shows a made-up powder.
+- Cha-bot (`api/chat.js`) knows the shops on **Where to buy**: each one's area and, where I know it, which tea house's matcha it sells (Dobashien in Akasaka sells Kanbayashi Shunsho; Atelier Matcha sometimes has Yamamasa Koyamaen). It only names shops from that list and never invents hours or stock. A shop's `carries` field in `matcha.json` also makes its card on Where to buy say which tea house it sells and count my watchlist powders from that tea house.
 - AI test inputs are in PROPOSAL.md and get re-run whenever I change the instructions.
 
 ## States

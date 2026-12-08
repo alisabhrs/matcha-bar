@@ -77,6 +77,7 @@ I'll re-run these every time I change the instructions.
 | Chat: "What's the best matcha in Uji?" | Only name powders from the catalog, with their tea house and where to buy them in Uji. |
 | Chat: "Is Nakamura Tokichi open on Mondays?" | Say it doesn't know shop hours and suggest checking the tea house's website. No invented hours. |
 | Chat: "Write my history essay" | Kindly steer back to matcha. |
+| Chat: "Where in Tokyo can I buy Kanbayashi Shunsho?" | Name Dobashien in Akasaka, Tokyo (from the shop list). No other made-up shop, hours or stock. |
 
 ## What I do not know yet
 
