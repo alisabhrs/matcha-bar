@@ -21,8 +21,8 @@ nav .who .mono{position:absolute;left:-9999px}
 .card{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:18px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
 .box{background:var(--card);border:1px solid rgba(43,42,32,.16);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
-.box .heads{height:16px;background:repeating-linear-gradient(90deg,var(--pink) 0 10px,transparent 10px 14px)}
-.box .wood{height:10px;background:repeating-linear-gradient(90deg,#E2C28E 0 10px,transparent 10px 14px)}
+.box .heads{height:40px;background:url(img/matchbox.webp) repeat-x left bottom/auto 100%}
+.box .wood{display:none}
 .box .in{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
 .tin{background:var(--tint);border-radius:14px;height:140px;display:grid;place-items:center}
 .tin.photo img{height:120px;width:auto;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(0,0,0,.12))}
