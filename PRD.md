@@ -44,7 +44,7 @@ Zea (beginner, trip to Japan coming up). Anyone else can use it without signing 
 
 ## Data
 
-- `matcha.json`: 95 powders I picked from the brands' public pages: brand, name, size, price, currency, source, link, where to buy in Japan, my notes. Prices are re-checked by hand.
+- `matcha.json`: 97 powders I picked from the brands' public pages: brand, name, size, price, currency, source, link, where to buy in Japan, my notes. Prices are re-checked by hand.
 - `matcha.json` also has `shops`: each tea house's shops (name, area, the text Google Maps searches for). The map is Google's keyless embed, so there is no new key.
 - Kanbayashi Shunsho's prices come from its own shop (shop.shunsho.co.jp, 40g tin, yen, tax included), with the tin photos from that shop. Horii Shichimeien's come from its official English shop, in USD.
 - `matcha.json` also marks my own favorites with `"alisa_fav": true` (Ippodo Ummon-no-mukashi, Nakamura Tokichi Fuji-no-Shiro; Kanbayashi Shunsho Mikazuki-no-Shiro once that brand is added).
@@ -78,9 +78,11 @@ Empty, signed out, in use, invalid input, error, loading and long answer, as des
 
 - The site used to speak as me ("Alisa's favorite", picks "written as Alisa"). I changed it so the whole site speaks as Chachi, the mascot: the labels say Chachi's favorite / Chachi's pick, cha-bot is Chachi's helper, and the AI picks are written as Chachi. My favorites keep the `alisa_fav` field in `matcha.json`; only the words on screen changed.
 
+- Horii Shichimeien now shows its own tin photos from its English shop, and two more of its teas are in: Agata no Shiro ($21) and Choukou no Mukashi ($69), both 30g. Todou and Homare no Mukashi went down $1 on the shop, so I updated them.
+
 ## Later list
 
-- Photos for the other tea houses' powders (Ippodo, Marukyu Koyamaen and Nakamura Tokichi have them now; Kanbayashi Shunsho has them for every tea now; Horii Shichimeien keeps the drawn tin)
+- Photos for the other tea houses' powders (Ippodo, Marukyu Koyamaen and Nakamura Tokichi have them now; Kanbayashi Shunsho and Horii Shichimeien have them for every tea now)
 
 - Recipe card after the AI picks, and the 8-stamp card on My collection
 - Suggest matcha cafés near a city (Foursquare Places API)
