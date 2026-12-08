@@ -25,6 +25,7 @@
 .stage::after{content:"";position:absolute;left:8%;right:8%;bottom:-6%;height:18%;background:var(--butter);border:2px solid var(--line);border-radius:50%;z-index:0}
 .stage #chachi,.stage .layer{position:absolute;inset:0;width:100%;height:100%;z-index:1}.stage .layer img{position:absolute;inset:0;width:100%;height:100%}
 .stage #chachi{transition:filter .35s}
+.stage #held{position:absolute;left:77.1%;top:29.4%;width:14%;height:auto;transform:rotate(-14deg);z-index:0;pointer-events:none} /* behind Chachi's raised paw, so she grips it */
 .stage .layer{pointer-events:none}
 .stage.hop .body{animation:dHop .45s ease}
 @keyframes dHop{40%{transform:translateY(-6%)}}
@@ -71,6 +72,7 @@
     <div class="stage" id="stage">
       <p class="say" id="say" aria-live="polite"></p>
       <div class="body" style="position:absolute;inset:0">
+        <img id="held" src="img/dress-whisk.webp" alt="" aria-hidden="true" hidden>
         <img id="chachi" src="img/outfit-none-none.webp" alt="Chachi, the matcha mascot, waving" width="800" height="800">
         <img class="layer" id="keep" src="img/outfit-none-none-keep.webp" alt="" aria-hidden="true" hidden>
         <div class="layer" id="lx" aria-hidden="true"></div>
@@ -138,8 +140,9 @@ renderNav('about.html');
 
   function draw() {
     const name = `img/outfit-${S.top && byId[S.top] ? S.top : 'none'}-${S.bottom && byId[S.bottom] ? S.bottom : 'none'}`;
-    $('chachi').src = name + '.webp'; $('keep').src = name + '-keep.webp';
-    $('lx').innerHTML = S.extras.filter((x) => byId[x] && byId[x].kind === 'extra').map((x) => piece(byId[x])).join('');
+    const whisk = S.extras.includes('whisk'), nm = whisk ? '-nm' : ''; // no wave marks over the whisk's tines
+    $('chachi').src = name + nm + '.webp'; $('keep').src = name + '-keep' + nm + '.webp'; $('held').hidden = !whisk;
+    $('lx').innerHTML = S.extras.filter((x) => x !== 'whisk' && byId[x] && byId[x].kind === 'extra').map((x) => piece(byId[x])).join('');
     const c = COLORS.find((c) => c.id === S.color) || COLORS[0];
     $('chachi').style.filter = c.f; $('keep').hidden = c.f === 'none';
     $('chachi').alt = `Chachi, the matcha mascot, in ${c.name}` + (S.top || S.bottom || S.extras.length ? ', wearing ' + [S.top, S.bottom, ...S.extras].filter((x) => byId[x]).map((x) => byId[x].name).join(', ') : ', waving');
