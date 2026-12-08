@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>matcha bar: make your matcha</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+form{display:flex;flex-direction:column;gap:22px;max-width:820px}
+fieldset{border:0;margin:0;padding:0}legend{font-size:22px;font-weight:800;margin-bottom:10px}
+.styles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}
+.styles .chip span{flex-direction:column;align-items:flex-start;justify-content:center;width:100%;min-height:76px;padding:10px 16px;border-radius:16px;gap:2px}
+.styles .chip small{font-weight:400;font-size:14px}
+.why{max-height:220px;overflow:auto;font:17px/1.6 'Nunito',sans-serif;background:#F5F2E6;border-radius:12px;padding:14px 16px;margin:12px 0 18px}
+.pick{display:flex;gap:14px;align-items:center;border:1.5px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;font-family:'Nunito',sans-serif}
+.pick .tin{height:96px;width:86px;flex:none}.pick .tin i{width:60px;height:76px}.pick .tin i span{font-size:9px;margin:10px 5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Main"></nav>
+<div class="mobilelinks"><a href="index.html">Catalog</a><a href="make.html">Make</a><a href="chat.html">Ask Alisa</a><a href="lists.html">My lists</a></div>
+
+<h1 class="sweet" style="font-size:clamp(60px,8vw,100px);margin:0 0 8px">make your matcha</h1>
+<p style="font-size:19px;max-width:640px;margin:0 0 28px">Tell me how you like to drink it. I'll name your drink and pick one or two powders from the catalog that suit it.</p>
+
+<form id="form" novalidate>
+<fieldset><legend>1. Pick a style</legend><div class="styles" id="styles"></div></fieldset>
+<fieldset><legend>2. Add anything? <span style="font-weight:400;font-size:16px;color:var(--muted)">(optional)</span></legend><div class="chips" id="addins"></div></fieldset>
+<p class="bad" id="bad" role="alert" hidden></p>
+<div><button class="btn go" id="go" type="submit" style="min-height:56px;font-size:18px;padding:0 30px">Get my picks</button></div>
+</form>
+
+<section id="out" style="margin-top:36px" aria-live="polite"></section>
+<footer><span>MATCHA BAR · MADE FOR ZEA'S TRIP TO JAPAN</span><span>PICKS COME ONLY FROM THE CATALOG</span></footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script>
+{
+const STYLES = [['Usucha', 'Thin and frothy. The everyday bowl.'], ['Koicha', 'Thick and rich. For your best powder.'], ['Latte', 'With milk. Smooth and easy.'], ['Iced', 'Over ice. Great with fruit.']];
+const ADDINS = ['Oat milk', 'Whole milk', 'Almond milk', 'Honey', 'Vanilla', 'Strawberry', 'Hojicha'];
+document.getElementById('styles').innerHTML = STYLES.map(([n, t]) => `<label class="chip"><input type="radio" name="style" value="${n}"><span>${n}<small>${t}</small></span></label>`).join('');
+document.getElementById('addins').innerHTML = ADDINS.map((n) => `<label class="chip"><input type="checkbox" name="addin" value="${n}"><span>${n}</span></label>`).join('');
+let catalog = [], user = null, lists = { watch: [] };
+loadCatalog().then((p) => (catalog = p)).catch(() => {});
+renderNav('make.html').then(async (u) => { user = u; if (u) try { lists = await getLists(); } catch (e) {} });
+const form = document.getElementById('form'), go = document.getElementById('go'), out = document.getElementById('out'), bad = document.getElementById('bad');
+form.addEventListener('change', () => { bad.hidden = true; });
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const style = form.querySelector('input[name=style]:checked')?.value;
+  const addins = [...form.querySelectorAll('input[name=addin]:checked')].map((i) => i.value);
+  if (!style) { bad.textContent = '✗ Pick a style first.'; bad.hidden = false; return; }
+  go.disabled = true; go.textContent = 'Whisking…'; out.innerHTML = '';
+  try {
+    const response = await fetch('/api/recommend', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ style, addins }) });
+    if (!response.ok) throw new Error('Request failed: ' + response.status);
+    const data = await response.json();
+    showResult(data, style, addins);
+  } catch (error) {
+    console.error(error);
+    out.innerHTML = `<div class="err" role="alert"><b>Your matcha spilled. Try again.</b><span>The picks didn't come through. Your choices are still selected.</span><button class="btn on" id="retry">Try again</button></div>`;
+    document.getElementById('retry').onclick = () => form.requestSubmit();
+  } finally { go.disabled = false; go.textContent = 'Get my picks'; }
+});
+
+function showResult(data, style, addins) {
+  const picks = (data.picks || []).map((id) => catalog.find((p) => p.id === id)).filter(Boolean);
+  out.innerHTML = `<div class="receipt"><p class="label" style="border-bottom:1.5px dashed var(--ink);padding-bottom:10px;margin:0">MATCHA BAR · YOU MADE · ${esc(style.toUpperCase())}${addins.length ? ' + ' + esc(addins.join(', ').toUpperCase()) : ''}</p>
+<h2 class="sweet" style="font-size:clamp(46px,6vw,72px);margin:12px 0 0">${esc(data.combo || 'your matcha')}</h2>
+<div class="why" id="why"></div>
+<p class="label" style="margin:0 0 10px">MY PICKS FROM THE CATALOG</p>
+<div id="picks">${picks.length ? picks.map((p) => `<div class="pick">${tinHTML(p)}<div style="flex:1;display:flex;flex-direction:column;gap:4px"><span class="label">${esc(p.brand)}</span><b style="font-size:20px">${esc(p.name)}</b><span style="font-size:14px">${esc(formatPrice(p))} · ${esc(p.size)} · buy at ${esc(p.buy_in_japan)}</span><button class="btn ${lists.watch.includes(p.id) ? 'on' : 'line'}" data-id="${esc(p.id)}" style="align-self:flex-start;min-height:44px;font-size:14px">${lists.watch.includes(p.id) ? '♥ On watchlist' : '♡ Add to watchlist'}</button></div></div>`).join('') : '<p>No catalog picks this time. Try a different style.</p>'}</div>
+<p class="label" style="border-top:1.5px dashed var(--ink);padding-top:10px;text-align:center">ARIGATO · THANK YOU</p></div><div class="zig" aria-hidden="true"></div>`;
+  document.getElementById('why').textContent = data.why || '';
+  document.getElementById('picks').addEventListener('click', async (e) => {
+    const b = e.target.closest('button[data-id]'); if (!b) return; if (!user) return goSignIn();
+    const id = b.dataset.id; b.disabled = true;
+    try { if (lists.watch.includes(id)) await removeFrom('watch', id); else await addTo('watch', id); lists = await getLists(); }
+    catch (err) { console.error(err); b.textContent = "Couldn't save. Try again"; b.disabled = false; return; }
+    const on = lists.watch.includes(id); b.disabled = false; b.className = 'btn ' + (on ? 'on' : 'line'); b.textContent = on ? '♥ On watchlist' : '♡ Add to watchlist';
+  });
+}
+}
+</script>
+</body>
+</html>
