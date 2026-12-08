@@ -80,7 +80,7 @@ I'll re-run these every time I change the instructions.
 
 ## What I do not know yet
 
-- Whether the model sticks to the catalog every time. The recommend function also removes any id that isn't in `matcha.json`. **Result:** I can't count on the instructions alone, so the code is the real guard: `api/recommend.js` keeps only ids that are in `matcha.json` and at most 2, and the Make page shows an error if none are left. Cha-bot's chat answers have no such filter, so I check them with the AI test inputs above whenever I change the instructions.
+- Whether the model sticks to the catalog every time. The recommend function also removes any id that isn't in `matcha.json`. **Result:** I can't count on the instructions alone, so the code is the real guard: `api/recommend.js` keeps only ids that are in `matcha.json` and at most 2, and if none are left the Make page says "No catalog picks this time. Try a different drink." Cha-bot's chat answers have no such filter, so I check them with the AI test inputs above whenever I change the instructions.
 - How Supabase sign-up behaves with email confirmation on. **Result:** with confirmation on, sign-up returns no session, so the sign-in page says "Check your email to confirm your account, then sign in." For the demo I turned confirmation off so a new account can sign in right away.
 - How long chat answers get on a phone. **Result:** a full recipe runs past the screen, so the chat log scrolls inside itself (at most 60% of the screen), the picks' explanation scrolls inside a 220px box, and the peeking chat card is at most 75% of the screen tall.
 - Prices change and many powders are sold out online, so I re-check them by hand before the demo.
