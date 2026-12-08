@@ -58,6 +58,8 @@ Max width 1180px. Grids use `repeat(auto-fit, minmax(min(100%, 260px), 1fr))` so
 
 - Same page tokens: mint background, card panels with the pink line, green `go` buttons, pink buttons for the hands-on steps (sift, whisk, pour the matcha), outlined ghost buttons.
 - The 3D counter sits in a rounded card (26px radius, 900:560). Fixed camera: no zoom or orbit, so it reads like a café counter on a phone too.
+- The electric kettle is one compact card right under the 3D counter (−, temperature, +, °F/°C), so heating the water never needs a scroll; the step buttons follow it.
+- **Dream it up with cha-bot** sits at the top of the left column, above Your order: a card with a short chat (cha-bot's bubbles on tint, mine on butter, the log scrolls inside the card at 260px), three idea chips, a text box and a green **Make it real** button (48px). When cha-bot fills the order, a pink "✓ Filled in your order" line shows under its reply and the order card flashes its pink border once.
 - Readouts (kettle temperature, scale grams) are dark chips with green DM Mono text, like a real display.
 - The step list under the scene: done steps green, the current step outlined in pink.
 - Tin colours by tea house: Ippodo #7E9A4A, Marukyu Koyamaen #D98AA6, Nakamura Tokichi #7F9BB8, Yamamasa Koyamaen #C9A15A. The label is cream with the powder name in Nunito.
