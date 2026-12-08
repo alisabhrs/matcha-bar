@@ -2,7 +2,7 @@
 
 A matcha site for beginners planning a trip to Japan. Browse powders from four Kyoto and Uji tea houses, get powder picks for how you drink matcha, ask the "Ask cha-bot" chatbot anything, and keep a watchlist, pantry and shelf saved to your account.
 
-**Live link:** [add your Vercel link]
+**Live link:** https://matcha-bar.vercel.app
 
 ## Who it is for
 
