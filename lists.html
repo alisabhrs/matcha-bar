@@ -49,6 +49,15 @@ let picked = null, dragFrom = -1, dragTo = -1;
 let catalog = [], L = { watch: [], pantry: [], shelf: [], fav: [] }, tab = (location.hash || '#watchlist').slice(1);
 if (tab === 'shelf') tab = 'collection'; // old links to #shelf
 const byId = (id) => catalog.find((p) => p.id === id);
+// Watchlist drawn as a receipt in a wire basket (DESIGN.md: Watchlist receipt)
+function receipt(items) {
+  const count = {}; items.forEach((p) => { count[p.brand] = (count[p.brand] || 0) + 1; });
+  const top = Object.keys(count).sort((a, b) => count[b] - count[a])[0];
+  const newest = items[items.length - 1];
+  const towns = [...new Set(items.map((p) => (/Uji/.test(p.buy_in_japan) ? 'Uji' : 'Kyoto')))].join(' · ');
+  const lines = items.map((p) => `<li><div class="rline"><span>${esc(p.name)}</span><i aria-hidden="true"></i><span>${esc(formatPrice(p))}</span></div><p class="rsub">${esc(p.brand)} · buy at ${esc(p.buy_in_japan)}</p><div class="racts"><button class="btn go" data-act="bought" data-id="${esc(p.id)}">Bought it →</button><button class="btn line" data-act="unwatch" data-id="${esc(p.id)}" aria-label="Remove ${esc(p.name)}" style="width:48px;padding:0">✕</button></div></li>`).join('');
+  return `<div class="basket"><div class="receipt"><p class="rtop">WATCHLIST SNEAK PEEK</p><hr><h2>What's on my list?</h2><hr><ol>${lines}</ol><hr><p class="rfoot">${items.length} powder${items.length > 1 ? 's' : ''} I'm eyeing for my trip</p><p class="rtown">${esc(towns)}, Japan</p><hr></div><div class="rtag" aria-hidden="true"><small>FEATURING</small><b>${esc(top)}</b><span>${esc(newest.name)}</span></div></div>`;
+}
 const empty = (title, text) => `<div class="empty"><p class="sweet">${title}</p><p>${text}</p><a class="btn go" href="index.html#catalog">Browse the catalog</a></div>`;
 const head = (p) => `${tinHTML(p)}<div style="flex:1 1 200px"><span class="label">${esc(p.brand)}</span><h2 style="margin:0;font-size:22px">${esc(p.name)}</h2><span style="font-size:14px">${esc(formatPrice(p))} · ${esc(p.size)}</span></div>`;
 const fmtDate = (d) => d ? new Date(d + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }).toUpperCase() : '';
@@ -59,7 +68,7 @@ function render() {
   const v = document.getElementById('view');
   if (tab === 'watchlist') {
     const items = L.watch.map(byId).filter(Boolean);
-    v.innerHTML = `<p>Powders to try or buy in Japan. Tap <b>Bought it</b> once one is yours.</p>` + (items.length ? items.map((p) => `<div class="row">${head(p)}<div class="stub"><span class="label" style="color:var(--pink)">Buy in Japan</span><br><b>${esc(p.buy_in_japan)}</b></div><div style="display:flex;gap:8px"><button class="btn go" data-act="bought" data-id="${esc(p.id)}">Bought it →</button><button class="btn line" data-act="unwatch" data-id="${esc(p.id)}" aria-label="Remove ${esc(p.name)}" style="width:48px;padding:0">✕</button></div></div>`).join('') : empty('nothing yet', 'Tap <b>Want to try</b> on any powder in the catalog.'));
+    v.innerHTML = `<p>Powders to try or buy in Japan. Tap <b>Bought it</b> once one is yours.</p>` + (items.length ? receipt(items) : empty('nothing yet', 'Tap <b>Want to try</b> on any powder in the catalog.'));
   }
   if (tab === 'pantry') {
     const items = L.pantry.map(byId).filter(Boolean);
