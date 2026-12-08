@@ -122,12 +122,6 @@ ol.steps li.now{border-color:var(--pink);color:var(--pink);background:var(--card
 <div class="hud mono"><span id="kTemp">Kettle 68°F</span><span id="scaleTxt">Scale off</span></div>
 <div class="loading" id="loading">Setting up the counter…</div>
 </div>
-<section class="s-card tummy" id="tummy" aria-labelledby="th"><img id="tImg" src="img/chachi-sleep.webp" alt="" width="110" height="110"><div>
-<h2 id="th">Chachi's tummy</h2>
-<p class="n sweet" id="tN">0 fed</p><p class="mood" id="tMood" aria-live="polite"></p>
-<ul class="cups" id="tCups" aria-hidden="true"></ul>
-<button type="button" class="ghost" id="tReset">New day</button></div>
-<div class="fbadges"><h3 class="mono">Feeding badges</h3><ul class="coins" id="tBadges"></ul></div></section>
 <section class="s-card kettle" aria-labelledby="kh">
 <h2 id="kh">Electric kettle</h2>
 <div class="kt"><button class="rd" id="tDown" aria-label="Lower temperature">−</button><span class="big mono" id="tSet">175°F</span><button class="rd" id="tUp" aria-label="Raise temperature">+</button>
@@ -137,6 +131,12 @@ ol.steps li.now{border-color:var(--pink);color:var(--pink);background:var(--card
 <div class="bar" id="bar"></div>
 <p class="status mono" id="status" aria-live="polite"></p>
 <div class="bar"><ol class="steps" id="steps"></ol></div>
+<section class="s-card tummy" id="tummy" aria-labelledby="th"><img id="tImg" src="img/chachi-sleep.webp" alt="" width="110" height="110"><div>
+<h2 id="th">Chachi's tummy</h2>
+<p class="n sweet" id="tN">0 fed</p><p class="mood" id="tMood" aria-live="polite"></p>
+<ul class="cups" id="tCups" aria-hidden="true"></ul>
+<button type="button" class="ghost" id="tReset">New day</button></div>
+<div class="fbadges"><h3 class="mono">Feeding badges</h3><ul class="coins" id="tBadges"></ul></div></section>
 <div class="s-card" id="done" hidden><h2>That's your matcha</h2><p class="recipe mono" id="recipe"></p></div>
 <section class="s-card tools" aria-labelledby="toolh"><h2 id="toolh">What you'll need</h2><p class="tag" style="margin:0 0 12px">Every tool on the counter above, so you know what to get for home.</p><ul class="tlist" id="tlist" aria-live="polite"></ul><div class="tnav"><button type="button" id="tPrev" aria-label="Previous tools">◀</button><span id="tPage"></span><button type="button" id="tNext" aria-label="More tools">▶</button></div></section>
 </section>
