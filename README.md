@@ -45,4 +45,4 @@ A matcha site for beginners planning a trip to Japan. Browse powders from four K
 
 ## Photo credits
 
-The product photos in `img/` (Kanza, Kuon, Ummon-no-mukashi, Seiun, Sayaka-no-mukashi, Kan-no-shiro, Ikuyo-no-mukashi, Wakaki-shiro) are Ippodo Tea's, from ippodo-tea.co.jp, used for a non-commercial class project. The Marukyu Koyamaen photos (Tenju, Kiwami Choan, Choan, Eiju, Unkaku, Kinrin, Wako, Yugen) are Marukyu Koyamaen's, from marukyu-koyamaen.co.jp, used the same way. Each card links to a page where the powder is sold.
+The product photos in `img/` (Kanza, Kuon, Ummon-no-mukashi, Seiun, Sayaka-no-mukashi, Kan-no-shiro, Ikuyo-no-mukashi, Wakaki-shiro) are Ippodo Tea's, from ippodo-tea.co.jp, used for a non-commercial class project. The Marukyu Koyamaen photos (Tenju, Kiwami Choan, Choan, Eiju, Unkaku, Kinrin, Wako, Yugen, Isuzu, Aoarashi) are Marukyu Koyamaen's, from marukyu-koyamaen.co.jp, used the same way. Each card links to a page where the powder is sold.
