@@ -1,0 +1,24 @@
+# AGENTS.md: rules for my coding agent on matcha-bar
+
+## Always
+
+- Read PROPOSAL.md, PRD.md and DESIGN.md before changing code. Build one piece at a time.
+- Plain HTML, CSS and JavaScript, plus the pinned Supabase client. No frameworks, no build step, no new libraries unless I ask.
+- Every `fetch` sits inside `try/catch` and checks `response.ok` before reading the body.
+- Use the colors, fonts and components in DESIGN.md. Munch Sweet only for one-word titles.
+- Design every state in PROPOSAL.md: empty, in use, invalid, error, loading, long answer.
+- Text that comes from `matcha.json`, storage or the model goes into the page with `textContent` (or escaped), never as raw HTML.
+- Buttons are real `<button>`s, at least 44px tall. Check the page at 360px wide.
+
+## Never
+
+- Never put an API key in the repo. The OpenRouter key lives only in Vercel's environment variables as `OPENROUTER_API_KEY`. Only the Supabase URL and anon key go in `config.js`.
+- Never let the AI show a powder that isn't in `matcha.json`. The function filters the ids before answering.
+- Never copy brand photos or product descriptions. Link to the brand's page and use my own notes.
+- Never add a feature that isn't in PRD.md. Put new ideas on the PRD Later list first.
+
+## Project rules learned the hard way
+
+- Saved lists live only in the Supabase `saved` table. Every table has Row Level Security; never turn it off and never use the service_role key in the browser.
+- Supabase calls go through the helpers in `app.js` and check `error`, inside try/catch.
+- Don't put flat shapes on top of 3D models to fake contents: they never line up. (From the design phase.)
