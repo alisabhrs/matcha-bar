@@ -70,7 +70,7 @@
 <script src="app.js"></script>
 <script>
 {
-const BRANDS = ['All', 'Ippodo', 'Marukyu Koyamaen', 'Nakamura Tokichi', 'Yamamasa Koyamaen'];
+const BRANDS = ['All', 'Ippodo', 'Marukyu Koyamaen', 'Nakamura Tokichi', 'Yamamasa Koyamaen', 'Kanbayashi Shunsho', 'Horii Shichimeien'];
 const USES = ['All', 'Usucha (thin)', 'Koicha (thick)', 'Not listed'];
 let powders = [], brand = 'All', use = 'All', lists = { watch: [], pantry: [], shelf: [], fav: [] }, user = null;
 const chips = (id, list, name) => { document.getElementById(id).innerHTML = list.map((v, i) => `<label class="chip"><input type="radio" name="${name}" value="${esc(v)}"${i ? '' : ' checked'}><span>${esc(v)}</span></label>`).join(''); };

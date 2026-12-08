@@ -75,7 +75,7 @@ function esc(text) {
 function formatPrice(p) {
   return p.currency === 'JPY' ? '¥' + Number(p.price).toLocaleString('en-US') : '$' + Number(p.price).toFixed(2);
 }
-const BRAND_COLORS = { 'Ippodo': '#A9C27A', 'Marukyu Koyamaen': '#F2C4D3', 'Nakamura Tokichi': '#B9C9D8', 'Yamamasa Koyamaen': '#E7C98A' };
+const BRAND_COLORS = { 'Ippodo': '#A9C27A', 'Marukyu Koyamaen': '#F2C4D3', 'Nakamura Tokichi': '#B9C9D8', 'Yamamasa Koyamaen': '#E7C98A', 'Kanbayashi Shunsho': '#D9B8E0', 'Horii Shichimeien': '#9FCFC0' };
 function tinHTML(p) {
   return `<div class="tin" aria-hidden="true"><i style="background:${BRAND_COLORS[p.brand] || '#A9C27A'}"><b></b><span>${esc(p.name)}</span></i></div>`;
 }
