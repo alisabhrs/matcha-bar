@@ -91,6 +91,7 @@ Max width 1180px. Grids use `repeat(auto-fit, minmax(min(100%, 260px), 1fr))` so
 - Readouts (kettle temperature, scale grams) are dark chips with green DM Mono text, like a real display.
 - The step list under the scene: done steps green, the current step outlined in pink.
 - **Chachi's tummy** sits right under the 3D counter, above the kettle: a card with Chachi (110px) on the left, today's count in Munch Sweet, the mood line and 6 small cups (pink when fed, outlined when not). Hungry uses the sleepy Chachi on a tint card, happy the jumping Chachi on butter, shaky the teacup Chachi with a quick side-to-side shake and a pink border. **New day** is an outlined ghost button. A row of feeding badges sits along the bottom of the card.
+- **What you'll need** sits at the bottom of the right column: a card with a 2-column grid (1 column under 560px) of tools. Each tool is a row with a 44px round tint tile holding an emoji, the name in bold with the Japanese name in DM Mono, one line on what it's for, and a small pill: **Must-have** green, **Nice to have** outlined. A tool the current drink doesn't use is faded with "Not needed for usucha".
 - Tin colours by tea house: Ippodo #7E9A4A, Marukyu Koyamaen #D98AA6, Nakamura Tokichi #7F9BB8, Yamamasa Koyamaen #C9A15A. The label is cream with the powder name in Nunito.
 
 ## Badges (make.html and lists.html)
