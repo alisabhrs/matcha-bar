@@ -42,3 +42,7 @@ A matcha site for beginners planning a trip to Japan. Browse powders from four K
 ## The required question
 
 [Pick one piece of AI output you did not accept as-is. What did it give you, what did you change, and how did you know? Point at the commit. One option: the Munch Sweet font. The agent first suggested fonts you said felt "very Claude" and then a pixel script you didn't like; you picked Bonbon, then had its dotted letters removed.]
+
+## Photo credits
+
+The product photos in `img/` (Ummon-no-mukashi, Sayaka-no-mukashi, Kan-no-shiro, Ikuyo-no-mukashi, Wakaki-shiro) are Ippodo Tea's, from ippodo-tea.co.jp, used for a non-commercial class project. Each card links to the product page.

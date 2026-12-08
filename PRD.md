@@ -65,11 +65,11 @@ Empty, signed out, in use, invalid input, error, loading and long answer, as des
 - One catalog file in the repo instead of an API, because none of the four brands has a public API and their pages can't be scraped.
 - My agent recommended a separate 3D tools page. I changed that: 3D and the full simulator go on the Later list until the core features are live and tested.
 - My agent suggested keeping the simulator for after the demo. I asked for it in 3D now. Then I merged it into Make your matcha, because ordering a drink and making it are the same idea: the AI picks now happen inside the order, and the old separate picks form is gone. It uses the 9 Higgsfield models (bowl, whisk, scoop, whisk holder, kettle, scale, sifter, glass, tin) and three.js. The first bloomed whisk was too wide to fit in the bowl and cup, so I had it made smaller.
-- I wanted the tins to use the tea houses' own catalog photos. Those belong to the brands, so instead one tin model is recoloured per brand and labelled with the powder's name, and each powder links to the real product page.
+- I wanted the tins to use the tea houses' own catalog photos. My agent said no at first, because the photos belong to the brands and my own AGENTS.md rule banned them, and suggested recoloured tins instead. I changed the rule: I saved the Ippodo photos myself, they are credited in the README, and every card still links to the brand's page. Powders without a photo keep the recoloured tin.
 
 ## Later list
 
-- Tin pictures for each brand made with Higgsfield in the brand's color, no logos (I decided not to copy the brands' own photos: AGENTS.md rule, and they aren't mine)
+- Photos for the other tea houses' powders (Ippodo has some now; the rest keep the drawn tin)
 
 - Recipe card after the AI picks, and the 8-stamp card on My shelf
 - Suggest matcha cafés near a city (Foursquare Places API)
