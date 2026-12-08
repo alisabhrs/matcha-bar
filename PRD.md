@@ -31,11 +31,11 @@ Zea (beginner, trip to Japan coming up). Anyone else can use it without signing 
 | 3 | Ask cha-bot chatbot | A question gets an answer in my voice; powders it names are all in `matcha.json`; off-topic questions get steered back to matcha |
 | 4 | Accounts + watchlist and pantry (Supabase) | Signed out, saving sends me to sign in; signed in, **Want to try** / **I own this** save to the `saved` table and show on my phone too |
 | 5 | My shelf | **Finished it** moves a powder to the shelf; 1–5 stars and "would buy again" are still there after a reload; the stamp card counts tried powders |
-| 7 | Favorites and "buy again: yes / no" on My shelf (added 12/07) | **♡ Favorite** on a shelf powder saves it as a favorite; **Buy again?** has **Yes** and **No**, and a powder with neither picked shows "not decided"; all three are still there after a reload |
-| 8 | Labels on catalog cards (added 12/07) | A powder on My shelf shows a **✓ Tried** stamp, a favorite shows **♥ My favorite**, and my own picks show **★ Alisa's favorite**, so Zea doesn't buy something she already tried by mistake |
-| 9 | Two more tea houses (added 12/08) | The catalog has Kanbayashi Shunsho and Horii Shichimeien (incl. Uji Mukashi) with their own filter chips; Kanbayashi Shunsho Mikazuki-no-Shiro shows **★ Alisa's favorite** |
-| 10 | Where to buy in Japan (added 12/08) | `where.html` lists each tea house's shops in Kyoto and Uji, shows the picked shop on a Google map, and has **Directions** that open Google Maps; signed in, each shop says how many powders from that brand are on my watchlist |
-| 11 | Pantry shelves (added 12/08) | The pantry is drawn as wooden shelves; dragging a tin (mouse or finger) puts it in a new spot, and the order is still there after a reload; tapping a tin shows its buttons |
+| 6 | Favorites and "buy again: yes / no" on My shelf (added 12/07) | **♡ Favorite** on a shelf powder saves it as a favorite; **Buy again?** has **Yes** and **No**, and a powder with neither picked shows "not decided"; all three are still there after a reload |
+| 7 | Labels on catalog cards (added 12/07) | A powder on My shelf shows a **✓ Tried** stamp, a favorite shows **♥ My favorite**, and my own picks show **★ Alisa's favorite**, so Zea doesn't buy something she already tried by mistake |
+| 8 | Two more tea houses (added 12/08) | The catalog has Kanbayashi Shunsho and Horii Shichimeien (incl. Uji Mukashi) with their own filter chips; Kanbayashi Shunsho Mikazuki-no-Shiro shows **★ Alisa's favorite** |
+| 9 | Where to buy in Japan (added 12/08) | `where.html` lists each tea house's shops in Kyoto and Uji, shows the picked shop on a Google map, and has **Directions** that open Google Maps; signed in, each shop says how many powders from that brand are on my watchlist |
+| 10 | Pantry shelves (added 12/08) | The pantry is drawn as wooden shelves; dragging a tin (mouse or finger) puts it in a new spot, and the order is still there after a reload; tapping a tin shows its buttons |
 
 ## Data
 
