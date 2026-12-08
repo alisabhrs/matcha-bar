@@ -33,6 +33,7 @@ Text on every color passes 4.5:1 contrast.
 - **Receipt:** white, DM Mono, dashed rules, torn zigzag bottom. Used for the AI result.
 - **Ticket stub:** dashed pink border. Used for "Buy in Japan".
 - **Rubber stamp:** 2px pink border, rotated −4°. Used for "Tried" dates.
+- **Card labels:** small pills above the buttons on a catalog card. **✓ Tried** uses the rubber stamp style; **♥ My favorite** is pink with white text; **★ Alisa's favorite** is butter yellow with ink text.
 - **Buttons:** pill shape, at least 44px tall, green for the main action, outlined for the rest.
 
 ## States (how they look)

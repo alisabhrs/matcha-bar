@@ -31,12 +31,15 @@ Zea (beginner, trip to Japan coming up). Anyone else can use it without signing 
 | 3 | Ask cha-bot chatbot | A question gets an answer in my voice; powders it names are all in `matcha.json`; off-topic questions get steered back to matcha |
 | 4 | Accounts + watchlist and pantry (Supabase) | Signed out, saving sends me to sign in; signed in, **Want to try** / **I own this** save to the `saved` table and show on my phone too |
 | 5 | My shelf | **Finished it** moves a powder to the shelf; 1–5 stars and "would buy again" are still there after a reload; the stamp card counts tried powders |
+| 6 | Favorites and "buy again: yes / no" on My shelf (added 12/07) | **♡ Favorite** on a shelf powder saves it as a favorite; **Buy again?** has **Yes** and **No**, and a powder with neither picked shows "not decided"; all three are still there after a reload |
+| 7 | Labels on catalog cards (added 12/07) | A powder on My shelf shows a **✓ Tried** stamp, a favorite shows **♥ My favorite**, and my own picks show **★ Alisa's favorite**, so Zea doesn't buy something she already tried by mistake |
 | 6 | Matcha bar simulator (3D) | On `simulator.html`, pressing the buttons in order makes a drink: heat to 175°F, bloom the whisk (the tines open), scoop 3 times and sift, 10 ml paste, 40 ml whisked to froth, then the glass fills in order; dragging the whisk into the bowl before it's bloomed shows a warning; picking a powder recolours the tin for its brand |
 
 ## Data
 
 - `matcha.json`: 20 powders I picked from the brands' public pages: brand, name, size, price, currency, source, link, where to buy in Japan, my notes. Prices are re-checked by hand.
-- Supabase table `saved`: `id`, `user_id` (default `auth.uid()`), `powder_id`, `list` (watch / pantry / shelf), `rating`, `again`, `tried_on`, `created_at`; unique per user, powder and list. Row Level Security: select, insert, update and delete only where `auth.uid() = user_id`.
+- `matcha.json` also marks my own favorites with `"alisa_fav": true` (Ippodo Ummon-no-mukashi, Nakamura Tokichi Fuji-no-Shiro; Kanbayashi Shunsho Mikazuki-no-Shiro once that brand is added).
+- Supabase table `saved`: `id`, `user_id` (default `auth.uid()`), `powder_id`, `list` (watch / pantry / shelf / fav), `rating`, `again` (true = yes, false = no, empty = not decided), `tried_on`, `created_at`; unique per user, powder and list. Row Level Security: select, insert, update and delete only where `auth.uid() = user_id`.
 - Supabase Auth: email and password.
 - `/api/chat`: my Vercel function for the chatbot, with my instructions and the catalog in its system prompt.
 - `/api/recommend`: my Vercel function. It gets `{ style, addins }`, sends them with the catalog and my instructions to a model on OpenRouter, and returns `{ combo, why, picks: [ids] }`. The key is only in Vercel's settings.
@@ -61,6 +64,11 @@ Empty, signed out, in use, invalid input, error, loading and long answer, as des
 - I wanted the tins to use the tea houses' own catalog photos. Those belong to the brands, so instead one tin model is recoloured per brand and labelled with the powder's name, and each powder links to the real product page.
 
 ## Later list
+
+- Add Kanbayashi Shunsho and Horii Shichimeien (incl. its Uji Mukashi) to the catalog, facts checked by hand on their pages
+- A where-to-buy map of each brand's shops in Japan, with an "Open in Google Maps" button per shop (no new API key)
+- Pantry drawn as shelves you can drag powders around on, with the order saved
+- Tin pictures for each brand made with Higgsfield in the brand's color, no logos (I decided not to copy the brands' own photos: AGENTS.md rule, and they aren't mine)
 
 - Recipe card after the AI picks, and the 8-stamp card on My shelf
 - Suggest matcha cafés near a city (Foursquare Places API)
