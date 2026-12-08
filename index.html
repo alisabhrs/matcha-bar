@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>matcha bar: catalog</title>
 <meta name="description" content="Browse matcha powders from Kyoto and Uji tea houses, get picks for how you drink it, and keep a watchlist for your trip to Japan.">
+<script>try{if(!sessionStorage.getItem('introSeen')&&!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
@@ -14,9 +15,14 @@
 @media (max-width:480px){.hero h1{font-size:24vw}}
 .def{margin:6px 0 0 6px;font-size:16px;letter-spacing:.12em;line-height:1.6;color:var(--deep)}
 .shop{position:relative;width:min(100%,520px);aspect-ratio:1;margin:0 auto;border-radius:32px;overflow:hidden;border:2px solid var(--ink);box-shadow:8px 8px 0 var(--pink)}
-.shop img,.shop video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.shop video{opacity:0;transition:opacity .3s}.shop video.on{opacity:1}
-@media(prefers-reduced-motion:reduce){.shop video{display:none}}
+.shop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* intro screen (DESIGN.md: Intro screen) */
+#intro{display:none}
+html.intro{overflow:hidden}
+html.intro #intro{display:grid;place-items:center;position:fixed;inset:0;z-index:100;background:#CAE2DF;transition:opacity .9s .45s}
+#intro video{width:min(100vw,100vh);height:min(100vw,100vh);object-fit:cover;transform-origin:50% 72%;transition:transform 1.3s cubic-bezier(.55,0,.45,1)}
+#intro.enter{opacity:0}#intro.enter video{transform:scale(4.5)}
+#intro .skip{position:absolute;right:16px;bottom:16px;background:var(--butter);color:var(--ink);border-color:var(--ink)}
 .hero p.lead{font-size:20px;max-width:520px;margin:18px 0}
 .steps .perf>div{background:var(--card);height:100%}
 .steps h3{margin:0;padding:12px 18px;color:#fff;font-size:20px}.steps p{margin:0;padding:16px 18px}
@@ -26,6 +32,7 @@
 </style>
 </head>
 <body>
+<div id="intro" role="dialog" aria-label="Welcome to matcha bar"><video id="introvid" muted playsinline preload="auto" poster="img/hero-shop.webp" aria-hidden="true"><source src="video/hero-shop.mp4" type="video/mp4"></video><button class="btn skip" type="button">Skip intro</button></div>
 <div class="wrap">
 <nav aria-label="Main"></nav>
 <div class="mobilelinks"><a href="index.html">Catalog</a><a href="make.html">Make</a><a href="chat.html">Ask cha-bot</a><a href="where.html">Where to buy</a><a href="lists.html">My lists</a></div>
@@ -38,7 +45,7 @@
 <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn go" href="make.html">Get my picks →</a><a class="btn line" href="chat.html">Ask cha-bot</a><a class="btn line" href="#catalog">Browse the catalog</a></div>
 <p class="mono" style="font-size:13px;letter-spacing:.1em;color:var(--muted)">FREE · BROWSE WITHOUT AN ACCOUNT · SIGN IN TO SAVE YOUR LISTS</p>
 </div>
-<div class="shop" aria-hidden="true"><img src="img/hero-shop.webp" alt="" width="720" height="720"><video id="shopvid" muted playsinline preload="auto" poster="img/hero-shop.webp" width="720" height="720"><source src="video/hero-shop.mp4" type="video/mp4"></video></div>
+<div class="shop" aria-hidden="true"><img src="img/hero-shop-open.webp" alt="" width="720" height="720"></div>
 </section>
 
 <section class="steps" style="margin-bottom:72px">
@@ -116,13 +123,29 @@ document.getElementById('grid').addEventListener('click', async (e) => {
 }
 </script>
 <script>
-// hero: play the door-opening video once, stop on the open door; the still stays if it can't play
+// intro: the shop's doors open, then we zoom through the door into the page (once per visit)
 (() => {
-  const v = document.getElementById('shopvid');
-  if (!v || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  v.addEventListener('playing', () => v.classList.add('on'), { once: true });
-  v.addEventListener('error', () => v.remove(), true);
-  try { const p = v.play(); if (p && p.catch) p.catch(() => {}); } catch (e) { /* still image stays */ }
+  const html = document.documentElement, box = document.getElementById('intro');
+  if (!box) return;
+  if (!html.classList.contains('intro')) { box.remove(); return; }
+  const v = document.getElementById('introvid'), skip = box.querySelector('.skip');
+  let done = false;
+  const finish = (fast) => {
+    if (done) return; done = true;
+    try { sessionStorage.setItem('introSeen', '1'); } catch (e) { /* private mode: it may play again */ }
+    const close = () => { html.classList.remove('intro'); box.remove(); };
+    if (fast) return close();
+    box.classList.add('enter'); setTimeout(close, 1400);
+  };
+  skip.addEventListener('click', (e) => { e.stopPropagation(); finish(true); });
+  box.addEventListener('click', () => finish(false));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') finish(true); });
+  v.addEventListener('ended', () => finish(false));
+  v.addEventListener('error', () => finish(true), true);
+  setTimeout(() => { if (v.currentTime === 0) finish(true); }, 3000); // never started
+  setTimeout(() => finish(false), 9000);                               // safety net
+  try { const p = v.play(); if (p && p.catch) p.catch(() => finish(true)); } catch (e) { finish(true); }
+  skip.focus({ preventScroll: true });
 })();
 </script>
 </body>
