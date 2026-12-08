@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>matcha bar: catalog</title>
+<meta name="description" content="Browse matcha powders from Kyoto and Uji tea houses, get picks for how you drink it, and keep a watchlist for your trip to Japan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:32px;align-items:center;margin-bottom:72px}
+.hero h1{margin:0;font-size:clamp(100px,14vw,190px)}
+.def{margin:6px 0 0 6px;font-size:16px;letter-spacing:.12em;line-height:1.6;color:var(--deep)}
+.hero p.lead{font-size:20px;max-width:520px;margin:18px 0}
+.bowl{position:relative;height:340px}
+.bowl .disc{position:absolute;inset:0;margin:auto;width:320px;height:320px;border-radius:50%;background:var(--tint)}
+.bowl .b{position:absolute;left:50%;bottom:60px;transform:translateX(-50%);width:260px;height:130px;border-radius:0 0 130px 130px;background:linear-gradient(#F4C9D7,#B9D6A8)}
+.bowl .rim{position:absolute;left:50%;bottom:172px;transform:translateX(-50%);width:262px;height:36px;border-radius:50%;background:#7E9A3A;border:6px solid #F4C9D7}
+.bowl .post{position:absolute;right:4%;bottom:10px;width:104px;height:104px;border-radius:50%;border:2.5px solid var(--pink);outline:2px dashed var(--pink);outline-offset:5px;display:grid;place-items:center;text-align:center;font:500 12px/1.5 'DM Mono',monospace;color:var(--pink);transform:rotate(12deg)}
+.steps .perf>div{background:var(--card);height:100%}
+.steps h3{margin:0;padding:12px 18px;color:#fff;font-size:20px}.steps p{margin:0;padding:16px 18px}
+.filters{display:flex;flex-direction:column;gap:10px;margin:16px 0 22px}
+.filters .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.box .btns{display:flex;gap:8px;margin-top:auto}.box .btns .btn{flex:1;min-height:44px;padding:0 8px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Main"></nav>
+<div class="mobilelinks"><a href="index.html">Catalog</a><a href="make.html">Make</a><a href="chat.html">Ask Alisa</a><a href="lists.html">My lists</a></div>
+
+<section class="hero">
+<div>
+<h1 class="sweet">matcha</h1>
+<p class="def mono">/noun/<br>the bright green tea you're about to get very into.</p>
+<p class="lead">Browse powders from Kyoto and Uji's tea houses, tell me how you drink it and get my picks, and keep a list of what to buy on your trip to Japan.</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn go" href="make.html">Get my picks →</a><a class="btn line" href="chat.html">Ask Alisa</a><a class="btn line" href="#catalog">Browse the catalog</a></div>
+<p class="mono" style="font-size:13px;letter-spacing:.1em;color:var(--muted)">FREE · BROWSE WITHOUT AN ACCOUNT · SIGN IN TO SAVE YOUR LISTS</p>
+</div>
+<div class="bowl" aria-hidden="true"><div class="disc"></div><div class="b"></div><div class="rim"></div><div class="post">KYOTO<br>&amp; UJI<br>JAPAN</div></div>
+</section>
+
+<section class="steps" style="margin-bottom:72px">
+<h2 class="sweet" style="font-size:60px;margin:0 0 20px">how it works</h2>
+<div class="grid">
+<div class="perf"><div><h3 style="background:var(--green)">1 · Browse</h3><p>Filter by tea house or by how you'll drink it. Every powder shows where to buy it in Japan.</p></div></div>
+<div class="perf"><div><h3 style="background:var(--pink)">2 · Get my picks</h3><p>Pick a style and add-ins. I'll name your drink and choose one or two powders that suit it.</p></div></div>
+<div class="perf"><div><h3 style="background:#C08A2E">3 · Save for your trip</h3><p>Watchlist, pantry, then your shelf of everything you've tried, with ratings.</p></div></div>
+</div>
+</section>
+
+<section id="catalog">
+<div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px"><h2 class="sweet" style="font-size:60px;margin:0">catalog</h2><span class="mono label" id="count"></span></div>
+<div class="filters">
+<div class="row" role="group" aria-label="Filter by tea house"><span class="label" style="width:70px">Tea house</span><div class="chips" id="brands"></div></div>
+<div class="row" role="group" aria-label="Filter by use"><span class="label" style="width:70px">Use</span><div class="chips" id="uses"></div></div>
+</div>
+<div id="state"></div>
+<div class="grid" id="grid"></div>
+<p class="mono label" style="margin-top:18px" id="checked"></p>
+</section>
+
+<footer><span>MATCHA BAR · MADE FOR ZEA'S TRIP TO JAPAN</span><span>FACTS FROM EACH TEA HOUSE'S PUBLIC PAGES</span></footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script>
+{
+const BRANDS = ['All', 'Ippodo', 'Marukyu Koyamaen', 'Nakamura Tokichi', 'Yamamasa Koyamaen'];
+const USES = ['All', 'Usucha (thin)', 'Koicha (thick)', 'Not listed'];
+let powders = [], brand = 'All', use = 'All', lists = { watch: [], pantry: [], shelf: [] }, user = null;
+const chips = (id, list, name) => { document.getElementById(id).innerHTML = list.map((v, i) => `<label class="chip"><input type="radio" name="${name}" value="${esc(v)}"${i ? '' : ' checked'}><span>${esc(v)}</span></label>`).join(''); };
+chips('brands', BRANDS, 'brand'); chips('uses', USES, 'use');
+document.querySelector('.filters').addEventListener('change', (e) => { if (e.target.name === 'brand') brand = e.target.value; if (e.target.name === 'use') use = e.target.value; render(); });
+const useOf = (p) => !p.uses.length ? 'Not listed' : p.uses.includes('koicha') && !p.uses.includes('usucha') ? 'Koicha (thick)' : 'Usucha (thin)';
+const matchesUse = (p) => use === 'All' || (use === 'Usucha (thin)' ? p.uses.includes('usucha') : use === 'Koicha (thick)' ? p.uses.includes('koicha') : !p.uses.length);
+
+function render() {
+  const shown = powders.filter((p) => (brand === 'All' || p.brand === brand) && matchesUse(p));
+  document.getElementById('count').textContent = `${shown.length} of ${powders.length} powders`;
+  document.getElementById('state').innerHTML = shown.length ? '' : `<div class="empty"><p class="sweet">no match</p><p>No powders match these filters.</p><button class="btn go" id="clear">Clear filters</button></div>`;
+  const clear = document.getElementById('clear'); if (clear) clear.onclick = () => { brand = use = 'All'; document.querySelectorAll('.filters input').forEach((i) => (i.checked = i.value === 'All')); render(); };
+  document.getElementById('grid').innerHTML = shown.map((p) => {
+    const w = lists.watch.includes(p.id), o = lists.pantry.includes(p.id);
+    return `<article class="box"><div class="heads" aria-hidden="true"></div><div class="wood" aria-hidden="true"></div><div class="in">
+${tinHTML(p)}
+<span class="label">${esc(p.brand)}</span><h3 style="margin:-4px 0 0;font-size:22px">${esc(p.name)}</h3>
+<div><span class="pill">${esc(useOf(p))}</span> <span class="pill" style="background:#F4E9EF;color:var(--ink)">${esc(formatPrice(p))} · ${esc(p.size)}</span></div>
+<p class="mono" style="margin:0;font-size:12px;color:var(--muted)">BUY IN JAPAN: ${esc(p.buy_in_japan)}</p>
+<a href="${esc(p.link)}" target="_blank" rel="noopener" style="font-size:14px">See it on the tea house's page ↗</a>
+<div class="btns"><button class="btn ${w ? 'on' : 'line'}" data-want="${esc(p.id)}">${w ? '♥ On watchlist' : '♡ Want to try'}</button><button class="btn ${o ? 'go' : 'line'}" data-own="${esc(p.id)}">${o ? '✓ In pantry' : 'I own this'}</button></div>
+</div></article>`;
+  }).join('');
+}
+document.getElementById('grid').addEventListener('click', async (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (!user) return goSignIn();
+  const list = b.dataset.want ? 'watch' : 'pantry', id = b.dataset.want || b.dataset.own;
+  b.disabled = true;
+  try { if (lists[list].includes(id)) await removeFrom(list, id); else await addTo(list, id); lists = await getLists(); render(); }
+  catch (err) { console.error(err); b.disabled = false; document.getElementById('state').innerHTML = `<div class="err" role="alert"><b>Couldn't save that. Try again.</b></div>`; }
+});
+
+(async () => {
+  user = await renderNav('index.html');
+  document.getElementById('state').innerHTML = '<p class="mono label">Loading the catalog…</p>';
+  try { powders = await loadCatalog(); if (user) lists = await getLists(); document.getElementById('checked').textContent = 'Prices checked by hand on Dec 3, 2026. They change often, so check the tea house page.'; render(); }
+  catch (e) { document.getElementById('state').innerHTML = `<div class="err" role="alert"><b>${esc(e.message)}</b><button class="btn go" onclick="location.reload()">Try again</button></div>`; }
+})();
+}
+</script>
+</body>
+</html>
