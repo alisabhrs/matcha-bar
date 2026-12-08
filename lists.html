@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>matcha bar: my lists</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}
+.row{display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:16px;margin-bottom:14px}
+.row .tin{width:90px;height:100px;flex:none}.row .tin i{width:62px;height:80px}.row .tin i span{font-size:9px;margin:10px 5px}
+.stub{flex:1 1 220px;border:2px dashed var(--pink);border-radius:12px;padding:10px 14px}
+.stars button{width:44px;height:44px;border:0;background:none;font-size:26px;cursor:pointer;color:#A39C86}.stars button.lit{color:#C08A2E}
+.stampcard{display:flex;flex-wrap:wrap;gap:20px;align-items:center;margin-bottom:22px}
+.bowls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;flex:1 1 380px}
+.sb{height:58px;position:relative}.sb::before{content:'';position:absolute;left:12%;right:12%;bottom:0;height:34px;border:4px solid var(--green);border-top:0;border-radius:0 0 40px 40px}
+.sb::after{content:'';position:absolute;left:8%;right:8%;bottom:28px;height:12px;border:4px solid var(--green);border-radius:50%}
+.sb.full::before{background:repeating-linear-gradient(90deg,#E48AAB 0 3px,transparent 3px 6px)}
+.badge{width:120px;height:120px;border-radius:50%;background:#E48AAB;display:grid;place-items:center;text-align:center;color:#fff;font-size:28px;transform:rotate(-8deg)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Main"></nav>
+<div class="mobilelinks"><a href="index.html">Catalog</a><a href="make.html">Make</a><a href="chat.html">Ask Alisa</a><a href="lists.html">My lists</a></div>
+<h1 class="sweet" style="font-size:clamp(60px,8vw,100px);margin:0">my lists</h1>
+<p class="mono label">Saved to your account</p>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div id="view"></div>
+<footer><span>MATCHA BAR · MADE FOR ZEA'S TRIP TO JAPAN</span><span>YOUR LISTS ARE PRIVATE TO YOUR ACCOUNT</span></footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script>
+{
+let catalog = [], L = { watch: [], pantry: [], shelf: [] }, tab = (location.hash || '#watchlist').slice(1);
+const byId = (id) => catalog.find((p) => p.id === id);
+const empty = (title, text) => `<div class="empty"><p class="sweet">${title}</p><p>${text}</p><a class="btn go" href="index.html#catalog">Browse the catalog</a></div>`;
+const head = (p) => `${tinHTML(p)}<div style="flex:1 1 200px"><span class="label">${esc(p.brand)}</span><h2 style="margin:0;font-size:22px">${esc(p.name)}</h2><span style="font-size:14px">${esc(formatPrice(p))} · ${esc(p.size)}</span></div>`;
+const fmtDate = (d) => d ? new Date(d + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }).toUpperCase() : '';
+
+function render() {
+  const T = [['watchlist', 'Watchlist', L.watch.length], ['pantry', 'Pantry', L.pantry.length], ['shelf', 'My shelf', L.shelf.length]];
+  document.getElementById('tabs').innerHTML = T.map(([k, n, c]) => `<button role="tab" aria-selected="${tab === k}" class="btn ${tab === k ? 'go' : 'line'}" data-tab="${k}">${n} · ${c}</button>`).join('');
+  const v = document.getElementById('view');
+  if (tab === 'watchlist') {
+    const items = L.watch.map(byId).filter(Boolean);
+    v.innerHTML = `<p>Powders to try or buy in Japan. Tap <b>Bought it</b> once one is yours.</p>` + (items.length ? items.map((p) => `<div class="row">${head(p)}<div class="stub"><span class="label" style="color:var(--pink)">Buy in Japan</span><br><b>${esc(p.buy_in_japan)}</b></div><div style="display:flex;gap:8px"><button class="btn go" data-act="bought" data-id="${esc(p.id)}">Bought it →</button><button class="btn line" data-act="unwatch" data-id="${esc(p.id)}" aria-label="Remove ${esc(p.name)}" style="width:48px;padding:0">✕</button></div></div>`).join('') : empty('nothing yet', 'Tap <b>Want to try</b> on any powder in the catalog.'));
+  }
+  if (tab === 'pantry') {
+    const items = L.pantry.map(byId).filter(Boolean);
+    v.innerHTML = `<p>Powders you own. Matcha tastes best within a few weeks of opening.</p>` + (items.length ? items.map((p) => `<div class="row">${head(p)}<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn go" data-act="finish" data-id="${esc(p.id)}">Finished it → shelf</button><button class="btn line" data-act="unown" data-id="${esc(p.id)}">Remove</button></div></div>`).join('') : empty('empty pantry', 'Tap <b>I own this</b> on a powder, or <b>Bought it</b> on your watchlist.'));
+  }
+  if (tab === 'shelf') {
+    const n = Math.min(8, L.shelf.length);
+    const card = `<div class="card stampcard"><div style="flex:1 1 380px"><p style="margin:0;font-weight:800;font-size:26px;color:var(--deep)">Sip. Stamp. Repeat. <span style="color:var(--pink)">Try 8 and earn your badge!</span></p><p style="margin:4px 0 14px">${n} of 8 stamps</p><div class="bowls" aria-hidden="true">${Array.from({ length: 8 }, (_, i) => `<div class="sb${i < n ? ' full' : ''}"></div>`).join('')}</div></div><div class="badge sweet" style="color:#fff">${n >= 8 ? 'matcha<br>master' : (8 - n) + '<br>to go'}</div></div>`;
+    v.innerHTML = card + (L.shelf.length ? L.shelf.map((e) => { const p = byId(e.id); if (!p) return ''; return `<div class="row">${head(p)}<span class="stamp">TRIED ${esc(fmtDate(e.date))}</span><div class="stars" role="group" aria-label="Rating for ${esc(p.name)}">${[1, 2, 3, 4, 5].map((s) => `<button class="${s <= e.rating ? 'lit' : ''}" data-act="rate" data-id="${esc(p.id)}" data-s="${s}" aria-label="${s} star${s > 1 ? 's' : ''}">${s <= e.rating ? '★' : '☆'}</button>`).join('')}</div><button class="btn ${e.again ? 'go' : 'line'}" data-act="again" data-id="${esc(p.id)}" data-v="${e.again ? 0 : 1}">${e.again ? '✓ Would buy again' : 'Would buy again?'}</button></div>`; }).join('') : empty('empty shelf', 'Tap <b>Finished it</b> in your pantry.'));
+  }
+}
+document.addEventListener('click', async (e) => {
+  const t = e.target.closest('[data-tab]'); if (t) { tab = t.dataset.tab; history.replaceState(null, '', '#' + tab); render(); return; }
+  const b = e.target.closest('[data-act]'); if (!b) return; const id = b.dataset.id, act = b.dataset.act; b.disabled = true;
+  try {
+    if (act === 'bought') { await addTo('pantry', id); await removeFrom('watch', id); }
+    if (act === 'unwatch') await removeFrom('watch', id);
+    if (act === 'unown') await removeFrom('pantry', id);
+    if (act === 'finish') { await addTo('shelf', id, { tried_on: new Date().toLocaleDateString('en-CA') }); await removeFrom('pantry', id); }
+    if (act === 'rate') await updateShelf(id, { rating: +b.dataset.s });
+    if (act === 'again') await updateShelf(id, { again: b.dataset.v === '1' });
+    L = await getLists(); render();
+  } catch (err) { console.error(err); b.disabled = false; document.getElementById('view').insertAdjacentHTML('afterbegin', `<div class="err" role="alert"><b>Couldn't save that. Try again.</b></div>`); }
+});
+(async () => {
+  const user = await renderNav('lists.html');
+  const v = document.getElementById('view');
+  if (!user) { document.getElementById('tabs').innerHTML = ''; v.innerHTML = `<div class="empty"><p class="sweet">sign in</p><p>Sign in to see your watchlist, pantry and shelf. They'll follow you to any device.</p><a class="btn go" href="signin.html?next=lists.html">Sign in or create an account</a></div>`; return; }
+  v.innerHTML = '<p class="mono label">Loading your lists…</p>';
+  try { catalog = await loadCatalog(); L = await getLists(); render(); }
+  catch (e) { v.innerHTML = `<div class="err" role="alert"><b>${esc(e.message)}</b><button class="btn go" onclick="location.reload()">Try again</button></div>`; }
+})();
+}
+</script>
+</body>
+</html>

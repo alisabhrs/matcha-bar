@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>matcha bar: sign in</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+form{max-width:460px;display:flex;flex-direction:column;gap:6px}
+label{font-weight:700;margin-top:10px}
+input{min-height:48px;border:2px solid var(--ink);border-radius:12px;padding:0 14px;font:16px 'Nunito',sans-serif;background:var(--card)}
+input:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Main"></nav>
+<h1 class="sweet" style="font-size:clamp(60px,8vw,100px);margin:0">sign in</h1>
+<p style="font-size:18px;max-width:520px">Save your watchlist, pantry and shelf to your account, so they follow you from your laptop to your phone in Japan.</p>
+<form id="form" class="card" novalidate>
+<label for="email">Email</label><input id="email" type="email" autocomplete="email" required>
+<label for="pw">Password <span style="font-weight:400;color:var(--muted)">(at least 6 characters)</span></label><input id="pw" type="password" autocomplete="current-password" required minlength="6">
+<p class="bad" id="bad" role="alert" hidden></p>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="btn go" id="in" type="submit">Sign in</button><button class="btn line" id="up" type="button">Create account</button></div>
+</form>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script>
+{
+const next = new URLSearchParams(location.search).get('next') || 'lists.html';
+const safeNext = /^[a-z]+\.html(#[a-z]+)?$/.test(next) ? next : 'lists.html';
+const form = document.getElementById('form'), bad = document.getElementById('bad');
+const show = (m) => { bad.textContent = '✗ ' + m; bad.hidden = false; };
+form.addEventListener('input', () => (bad.hidden = true));
+renderNav('signin.html').then((u) => { if (u) location.href = safeNext; });
+async function go(kind) {
+  const email = document.getElementById('email').value.trim(), password = document.getElementById('pw').value;
+  if (!/^\S+@\S+\.\S+$/.test(email)) return show('Enter a valid email.');
+  if (password.length < 6) return show('Password needs at least 6 characters.');
+  if (!db) return show("Sign-in isn't set up yet.");
+  const buttons = form.querySelectorAll('button'); buttons.forEach((b) => (b.disabled = true));
+  try {
+    const { data, error } = kind === 'up' ? await db.auth.signUp({ email, password }) : await db.auth.signInWithPassword({ email, password });
+    if (error) throw error;
+    if (kind === 'up' && !data.session) return show('Check your email to confirm your account, then sign in.');
+    location.href = safeNext;
+  } catch (error) {
+    console.error(error);
+    show(/invalid login/i.test(error.message) ? 'That email and password don\'t match.' : /already registered/i.test(error.message) ? 'That email already has an account. Sign in instead.' : "Couldn't reach the server. Try again.");
+  } finally { buttons.forEach((b) => (b.disabled = false)); }
+}
+form.addEventListener('submit', (e) => { e.preventDefault(); go('in'); });
+document.getElementById('up').addEventListener('click', () => go('up'));
+}
+</script>
+</body>
+</html>
