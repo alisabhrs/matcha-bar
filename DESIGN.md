@@ -42,6 +42,13 @@ Text on every color passes 4.5:1 contrast.
 - **Shop card (Where to buy):** ticket stub style with the shop name, area, **Show on map** (green) and **Directions** (outlined); the map sits in a card with rounded corners, 320px tall on a phone.
 - **Buttons:** pill shape, at least 44px tall, green for the main action, outlined for the rest.
 
+## Chachi, the mascot
+
+- An original matcha sprite (made with Higgsfield in the flat doodle style of the hero): a round matcha-green body, butter belly, tea-leaf ears and tail, and a pink tuft shaped like whisk bristles. Five poses in `img/chachi-*.webp`: wave, whisk, cup, sleep (next to a tin), jump. (The wink pose was left out: its thumbs-up reads like a rude finger at small sizes.)
+- Small (56px) beside page titles and section headings, tilted a little so it feels scattered; bigger (96px) sitting on the hero shop's corner; the sleep pose in empty states.
+- Idle: a slow bob. Hover: a wiggle. Tap: a hop, a quick switch to the jump pose, and a speech bubble (card colour, 2px ink border, Nunito 800 14px, max 220px wide, kept inside the screen) that hides after 4 seconds.
+- Reduced motion: no bob, wiggle or hop; the bubble still shows.
+
 ## States (how they look)
 
 - **Empty:** dashed-border card with a one-word Munch Sweet title ("nothing yet", "no collection yet") and a button to the catalog.
