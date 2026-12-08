@@ -40,7 +40,7 @@ Zea (beginner, trip to Japan coming up). Anyone else can use it without signing 
 
 ## Data
 
-- `matcha.json`: 81 powders I picked from the brands' public pages: brand, name, size, price, currency, source, link, where to buy in Japan, my notes. Prices are re-checked by hand.
+- `matcha.json`: 84 powders I picked from the brands' public pages: brand, name, size, price, currency, source, link, where to buy in Japan, my notes. Prices are re-checked by hand.
 - `matcha.json` also has `shops`: each tea house's shops (name, area, the text Google Maps searches for). The map is Google's keyless embed, so there is no new key.
 - Kanbayashi Shunsho's own site was blocked when I collected prices, so its prices come from Sazen Tea, an Uji retailer that sells it (shown in `price_source`). Horii Shichimeien's come from its official English shop, in USD.
 - `matcha.json` also marks my own favorites with `"alisa_fav": true` (Ippodo Ummon-no-mukashi, Nakamura Tokichi Fuji-no-Shiro; Kanbayashi Shunsho Mikazuki-no-Shiro once that brand is added).
@@ -68,6 +68,7 @@ Empty, signed out, in use, invalid input, error, loading and long answer, as des
 - My agent priced Marukyu Koyamaen from Sazen Tea in US dollars, and refused to add teas it couldn't price. I found the prices on Marukyu's own shop, so every Marukyu powder now shows the shop's yen price (the lowest size listed), which is what Zea will pay in Uji or Kyoto.
 - My agent suggested keeping the simulator for after the demo. I asked for it in 3D now. Then I merged it into Make your matcha, because ordering a drink and making it are the same idea: the AI picks now happen inside the order, and the old separate picks form is gone. It uses the 9 Higgsfield models (bowl, whisk, scoop, whisk holder, kettle, scale, sifter, glass, tin) and three.js. The first bloomed whisk was too wide to fit in the bowl and cup, so I had it made smaller.
 - I wanted the tins to use the tea houses' own catalog photos. My agent said no at first, because the photos belong to the brands and my own AGENTS.md rule banned them, and suggested recoloured tins instead. I changed the rule: I saved the Ippodo photos myself, they are credited in the README, and every card still links to the brand's page. Powders without a photo keep the recoloured tin.
+- Yamamasa Koyamaen was priced from three different shops, and one card linked to the wrong tea. I found Koyamaen Matcha, a US shop that sells the Yamamasa tins, so all six Yamamasa powders (three new: Senjin no Mukashi, Shikibu no Mukashi, Matsukaze) now use its 30g tin price and product page.
 
 ## Later list
 
