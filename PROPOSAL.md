@@ -31,7 +31,7 @@ Zea. She just started drinking matcha and is going to Japan soon. She doesn't kn
 
 ## Data
 
-- **Catalog:** `matcha.json` in the repo, 31 powders from Ippodo, Marukyu Koyamaen, Nakamura Tokichi, Yamamasa Koyamaen, Kanbayashi Shunsho and Horii Shichimeien, collected by hand from their public pages. I link to each page instead of copying descriptions; some Ippodo cards show Ippodo's own product photo, credited in the README.
+- **Catalog:** `matcha.json` in the repo, 35 powders from Ippodo, Marukyu Koyamaen, Nakamura Tokichi, Yamamasa Koyamaen, Kanbayashi Shunsho and Horii Shichimeien, collected by hand from their public pages. I link to each page instead of copying descriptions; some Ippodo and Marukyu Koyamaen cards show the tea house's own product photo, credited in the README.
 - **Saved lists:** Supabase table `saved` (`user_id`, `powder_id`, `list` = watch / pantry / shelf, `rating`, `again`, `tried_on`). Row Level Security on the table: each person can only read, add, change or delete their own rows.
 - **Accounts:** Supabase Auth, email and password.
 - **AI:** two Vercel functions, `/api/recommend` and `/api/chat`, call a model through OpenRouter with my instructions and the catalog. The key is only in Vercel's settings. Every fetch sits in try/catch and checks `response.ok`.
@@ -50,7 +50,7 @@ No bring-your-own-key, so no no-key state.
 
 | State | What it looks like | Test |
 |---|---|---|
-| **Empty** | Catalog: all 31 powders. Make: no result yet. Chat: cha-bot's greeting and 4 suggested questions. Lists (signed in, new account): "nothing yet", "empty pantry", "empty shelf", each with a Browse button. | Make a new account. Open My lists: I should see "nothing yet" and 0 on every tab. Open Ask cha-bot: I should see only the greeting and 4 suggestions. |
+| **Empty** | Catalog: all 35 powders. Make: no result yet. Chat: cha-bot's greeting and 4 suggested questions. Lists (signed in, new account): "nothing yet", "empty pantry", "empty shelf", each with a Browse button. | Make a new account. Open My lists: I should see "nothing yet" and 0 on every tab. Open Ask cha-bot: I should see only the greeting and 4 suggestions. |
 | **Signed out** | Catalog, Make and Chat work. The nav says **Sign in**. Tapping **Want to try** goes to the sign-in page. My lists shows "sign in" and no lists. | Open the site in a private window. Tap **Want to try** on a powder: I should land on the sign-in page. Open My lists: I should see the sign-in message and no tabs. |
 | **In use** | Filters narrow the catalog. Saved powders show ♥ / ✓. Picks show a drink name, a reason, and 1–2 catalog powders. Chat shows my question and cha-bot's answer. | Sign in. Filter by Ippodo: I should see 6 powders. Tap **Want to try** on Ikuyo-no-mukashi, open My lists: it's on the watchlist. Tap **Bought it**, then **Finished it**, then 4 stars: it's on My shelf with 4 stars after a reload, and on my phone when I sign in there. |
 | **Invalid input** | Make: asking for picks after the matcha is already in the bowl: "✗ Your matcha is already in the bowl. Tap Make another to try a different powder." Chat with an empty box: "✗ Type a question first." Sign in with a bad email: "✗ Enter a valid email." Wrong password: "✗ That email and password don't match." Filters with no matches: "no match" with Clear filters. | On Make, scoop the matcha, then tap **Get my picks**: I should see the "already in the bowl" message and no loading. Tap **Send** with an empty box: "Type a question first." Choose Nakamura Tokichi + Usucha: "no match" and Clear filters. |

@@ -39,7 +39,7 @@ Zea (beginner, trip to Japan coming up). Anyone else can use it without signing 
 
 ## Data
 
-- `matcha.json`: 31 powders I picked from the brands' public pages: brand, name, size, price, currency, source, link, where to buy in Japan, my notes. Prices are re-checked by hand.
+- `matcha.json`: 35 powders I picked from the brands' public pages: brand, name, size, price, currency, source, link, where to buy in Japan, my notes. Prices are re-checked by hand.
 - `matcha.json` also has `shops`: each tea house's shops (name, area, the text Google Maps searches for). The map is Google's keyless embed, so there is no new key.
 - Kanbayashi Shunsho's own site was blocked when I collected prices, so its prices come from Sazen Tea, an Uji retailer that sells it (shown in `price_source`). Horii Shichimeien's come from its official English shop, in USD.
 - `matcha.json` also marks my own favorites with `"alisa_fav": true` (Ippodo Ummon-no-mukashi, Nakamura Tokichi Fuji-no-Shiro; Kanbayashi Shunsho Mikazuki-no-Shiro once that brand is added).
@@ -69,7 +69,8 @@ Empty, signed out, in use, invalid input, error, loading and long answer, as des
 
 ## Later list
 
-- Photos for the other tea houses' powders (Ippodo has some now; the rest keep the drawn tin)
+- Photos for the other tea houses' powders (Ippodo and Marukyu Koyamaen have some now; the rest keep the drawn tin)
+- Marukyu Koyamaen's tea-school favourite matchas (Kiun, Shoun-no-mukashi, Yoyo-no-shiro and others): I have the photos, but no price I trust yet
 
 - Recipe card after the AI picks, and the 8-stamp card on My shelf
 - Suggest matcha cafés near a city (Foursquare Places API)
