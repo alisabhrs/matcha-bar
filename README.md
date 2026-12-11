@@ -40,7 +40,11 @@ A matcha site for beginners planning a trip to Japan. Browse 97 powders from six
 
 ## What I learned building it
 
-[In your own words.]
+- **Details matter.** Small things, like a tool's Japanese name, Chachi holding the whisk in her paw instead of on her tail, or a button that's too small on a phone, decide whether the site feels finished.
+- **Something useful can also be fun.** A matcha guide does the job, but adding games and little details (dressing up Chachi, feeding her until she's shaky from the caffeine, earning badges) makes people want to keep using it.
+- **AI can make 3D elements.** The bowl, whisk, kettle and the rest of the 3D counter started as Higgsfield pictures turned into 3D models.
+- **Supabase can hold the data.** Each person's lists, tasting goal and feedback live in Supabase, with Row Level Security keeping them private.
+- **Test the website many times before presenting.** Things that passed the agent's checks still looked wrong on the live page (the faded dress-up clothes), so I learned to test on the live link myself, more than once.
 
 ## Tests
 
