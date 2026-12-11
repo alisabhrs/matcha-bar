@@ -1,6 +1,6 @@
 # matcha bar
 
-A matcha site for beginners planning a trip to Japan. Browse powders from four Kyoto and Uji tea houses, get powder picks for how you drink matcha, ask the "Ask cha-bot" chatbot anything, and keep a watchlist, pantry and collection saved to your account.
+A matcha site for beginners planning a trip to Japan. Browse 97 powders from six Kyoto and Uji tea houses, get powder picks for how you drink matcha, make your drink on a 3D counter, ask the "Ask cha-bot" chatbot anything, find where to buy in Japan, and keep a watchlist, pantry, collection and badges saved to your account.
 
 **Live link:** https://matcha-bar.vercel.app
 
@@ -12,14 +12,17 @@ A matcha site for beginners planning a trip to Japan. Browse powders from four K
 
 1. **Catalog** (home page): filter by tea house or by use. Tap **♡ Want to try** or **I own this** on any powder.
 2. **Ask cha-bot:** ask any matcha question, or tap a suggested one. Or, on any other page, tap **Chachi peeking in from the bottom right** and chat with cha-bot in a small card without leaving the page; the conversation follows you from page to page.
-3. **Make your matcha:** order your drink (iced or hot latte, iced matcha or usucha, with your milk, sweetener and toppings). Tap **Not sure which powder? Get my picks** and Chachi names your drink, explains it, and picks one or two powders from the catalog. Then make it on a 3D counter: heat the kettle, bloom the whisk, scoop and sift onto the scale, whisk, then build the glass. Drag the whisk yourself, or use the buttons.
+3. **Make your matcha:** order your drink (iced or hot latte, iced matcha or usucha, with your milk, sweetener and toppings). Tap **Not sure which powder? Get my picks** and Chachi names your drink, explains it, and picks one or two powders from the catalog. Then make it on a 3D counter: heat the kettle, bloom the whisk, scoop and sift onto the scale, whisk, then build the glass. Drag the whisk yourself, or use the buttons. You can't start until you've ordered: tap **Place my order ✓**, or let **Dream it up with cha-bot** fill in the order for you.
+   - When your drink is done, **Feed Chachi 🍵**. **Chachi's tummy** counts today's matchas (hungry under 3, happy at 3 to 5, shaky from the caffeine after 5) and earns feeding badges. **New day** resets the tummy, not the badges.
+   - **What you'll need** shows every tool on the counter, 4 at a time; use ◀ ▶ to see the rest.
 4. **Where to buy:** every tea house shop in Kyoto and Uji, plus Tokyo shops that sell matcha powders (Atelier Matcha, Dobashien, Cha no Ikedaya and more), on a map, with **Show on map** and **Directions** (Google Maps). Signed in, each shop says how many of its powders are on your watchlist.
 5. **Sign in** to save, then **My lists:**
    - **Watchlist:** a receipt of what you want to try, with where to buy each powder in Japan, and **Bought it →**.
    - **Pantry:** your tins on shelves. Drag them to reorder, or tap one for **Finished it** and **Remove**.
    - **My collection:** what you've tried, as a poster. Rate it, say if you'd buy it again, mark favorites, and tap **✎ Add a note** to write a private note to yourself.
+   - **My badges:** the 8-stamp card and 10 tasting badges (First sip, Matcha master, Super fan, Grand tour and more). A **New badge!** pop-up shows when you earn one.
    - **My goal:** next to the title, set how many tins you want to try. It shows **10/15**, bowls filling up and how many are left.
-6. **About:** what matcha bar is, who it's for and who Chachi is, with a dress-up game: put a top, a bottom, a bow or a whisk on Chachi and change her colour.
+6. **About:** what matcha bar is, who it's for and who Chachi is, with a dress-up game: put a top, a bottom, a bow or a whisk on Chachi and change her colour. At the bottom, signed in, **send me feedback**: a suggestion, feedback, a complaint or a bug, straight to me.
 
 ## How it's built
 
