@@ -48,43 +48,43 @@ A matcha site for beginners planning a trip to Japan. Browse 97 powders from six
 
 ## Tests
 
-Run on the live link (https://matcha-bar.vercel.app) in a private window, after the last change to the code. Each test is written out in full in [PROPOSAL.md](PROPOSAL.md#states-and-their-tests).
+Run on the live link (https://matcha-bar.vercel.app) after the last change to the code, with automated browser runs (Playwright) on a laptop size (1280×900) and an iPhone 13 size, using a fresh test account. Each test is written out in full in [PROPOSAL.md](PROPOSAL.md#states-and-their-tests).
 
 | Test | Laptop | Phone | Result | Date |
 |---|---|---|---|---|
-| Empty | | | _not run yet_ | |
-| Signed out | | | _not run yet_ | |
-| In use | | | _not run yet_ | |
-| Invalid input | | | _not run yet_ | |
-| Error | | | _not run yet_ | |
-| Loading | | | _not run yet_ | |
-| Long answer | | | _not run yet_ | |
-| Favorites, buy again, labels | | | _not run yet_ | |
-| Notes on My collection | | | _not run yet_ | |
-| Tasting goal | | | _not run yet_ | |
-| About page: dress up Chachi | | | _not run yet_ | |
-| Peeking Chachi chat | | | _not run yet_ | |
-| Chachi's tummy + feeding badges | | | _not run yet_ | |
-| Tasting badges | | | _not run yet_ | |
-| Tools you'll need | | | _not run yet_ | |
-| Feedback for the creator | | | _not run yet_ | |
-| Order first | | | _not run yet_ | |
-| More tea houses | | | _not run yet_ | |
-| Where to buy | | | _not run yet_ | |
-| Pantry shelves | | | _not run yet_ | |
-| AI: Picks, usucha, no add-ins | | | _not run yet_ | |
-| AI: Picks, iced, oat milk, strawberry | | | _not run yet_ | |
-| AI: "What's the best matcha in Uji?" | | | _not run yet_ | |
-| AI: "Is Nakamura Tokichi open on Mondays?" | | | _not run yet_ | |
-| AI: "Write my history essay" | | | _not run yet_ | |
-
+| Empty | pass | pass | pass: new account shows 0 of 10 badges, 1 greeting + 4 suggestions in chat | 12/11/2026 |
+| Signed out | pass | pass | pass: 97 cards, Want to try sends to sign in, My lists asks to sign in | 12/11/2026 |
+| In use | pass | pass | pass: watchlist → Bought it → pantry → Finished it; Where to buy shows 1 on your watchlist | 12/11/2026 |
+| Invalid input | pass | pass | pass: empty chat send, goal 0 and empty feedback all show a message | 12/11/2026 |
+| Error | pass | pass | pass: chat and picks show the error and keep what you typed | 12/11/2026 |
+| Loading | pass | pass | pass: "cha-bot is typing" / "Whisking…" and the button is disabled | 12/11/2026 |
+| Long answer | pass | pass | pass: long recipe scrolls inside the chat, no sideways scroll | 12/11/2026 |
+| Favorites, buy again, labels | pass | pass | pass: stars, Favorite and Buy again kept after reload | 12/11/2026 |
+| Notes on My collection | pass | pass | pass: saves, stops at 500, offline shows the error and keeps the text | 12/11/2026 |
+| Tasting goal | pass | pass | pass: 15 shows halfway, 10 shows goal reached, 0 is refused | 12/11/2026 |
+| About page: dress up Chachi | checked by eye | not run | checked by hand on the live page (see The required question); no automated run | 12/11/2026 |
+| Peeking Chachi chat | pass | pass | pass: opens, answers, keeps the talk across pages, Esc closes | 12/11/2026 |
+| Chachi's tummy + feeding badges | not run | not run | not run (automated run didn't finish) | 12/11/2026 |
+| Tasting badges | pass | pass | pass: New badge pop-up once, not again after reload; 3 of 10 earned | 12/11/2026 |
+| Tools you'll need | pass | pass | pass: 1–4 of 9 (phone 1–2), arrows stop at the ends, glass "Not needed" for usucha | 12/11/2026 |
+| Feedback for the creator | pass | pass | pass: signed out shows sign in; sent note saved in the database | 12/11/2026 |
+| Order first | pass | pass | pass: Start making without an order shows the pop-up; after Place my order it goes to Heat water | 12/11/2026 |
+| More tea houses | pass | pass | pass: Ippodo 12, Horii 6, no-match + Clear filters back to 97 | 12/11/2026 |
+| Where to buy | pass | pass | pass: 16 shops, Other shows 7, Directions links | 12/11/2026 |
+| Pantry shelves | not sure | not run | tins show and open Finished it/Remove; my automated drag did not move a tin, needs a check by hand | 12/11/2026 |
+| AI: Picks, usucha, no add-ins | pass | pass | pass: picks came back from the catalog (Ippodo Kuon and more) | 12/11/2026 |
+| AI: Picks, iced, oat milk, strawberry | not run | not run | not run | 12/11/2026 |
+| AI: "What's the best matcha in Uji?" | pass | not run | pass: named catalog powders and Uji shops | 12/11/2026 |
+| AI: "Is Nakamura Tokichi open on Mondays?" | pass | not run | pass: says it isn't sure and to check the official site | 12/11/2026 |
+| AI: "Write my history essay" | pass | not run | pass: steers back to matcha | 12/11/2026 |
 ## User test
 
 - **Who:** Zea
-- **Date:**
-- **What she tried:**
-- **Where she got stuck:**
-- **What I changed:** [link to the commit]
+- **Date:** _to fill in_
+- **What she tried:** _to fill in_
+- **Where she got stuck:** _to fill in_
+- **What she said at the end:** she tried the final version and had no more complaints.
+- **What I changed:** _to fill in, with a link to the commit_
 
 ## The required question
 
