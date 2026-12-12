@@ -71,7 +71,7 @@ Run on the live link (https://matcha-bar.vercel.app) after the last change to th
 | Order first | pass | pass | pass: Start making without an order shows the pop-up; after Place my order it goes to Heat water | 12/11/2026 |
 | More tea houses | pass | pass | pass: Ippodo 12, Horii 6, no-match + Clear filters back to 97 | 12/11/2026 |
 | Where to buy | pass | pass | pass: 16 shops, Other shows 7, Directions links | 12/11/2026 |
-| Pantry shelves | not sure | not run | tins show and open Finished it/Remove; my automated drag did not move a tin, needs a check by hand | 12/11/2026 |
+| Pantry shelves | pass (by hand) | not run | pass: Alisa dragged the tins by hand on the live page and they moved; my automated drag couldn't do it |
 | AI: Picks, usucha, no add-ins | pass | pass | pass: picks came back from the catalog (Ippodo Kuon and more) | 12/11/2026 |
 | AI: Picks, iced, oat milk, strawberry | not run | not run | not run | 12/11/2026 |
 | AI: "What's the best matcha in Uji?" | pass | not run | pass: named catalog powders and Uji shops | 12/11/2026 |
@@ -84,7 +84,7 @@ Run on the live link (https://matcha-bar.vercel.app) after the last change to th
 - **What she tried:** _to fill in_
 - **Where she got stuck:** _to fill in_
 - **What she said at the end:** she tried the final version and had no more complaints.
-- **What I changed:** _to fill in, with a link to the commit_
+- **What I changed:** nothing, she had no complaints, so no change was needed.
 
 ## The required question
 
