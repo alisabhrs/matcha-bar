@@ -64,7 +64,7 @@ Run on the live link (https://matcha-bar.vercel.app) after the last change to th
 | Tasting goal | pass | pass | pass: 15 shows halfway, 10 shows goal reached, 0 is refused | 12/11/2026 |
 | About page: dress up Chachi | checked by eye | not run | checked by hand on the live page (see The required question); no automated run | 12/11/2026 |
 | Peeking Chachi chat | pass | pass | pass: opens, answers, keeps the talk across pages, Esc closes | 12/11/2026 |
-| Chachi's tummy + feeding badges | pass | not run | pass: hungry at 1–2, happy at 3–5, shaky at 6 with First sip, Snack time and Jitter bug; New day resets to 0 and keeps the badges; no shaking with reduced motion | 12/11/2026 |
+| Chachi's tummy + feeding badges | pass | not run | pass: hungry at 1–2, happy at 3–5, shaky at 6 with First sip, Snack time and Jitter bug; New day resets to 0 and keeps the badges; no shaking with reduced motion | 12/12/2026 |
 | Tasting badges | pass | pass | pass: New badge pop-up once, not again after reload; 3 of 10 earned | 12/11/2026 |
 | Tools you'll need | pass | pass | pass: 1–4 of 9 (phone 1–2), arrows stop at the ends, glass "Not needed" for usucha | 12/11/2026 |
 | Feedback for the creator | pass | pass | pass: signed out shows sign in; sent note saved in the database | 12/11/2026 |
